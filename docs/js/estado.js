@@ -1,5 +1,5 @@
 // Estado global reactivo para MTS Control.
-import { calcularMetricas, METODOS_MTS } from "./rules.js";
+import { calcularMetricas, estadoCumplimiento, METODOS_MTS } from "./rules.js";
 
 export const st = {
   backend: null,
@@ -65,10 +65,11 @@ export const st = {
 
   visitasFiltradas() {
     const f = this.filtros;
-    const key = `${this._cacheVersion}|${f.empresa}|${f.cuadrilla}|${f.inspector}|${f.sucursal}|${f.metodo}|${f.servicio}|${f.desde}|${f.hasta}|${f.busqueda}|${f.estado}`;
+    const key = `${this._cacheVersion}|${f.empresa}|${f.cuadrilla}|${f.inspector}|${f.sucursal}|${f.metodo}|${f.servicio}|${f.desde}|${f.hasta}|${f.busqueda}|${f.estado}|${this.orden.col}|${this.orden.desc}`;
     if (this._cacheFiltradas && this._cacheFiltrosKey === key) {
       return this._cacheFiltradas;
     }
+    this._cacheMetricas = null; // cambió algún filtro: las métricas viejas ya no sirven
 
     const q = f.busqueda.trim().toLowerCase();
 
@@ -91,10 +92,7 @@ export const st = {
 
       // Filtro por estado semafórico del total
       if (f.estado) {
-        const p = v.puntajes.total.porc;
-        if (f.estado === "alto" && (p === null || p < 85)) return false;
-        if (f.estado === "medio" && (p === null || p < 70 || p >= 85)) return false;
-        if (f.estado === "crit" && (p === null || p >= 70)) return false;
+        if (estadoCumplimiento(v.puntajes.total.porc).estado !== f.estado) return false;
       }
 
       // Búsqueda global de texto

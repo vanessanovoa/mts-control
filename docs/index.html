@@ -72,7 +72,7 @@
       <label class="search-global"><svg class="ico"><use href="vendor/icons.svg#i-search"/></svg>
         <input id="buscar" type="search" placeholder="Buscar cuadrilla, inspector, empresa o sucursal…" aria-label="Buscar"></label>
       <div class="top-actions">
-        <span class="chip-static" id="chip-servicio" title="Servicio"><svg class="ico sm"><use href="vendor/icons.svg#i-layers"/></svg><span id="servicio-label">Todos</span></span>
+        <span class="chip-static" id="chip-servicio" title="Servicio"><svg class="ico sm"><use href="vendor/icons.svg#i-funnel"/></svg><span id="servicio-label">Todos</span></span>
         <div class="pop-wrap">
           <button id="btn-user" class="user-btn" aria-haspopup="true"><span class="avatar" id="avatar">?</span><span class="user-meta"><b id="email">—</b><small id="rol">—</small></span><svg class="ico sm"><use href="vendor/icons.svg#i-chevron-down"/></svg></button>
           <div id="pop-user" class="popover right" hidden>
@@ -84,6 +84,10 @@
     </header>
 
     <main class="content">
+      <div id="banner-local" class="banner" hidden>
+        <svg class="ico"><use href="vendor/icons.svg#i-info"/></svg>
+        <span><b>Modo local.</b> Los datos que importes se guardan solo en este navegador: no se envían a ningún servidor.</span>
+      </div>
       <div class="page-head">
         <div><h1 id="page-title">Dashboard</h1><p id="page-sub" class="muted"></p></div>
         <div id="head-actions" class="acciones">
@@ -194,8 +198,7 @@
               <div><h2 id="titulo-detalle">Inspecciones Registradas</h2><p class="muted" id="tabla-info"></p></div>
               <div class="chips" id="f-estado"></div>
             </div>
-            <div class="tabla-wrap"><table id="tabla"><thead></thead><tbody></tbody></table></div>
-            <div class="paginacion"><span id="pag-info" class="muted"></span><div><button id="pag-prev" class="btn sm">Anterior</button><button id="pag-next" class="btn sm">Siguiente</button></div></div>
+            <div id="tabla-dash"></div>
           </div>
         </div>
       </section>
@@ -213,7 +216,7 @@
 <script src="vendor/jspdf.plugin.autotable.min.js"></script>
 <script src="vendor/chart.umd.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="js/worker.bundle.js"></script>
+<script src="vendor/xlsx.full.min.js"></script>
 <script type="module" src="js/app.js"></script>
 </body>
 </html>

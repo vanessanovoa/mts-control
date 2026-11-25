@@ -9,18 +9,32 @@ Documento de seguimiento del avance, estado de tareas y registro cronológico de
 | Fase | Descripción | Estado |
 |---|---|:---:|
 | **Fase 0** | Análisis de requisitos, muestra de archivos y plan de implementación | **COMPLETADO** |
-| **Fase 1** | Estructura base del proyecto y assets (copia adaptada de UI y vendor) | **COMPLETADO** (falta probar en navegador) |
-| **Fase 2** | Motor de carga y parser de Excel (`loader.js` y `rules.js`) con tests | *Pendiente* |
-| **Fase 3** | Base de datos Supabase (esquema SQL, RLS y función de usuarios) | *Pendiente* |
-| **Fase 4** | Dashboard interactivo (KPIs, gráficos por sector y filtros combinados) | *Pendiente* |
-| **Fase 5** | Vista de Inspecciones / Visitas (tabla, búsqueda, drawer de detalle) | *Pendiente* |
-| **Fase 6** | Importador masivo multi-archivo con previsualización y validación | *Pendiente* |
-| **Fase 7** | Exportación de reportes ejecutivos (PDF y Excel) | *Pendiente* |
-| **Fase 8** | Despliegue en GitHub Pages y guía de configuración final | *Pendiente* |
+| **Fase 1** | Estructura base del proyecto y assets (copia adaptada de UI y vendor) | **COMPLETADO** |
+| **Fase 2** | Motor de carga y parser de Excel (`loader.js` y `rules.js`) con tests | **COMPLETADO** (14 pruebas) |
+| **Fase 3** | Base de datos Supabase (esquema SQL, RLS y función de usuarios) | *Pendiente* (SQL del modelo viejo, sin conectar) |
+| **Fase 4** | Dashboard interactivo (KPIs, gráficos por sector y filtros combinados) | **COMPLETADO** |
+| **Fase 5** | Vista de Inspecciones / Visitas (tabla, búsqueda, drawer de detalle) | **COMPLETADO** |
+| **Fase 6** | Importador masivo multi-archivo con previsualización y validación | **COMPLETADO** |
+| **Fase 7** | Exportación de reportes ejecutivos (PDF y Excel) | **COMPLETADO** (versión básica) |
+| **Fase 8** | Despliegue en GitHub Pages y guía de configuración final | **COMPLETADO** para el MVP local (ver log) |
+
+**MVP actual:** funciona 100% en el navegador ("modo local"): se importan los Excel y los datos quedan en `localStorage`. Falta la Fase 3 (Supabase, login real y datos compartidos entre usuarios).
 
 ---
 
 ## Log Cronológico de Avances
+
+### 2026-11-24 — MVP: Fases 2, 4, 5, 6, 7 y 8
+- **Hallazgo clave:** las celdas `puntaje1..total` de las planillas están mal calculadas (denominador 0 como `25 / 0`, vehículo `0 / 30`, totales mayores al 100% como `134 / 126`). El parser ya **no las usa**: recalcula todo desde las respuestas crudas (SI / NO / N/A) con los pesos de la hoja `puntaje` (`js/pesos.js`). Los totales por método (28, 29, 28, 28, 26, 28, 28, 27, 27, 26) y por rubro (39, 15, 42, 30) coinciden con el plan.
+- **Regla de puntaje:** SI suma el peso; NO o vacío suma 0; N/A suma 0 y descuenta su peso del denominador. «SI, Mal» cuenta como cumplido y se informa aparte en la ficha.
+- **Bloque sin ninguna respuesta = no evaluado** (no suma ni penaliza). Importa porque el checklist de vehículo está vacío en 41 de 44 filas de PNT, 102 de 104 de MANT y las 3 de PODA. Con la regla anterior las visitas críticas eran 78%; ahora 18%.
+- **Validación contra las planillas:** coinciden 127/128 numeradores en PNT, 27/27 en MANT y 15/17 en PODA. Las 3 diferencias son errores de la planilla (MTS-10 aparece con 27 puntos sobre un máximo de 26, y un `puntaje4 = 28 / 0` donde el selector dice "No Aplica").
+- **Columnas por nombre de encabezado**, no por posición. Se corrigió un bug del `loader.js` anterior (precedencia de operadores que pisaba columnas). Equivalencias de escritura para ítems (cédula verde = cédula, extintor = matafuego) y para empresas (`normalizarEmpresa`).
+- **Umbrales:** crítica < 80 %, regular 80–89,9 %, excelente ≥ 90 % (PDF, sección 4.2).
+- **Se reemplazó `worker.bundle.js`** (copia de SICOP, con hojas de Empleados/Vehículos que no son de MTS) por SheetJS 0.20.3 limpio en `vendor/xlsx.full.min.js`.
+- **Vistas:** dashboard (filtros combinados, hero, 4 KPIs, 4 gráficos Chart.js, tabla), Visitas (con ficha lateral), Importar (multi-archivo con previsualización y avisos) y exportación a Excel y PDF con los filtros activos.
+- **Pruebas:** `npm test` (14 pruebas; las del Excel se omiten si no existe `source/`). Prueba extremo a extremo con Edge headless: importar los 3 archivos, filtros, ficha, búsqueda, exportar, recargar y vista móvil, sin errores de consola.
+- **Pendiente / decisiones abiertas:** Fase 3 (Supabase), rubros por oficial (la planilla tiene un solo juego de respuestas por cuadrilla), definir si «SI, Mal» debe restar puntos.
 
 ### 2026-11-24 — Fase 1: Estructura base y shell
 - Plan de referencia: `plan implemntacionmts control.pdf` (8 fases, importador Excel + dashboard). El DOCX "Plan de Implementación (actualizado)" propone un modelo distinto (formulario web propio, 17 tablas) y **no** es el que se está siguiendo.

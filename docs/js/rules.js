@@ -1,4 +1,118 @@
 // Motor de reglas de cálculo, normalización y agregación de visitas MTS Control.
+import { PESOS_METODO, PESOS_RUBRO } from "./pesos.js";
+
+/** Una visita es "crítica" cuando su cumplimiento total está por debajo de este porcentaje (PDF, sección 4.2). */
+export const UMBRAL_CRITICO = 80;
+/** A partir de este porcentaje el resultado se considera excelente. */
+export const UMBRAL_EXCELENTE = 90;
+
+/** Quita acentos, pasa a minúsculas y deja solo letras y números separados por un espacio. */
+export const claveTexto = (s) => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "")
+  .toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+
+/**
+ * Empresas contratistas conocidas. El importador las reconoce por una pista dentro del nombre,
+ * así una diferencia de mayúsculas, puntos o abreviaturas no genera una empresa duplicada.
+ */
+export const EMPRESAS = [
+  { codigo: "CYR", nombre: "CyR Servicios Eléctricos S.R.L.", pistas: ["cyr servicios", "cyr"] },
+  { codigo: "CMAS", nombre: "CMAS Energía SRL", pistas: ["cmas"] },
+  { codigo: "DUCA", nombre: "DUCA Obras y Servicios SRL", pistas: ["duca"] },
+  { codigo: "IT", nombre: "Servicios de Ingeniería Toledo SA", pistas: ["toledo"] },
+  { codigo: "ZV", nombre: "ZAYKA Vecchio Ing y Obras S.R.L.", pistas: ["zayka", "vecchio"] },
+];
+
+/** Devuelve el nombre oficial de la empresa si se la reconoce; si no, el texto original limpio. */
+export function normalizarEmpresa(texto) {
+  const original = String(texto ?? "").trim();
+  if (!original) return "Empresa Sin Asignar";
+  const k = claveTexto(original);
+  const hit = EMPRESAS.find((e) => e.pistas.some((p) => k === p || k.includes(p)));
+  return hit ? hit.nombre : original;
+}
+
+/**
+ * Normaliza una respuesta de checklist.
+ * Devuelve { r: "si" | "no" | "na" | "", estado: "bien" | "mal" | "" }.
+ *   - "SI", "Si"            -> si
+ *   - "NO", "No"            -> no
+ *   - "N/A", "No Aplica"    -> na (no suma y no cuenta en el denominador)
+ *   - "SI, Bien" / "SI, Mal"-> si, con el estado guardado aparte (el "Mal" no resta puntos)
+ *   - vacío                 -> "" (se trata como NO dentro de un bloque evaluado)
+ */
+export function normalizarRespuesta(valor) {
+  const t = claveTexto(valor);
+  if (!t) return { r: "", estado: "" };
+  if (t === "n a" || t === "na" || t === "no aplica") return { r: "na", estado: "" };
+  const estado = /\bmal\b/.test(t) ? "mal" : /\bbien\b/.test(t) ? "bien" : "";
+  if (t === "si" || t.startsWith("si ")) return { r: "si", estado };
+  if (t === "no" || t.startsWith("no ")) return { r: "no", estado: "" };
+  return { r: "", estado: "" };
+}
+
+/**
+ * Puntúa una lista de ítems con la regla del plan:
+ *   SI suma el peso; NO o vacío suma 0; N/A suma 0 y descuenta su peso del denominador.
+ *   Cumplimiento = obtenido / (total de pesos - pesos N/A).
+ * @param {{respuesta:any, peso:number, nombre?:string}[]} items
+ * @returns {{obtenido:number, asignado:number, porc:number|null, texto:string, vacio:boolean, fallas:string[], mal:string[]}}
+ */
+export function puntuarItems(items) {
+  let obtenido = 0, asignado = 0;
+  const fallas = [], mal = [];
+  // Un bloque sin NINGUNA respuesta no fue evaluado (p. ej. el checklist de vehículo que el formulario
+  // agregó después): no suma ni penaliza. Con al menos una respuesta, el vacío vale 0.
+  if (!items.some(({ respuesta }) => normalizarRespuesta(respuesta).r)) {
+    return { obtenido: 0, asignado: 0, porc: null, texto: "N/A", vacio: true, sinRespuestas: true, fallas, mal };
+  }
+  items.forEach(({ respuesta, peso, nombre = "" }) => {
+    const { r, estado } = normalizarRespuesta(respuesta);
+    if (r === "na") return;
+    asignado += peso;
+    if (r === "si") {
+      obtenido += peso;
+      if (estado === "mal") mal.push(nombre);
+    } else {
+      fallas.push(nombre);
+    }
+  });
+  const porc = asignado > 0 ? Math.round((obtenido / asignado) * 1000) / 10 : null;
+  return { obtenido, asignado, porc, texto: asignado > 0 ? `${obtenido} / ${asignado}` : "N/A", vacio: asignado === 0, fallas, mal };
+}
+
+/** Pesos de los 10 pasos de un método (MTS-01..10), o null si el código no existe. */
+export const pesosDeMetodo = (codigo) => PESOS_METODO[codigo] || null;
+
+/**
+ * Asigna un peso a cada ítem de un rubro fijo del formulario. Orden de resolución:
+ *   1) coincidencia por nombre (con equivalencias de escritura),
+ *   2) coincidencia por prefijo ("Guantes dieléctricos" ~ "Guantes dieléctricos Clase 2"),
+ *   3) misma posición dentro del rubro, si formulario y tabla tienen la misma cantidad de ítems.
+ * Un ítem sin peso asignable queda fuera del cálculo y se informa en `sinPeso`.
+ */
+export function pesarRubro(rubro, nombres) {
+  const tabla = PESOS_RUBRO[rubro] || [];
+  const equiv = { "posee cedula verde": "posee cedula", "posee extintor vigente": "posee matafuego vigente",
+    "los limpiapalabrisas funcionan adecuadamente": "los limpiaparabrisas funcionan adecuadamente" };
+  const claves = tabla.map(([n]) => claveTexto(n));
+  const mismaCantidad = nombres.length === tabla.length;
+  const sinPeso = [];
+  const buscar = (nombre) => {
+    const k0 = claveTexto(nombre);
+    const k = equiv[k0] || k0;
+    const exacto = claves.indexOf(k);
+    return exacto >= 0 ? exacto : claves.findIndex((c) => k.startsWith(c) || c.startsWith(k));
+  };
+  let idxs = nombres.map(buscar);
+  // Formulario con los mismos ítems que la tabla pero con otros nombres (p. ej. herramientas de PNT):
+  // se usa el orden, como hace la planilla original.
+  if (mismaCantidad && idxs.some((i) => i < 0)) idxs = nombres.map((_, i) => i);
+  const pesos = idxs.map((idx, i) => {
+    if (idx < 0) { sinPeso.push(nombres[i]); return 0; }
+    return tabla[idx][1];
+  });
+  return { pesos, sinPeso };
+}
 
 export const METODOS_MTS = [
   { id: "MTS-01", codigo: "MTS-01", titulo: "Trabajo en Proximidad de Tensión", nombre: "MTS-01 Trabajo en Proximidad de Tensión" },
@@ -57,13 +171,9 @@ export function parsePuntaje(valor) {
   if (m) {
     const obtenido = parseFloat(m[1]) || 0;
     const asignado = parseFloat(m[2]) || 0;
-    let porc = null;
-    if (asignado > 0) {
-      porc = Math.min(100, Math.round((obtenido / asignado) * 1000) / 10);
-    } else if (obtenido > 0) {
-      // Si asignado es 0 pero obtenido tiene puntos
-      porc = 100;
-    }
+    // Denominador 0 ("25 / 0") es una fórmula rota de la planilla: no se puede ponderar, se ignora.
+    if (asignado <= 0) return { obtenido: 0, asignado: 0, porc: null, texto: "N/A", vacio: true };
+    const porc = Math.min(100, Math.round((obtenido / asignado) * 1000) / 10);
     return { obtenido, asignado, porc, texto: `${obtenido} / ${asignado}`, vacio: false };
   }
 
@@ -83,10 +193,10 @@ export function estadoCumplimiento(porc) {
   if (porc === null || porc === undefined) {
     return { estado: "na", label: "No Aplica", badge: "badge na", color: "#94A3B8", bg: "#F1F5F9" };
   }
-  if (porc >= 85) {
+  if (porc >= UMBRAL_EXCELENTE) {
     return { estado: "alto", label: "Excelente", badge: "badge alto", color: "#15803D", bg: "#DCFCE7" };
   }
-  if (porc >= 70) {
+  if (porc >= UMBRAL_CRITICO) {
     return { estado: "medio", label: "Regular", badge: "badge medio", color: "#B45309", bg: "#FEF3C7" };
   }
   return { estado: "crit", label: "Crítico", badge: "badge crit", color: "#DC2626", bg: "#FEE2E2" };

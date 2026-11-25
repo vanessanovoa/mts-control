@@ -1,0 +1,9 @@
+{
+  "name": "mts-control",
+  "private": true,
+  "type": "module",
+  "description": "MTS Control (Visitas de Campo) - sitio estático en docs/. Este archivo solo sirve para correr las pruebas.",
+  "scripts": {
+    "test": "node --test tests/"
+  }
+}
