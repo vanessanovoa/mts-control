@@ -22,7 +22,35 @@ Documento de seguimiento del avance, estado de tareas y registro cronológico de
 
 ---
 
+## Rediseño completo: relevamiento (desde 2026-11-25)
+
+El sistema se rediseña por completo. Las fases de arriba corresponden al MVP anterior, que **no se toma en cuenta para el diseño**. Fase actual: **relevamiento** (sin diseño ni implementación). Ver `Relevamiento inicial.md` y la sección 0 de `AGENTS.md`.
+
+| Tema del relevamiento | Estado |
+|---|:---:|
+| Flujo actual (Google Form, Excel, AutoCrat por servicio y por cliente) | Relevado |
+| Campos del formulario de MANT (desde la copia en HTML) | Relevado |
+| Columnas calculadas del Excel (puntajes, marcas, ID, fotos, logo, firma, mails) | Relevado |
+| Hoja `puntaje` de MANT (métodos, EPP, herramientas, vehículo) | Relevado |
+| Diferencias entre MANT, PNT y PODA (por encabezados) | Relevado |
+| Configuración de AutoCrat (nombre, asunto, cuerpo, destinatarios) | Relevado |
+| Plantilla del informe (Google Doc de AutoCrat) | Pendiente |
+| Hoja `puntaje` de PNT y PODA, y reglas de mail de las demás empresas | Pendiente |
+| Equipo de trabajo (varios oficiales, ayudantes y vehículos) | A definir en el diseño |
+
 ## Log Cronológico de Avances
+
+### 2026-11-25 — Relevamiento para el rediseño completo
+- **Decisión:** el sistema se rediseña por completo. Lo ya construido (MVP) no condiciona el diseño. Todavía no se diseña: se está relevando cómo se trabaja hoy.
+- **Cómo se trabaja hoy:** un Google Form por servicio y por cliente; cada uno guarda en su propio Excel y cada Excel ejecuta su propio AutoCrat (PDF en Drive y mail). No existe un sistema propio. El `source/visita_campo/` es solo una copia en HTML del formulario de MANT.
+- **Excel:** pasa a ser solo para importar el histórico y después se jubila. Calcula puntajes, marcas X, ID, fotos, logo, firma y destinatarios, y esas funciones hay que cubrirlas.
+- **Multi-cliente:** hoy 5 empresas (con mails y logo) y 3 inspectores (con imagen de firma). El relevamiento usa un solo cliente de ejemplo, pero el sistema debe admitir N clientes sin cambios de código.
+- **Configuración por cliente:** métodos MTS (crear nuevos y definir cuáles usa cada empresa), herramientas, vehículos y destinatarios.
+- **Equipo variable:** puede haber varios oficiales, varios ayudantes (o ninguno) y varios vehículos por inspección. Se define en el diseño.
+- **Reglas aclaradas:** el nivel de tensión es una sola opción; el destinatario del mail depende de cada empresa.
+- **Hallazgos de las planillas:** pesos escritos a mano dentro de las fórmulas, fórmulas de MANT que apuntan a la fila siguiente (`$MK3`), puntajes mal calculados y errores de copia en AutoCrat (nombre de archivo de PNT dice «MANT», asunto de PODA dice «PNT»).
+- **Entregable:** `Relevamiento inicial.md` en la raíz del repo, con el detalle y los puntos abiertos.
+- **Tarea inmediata:** conseguir la plantilla del informe de AutoCrat, relevar PNT y PODA en detalle y cerrar los puntos abiertos antes de empezar el diseño.
 
 ### 2026-11-24 — MVP: Fases 2, 4, 5, 6, 7 y 8
 - **Hallazgo clave:** las celdas `puntaje1..total` de las planillas están mal calculadas (denominador 0 como `25 / 0`, vehículo `0 / 30`, totales mayores al 100% como `134 / 126`). El parser ya **no las usa**: recalcula todo desde las respuestas crudas (SI / NO / N/A) con los pesos de la hoja `puntaje` (`js/pesos.js`). Los totales por método (28, 29, 28, 28, 26, 28, 28, 27, 27, 26) y por rubro (39, 15, 42, 30) coinciden con el plan.

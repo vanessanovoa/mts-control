@@ -4,7 +4,29 @@ Este documento contiene el contexto integral, arquitectura, decisiones de diseñ
 
 ---
 
-## 1. Propósito y Alcance del Sistema
+## 0. Rediseño en curso (2026-11-25) · LEER PRIMERO
+
+El sistema se va a **rediseñar por completo**. Estado actual: fase de **relevamiento**; todavía no hay diseño aprobado y no se debe proponer ni implementar hasta que el usuario lo pida. El detalle está en `Relevamiento inicial.md` (raíz del repo).
+
+Decisiones y reglas vigentes:
+1. **Lo ya construido no condiciona el diseño.** El MVP (`docs/`, parser, motor de puntajes, dashboard) y las secciones 1 a 5 de este archivo describen el sistema anterior. No se usan como base ni para justificar decisiones.
+2. **Cómo se trabaja hoy:** un Google Form por servicio (MANT, PNT, PODA) y por cliente; cada uno guarda en su propio Excel (con fórmulas de puntaje, ID, fotos, logo, firma y destinatarios) y cada Excel ejecuta su propio AutoCrat, que genera un PDF en Drive y lo manda por mail. No existe ningún sistema propio.
+3. **El Excel será solo para importar el histórico.** Cuando el sistema esté habilitado, el Excel se jubila y queda únicamente el sistema nuevo.
+4. **Multi-cliente (N empresas):** hoy hay 5 empresas, con sus mails y su logo, y 3 inspectores con la imagen de su firma. El relevamiento se hace con un solo cliente de ejemplo, pero agregar clientes no debe requerir cambios de código.
+5. **Todo lo configurable se define por cliente:** métodos MTS (se pueden crear nuevos y definir cuáles usa cada empresa), matriz de herramientas, matriz de vehículos, destinatarios de mail.
+6. **Equipo de trabajo variable:** puede haber más de un oficial, más de un ayudante (o ninguno) y más de un vehículo por inspección. Cómo se modela y se puntúa se decide en el diseño.
+7. **Nivel de tensión:** se elige una sola opción (BT o MT), nunca ambas.
+8. **El destinatario del mail depende de cada empresa** (en la planilla actual: CyR por sucursal; el resto por empresa).
+9. **Formulario HTML de referencia:** `source/visita_campo/` es una copia en HTML (Flask) del formulario de MANT. Sirve como plantilla de campos y no está en producción.
+10. **Fórmulas del Excel que el sistema nuevo debe reproducir a partir de las respuestas:** marcas X por método, método aplicado, puntajes 1 a 4, puntajes de oficial, ayudante, herramientas y vehículo, total, ID por servicio, fotos, logo, firma y destinatarios. No heredar los pesos escritos a mano en cada fórmula ni los errores de las planillas.
+11. **Regla de puntaje de las planillas:** SI suma el peso; NO o vacío suma 0; N/A suma 0 y descuenta su peso del denominador; un bloque sin respuestas se considera no evaluado. Escala de pesos: Alto 3, Moderado 2, Bajo 1.
+12. **Repositorio público:** no subir `source/` ni datos de personas, ni correos de contacto en los documentos.
+
+Pendientes del relevamiento (detalle en `Relevamiento inicial.md`): plantilla del informe de AutoCrat, quién recibe el informe, pesos de PNT y PODA, reglas de mail de las demás empresas, puntaje con varios vehículos, oficiales o ayudantes, tratamiento de «SI, Mal» y métodos habilitados por empresa.
+
+---
+
+## 1. Propósito y Alcance del Sistema (sistema anterior, no usar como base)
 
 **MTS Control** es una plataforma web analítica y de gestión orientada a consolidar, auditar y visualizar las inspecciones técnicas de campo realizadas a cuadrillas y contratistas.
 El sistema unifica los formularios y planillas de inspección según el tipo de servicio:
