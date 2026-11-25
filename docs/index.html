@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GV Soluciones · MTS Control (Visitas de Campo)</title>
+<link rel="icon" type="image/png" href="img/logo.png">
+<meta name="robots" content="noindex">
+<link rel="preload" href="vendor/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ACCESO / LOGIN -->
+<div id="login" class="login">
+  <section class="login-brand">
+    <div class="logo" style="flex-direction:column; align-items:flex-start; gap:8px;">
+      <div style="background:#ffffff; padding:6px 14px; border-radius:8px; display:inline-flex; align-items:center; box-shadow:0 2px 8px rgba(0,0,0,0.12);">
+        <img src="img/logo.png" alt="GV Soluciones" style="height:36px; width:auto; display:block;">
+      </div>
+      <span style="font-size:12px; font-weight:700; color:#DCE8F8; letter-spacing:0.05em; text-transform:uppercase;">MTS Control · Visitas de Campo</span>
+    </div>
+    <div class="login-hero">
+      <span class="pill">Seguridad y Calidad Operativa</span>
+      <h1>Cumplimiento de Métodos de Trabajo, bajo control.</h1>
+      <p>Consolidación analítica de inspecciones técnicas en terreno (Mantenimiento, Pérdidas No Técnicas y Poda) en un único panel ejecutivo.</p>
+      <ul class="login-points">
+        <li><svg class="ico"><use href="vendor/icons.svg#i-circle-check"/></svg>Evaluación de los 10 Métodos de Trabajo Seguro (MTS)</li>
+        <li><svg class="ico"><use href="vendor/icons.svg#i-circle-check"/></svg>Filtros por Empresa, Cuadrilla, Inspector y Sucursal</li>
+        <li><svg class="ico"><use href="vendor/icons.svg#i-circle-check"/></svg>Importación multi-archivo de planillas Excel de visitas</li>
+        <li><svg class="ico"><use href="vendor/icons.svg#i-circle-check"/></svg>Exportación de reportes ejecutivos en PDF y Excel</li>
+      </ul>
+    </div>
+    <small>© GV Soluciones · MTS Control · Uso interno</small>
+  </section>
+  <section class="login-form">
+    <form id="form-login" class="login-box" autocomplete="on">
+      <h2>Iniciar sesión</h2>
+      <p>Ingresá con tu correo y contraseña.</p>
+      <label class="campo">Correo electrónico<input id="login-user" type="email" name="username" autocomplete="username" autocapitalize="off" spellcheck="false" required></label>
+      <label class="campo">Contraseña<input id="login-pass" type="password" name="password" autocomplete="current-password" required></label>
+      <button id="btn-login" class="btn primary lg block" type="submit">Ingresar</button>
+      <p id="login-error" class="error" role="alert"></p>
+    </form>
+    <form id="form-clave" class="login-box" autocomplete="off" hidden>
+      <h2>Elegí tu contraseña</h2>
+      <p>Definí una nueva contraseña de al menos 10 caracteres para continuar.</p>
+      <label class="campo">Nueva contraseña<input id="clave-1" type="password" autocomplete="new-password" required></label>
+      <label class="campo">Repetir contraseña<input id="clave-2" type="password" autocomplete="new-password" required></label>
+      <button id="btn-clave" class="btn primary lg block" type="submit">Guardar y continuar</button>
+      <button id="clave-salir" class="btn block" type="button" style="margin-top:10px">Cancelar</button>
+      <p id="clave-error" class="error" role="alert"></p>
+    </form>
+  </section>
+</div>
+
+<!-- APLICACIÓN PRINCIPAL -->
+<div id="shell" class="shell" hidden>
+  <div id="scrim" class="scrim" hidden></div>
+  <aside class="side" id="side">
+    <div class="logo dark" style="flex-direction:column; align-items:flex-start; gap:6px; padding:0 6px 18px;">
+      <img src="img/logo.png" alt="GV Soluciones" style="height:36px; width:auto; max-width:100%; object-fit:contain; display:block;">
+      <span style="font-size:11px; font-weight:700; color:var(--s500); letter-spacing:0.04em; text-transform:uppercase;">MTS Control</span>
+    </div>
+    <nav id="nav" aria-label="Principal"></nav>
+  </aside>
+
+  <div class="main-col">
+    <header class="topbar">
+      <button id="btn-menu" class="icon-btn only-mobile" aria-label="Abrir menú"><svg class="ico"><use href="vendor/icons.svg#i-panel-left"/></svg></button>
+      <div class="crumbs"><span>GV Soluciones</span><svg class="ico sm"><use href="vendor/icons.svg#i-chevron-right"/></svg><strong id="crumb">Dashboard</strong></div>
+      <label class="search-global"><svg class="ico"><use href="vendor/icons.svg#i-search"/></svg>
+        <input id="buscar" type="search" placeholder="Buscar cuadrilla, inspector, empresa o sucursal…" aria-label="Buscar"></label>
+      <div class="top-actions">
+        <span class="chip-static" id="chip-servicio" title="Servicio"><svg class="ico sm"><use href="vendor/icons.svg#i-layers"/></svg><span id="servicio-label">Todos</span></span>
+        <div class="pop-wrap">
+          <button id="btn-user" class="user-btn" aria-haspopup="true"><span class="avatar" id="avatar">?</span><span class="user-meta"><b id="email">—</b><small id="rol">—</small></span><svg class="ico sm"><use href="vendor/icons.svg#i-chevron-down"/></svg></button>
+          <div id="pop-user" class="popover right" hidden>
+            <a class="menu-item" href="#/cuenta"><svg class="ico"><use href="vendor/icons.svg#i-lock"/></svg>Mi cuenta</a>
+            <button id="salir" class="menu-item"><svg class="ico"><use href="vendor/icons.svg#i-log-out"/></svg>Cerrar sesión</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="content">
+      <div class="page-head">
+        <div><h1 id="page-title">Dashboard</h1><p id="page-sub" class="muted"></p></div>
+        <div id="head-actions" class="acciones">
+          <button id="btn-export-pdf" class="btn primary"><svg class="ico"><use href="vendor/icons.svg#i-download"/></svg>Reporte PDF</button>
+          <button id="btn-export-excel" class="btn"><svg class="ico"><use href="vendor/icons.svg#i-file-spreadsheet"/></svg>Exportar Excel</button>
+        </div>
+      </div>
+
+      <!-- VISTA DASHBOARD -->
+      <section id="view-panel" class="view">
+        <div id="vacio" class="card vacio" hidden>
+          <div class="vacio-ico"><svg class="ico xl"><use href="vendor/icons.svg#i-inbox"/></svg></div>
+          <h2>Todavía no hay inspecciones cargadas</h2>
+          <p id="vacio-txt">Importá una o varias planillas Excel de visitas de campo para comenzar el análisis.</p>
+          <a class="btn primary" href="#/importar">Importar Archivos Excel</a>
+        </div>
+
+        <div id="contenido" hidden>
+          <!-- BARRA DE FILTROS DIMENSIONALES -->
+          <div class="filtros-mts" id="filtros-dashboard">
+            <label>Empresa
+              <select id="filtro-empresa"><option value="">Todas las empresas</option></select>
+            </label>
+            <label>Cuadrilla
+              <select id="filtro-cuadrilla"><option value="">Todas las cuadrillas</option></select>
+            </label>
+            <label>Inspector
+              <select id="filtro-inspector"><option value="">Todos los inspectores</option></select>
+            </label>
+            <label>Sucursal
+              <select id="filtro-sucursal"><option value="">Todas las sucursales</option></select>
+            </label>
+            <label>Método MTS
+              <select id="filtro-metodo"><option value="">Todos los métodos MTS</option></select>
+            </label>
+            <label>Servicio
+              <select id="filtro-servicio">
+                <option value="">Todos (MANT, PNT, PODA)</option>
+                <option value="MANT">MANT (Mantenimiento)</option>
+                <option value="PNT">PNT (Pérdidas No Técnicas)</option>
+                <option value="PODA">PODA (Poda)</option>
+              </select>
+            </label>
+            <label>Desde
+              <input id="filtro-desde" type="date">
+            </label>
+            <label>Hasta
+              <input id="filtro-hasta" type="date">
+            </label>
+            <div style="align-self:flex-end; padding-bottom:2px;">
+              <button id="filtro-limpiar" class="btn sm" title="Restablecer filtros">Limpiar</button>
+            </div>
+          </div>
+
+          <!-- HERO DE CUMPLIMIENTO + KPIS -->
+          <div class="hero-row">
+            <div class="hero card-blue" id="hero"></div>
+            <div class="kpis" id="kpis"></div>
+          </div>
+
+          <!-- GRÁFICOS: CUMPLIMIENTO POR MÉTODO MTS Y COMPARATIVO EMPRESAS -->
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2>Cumplimiento por Método MTS (10 Métodos)</h2>
+                  <p class="muted">% Ponderado de puntos obtenidos vs asignados por método técnico</p>
+                </div>
+              </div>
+              <div class="chart-box"><canvas id="ch-metodos" aria-label="Cumplimiento por método MTS"></canvas></div>
+            </div>
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2>Cumplimiento por Empresa Contratista</h2>
+                  <p class="muted">Desempeño consolidado y volumen de visitas</p>
+                </div>
+              </div>
+              <div class="chart-box"><canvas id="ch-empresas" aria-label="Cumplimiento por empresa"></canvas></div>
+            </div>
+          </div>
+
+          <!-- GRÁFICOS: RUBROS FIJOS Y EVOLUCIÓN TEMPORAL -->
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2>Rubros Operativos Fijos</h2>
+                  <p class="muted">Oficial, Ayudante, Vehículo y Herramientas</p>
+                </div>
+              </div>
+              <div class="chart-box"><canvas id="ch-fijos" aria-label="Cumplimiento por rubro operativo"></canvas></div>
+            </div>
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2>Evolución Temporal del Cumplimiento</h2>
+                  <p class="muted">Tendencia de % de cumplimiento a lo largo del tiempo</p>
+                </div>
+              </div>
+              <div class="chart-box"><canvas id="ch-evolucion" aria-label="Evolución temporal"></canvas></div>
+            </div>
+          </div>
+
+          <!-- TABLA RESUMEN DE VISITAS -->
+          <div class="card">
+            <div class="card-head wrap">
+              <div><h2 id="titulo-detalle">Inspecciones Registradas</h2><p class="muted" id="tabla-info"></p></div>
+              <div class="chips" id="f-estado"></div>
+            </div>
+            <div class="tabla-wrap"><table id="tabla"><thead></thead><tbody></tbody></table></div>
+            <div class="paginacion"><span id="pag-info" class="muted"></span><div><button id="pag-prev" class="btn sm">Anterior</button><button id="pag-next" class="btn sm">Siguiente</button></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VISTA GENÉRICA PARA OTRAS SECCIONES (VISITAS, IMPORTAR, USUARIOS) -->
+      <section id="view-main" class="view" hidden></section>
+    </main>
+  </div>
+</div>
+
+<div id="drawer-root"></div>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+
+<script src="vendor/jspdf.umd.min.js"></script>
+<script src="vendor/jspdf.plugin.autotable.min.js"></script>
+<script src="vendor/chart.umd.js"></script>
+<script src="vendor/supabase.js"></script>
+<script src="js/worker.bundle.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

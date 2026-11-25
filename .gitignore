@@ -1,0 +1,13 @@
+﻿# Secretos y configuracion local
+.env
+.env.*
+*.local
+.claude/settings.local.json
+supabase/.temp/
+supabase/.env
+
+# Temporales de Excel / SO
+~$*
+Thumbs.db
+.DS_Store
+node_modules/
