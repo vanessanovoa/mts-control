@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block c %}
+<div class="card titulo"><h1>¡Visita registrada!</h1>
+<p>Se guardó correctamente con el código <b>{{ cod }}</b>.</p>
+<a class="btn" href="{{ url_for('formulario') }}">Cargar otra visita</a></div>{% endblock %}

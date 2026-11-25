@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block c %}
+<div class="card titulo"><h1>Visitas de campo cargadas ({{ filas|length }})</h1>
+<p><a class="btn" href="{{ url_for('exportar') }}">Descargar Excel</a>
+<a class="btn sec" href="{{ url_for('formulario') }}">Formulario</a>
+<a class="btn sec" href="{{ url_for('salir') }}">Salir</a></p></div>
+<div style="overflow-x:auto"><table class="lista">
+<tr><th>Código</th><th>Fecha visita</th><th>Empresa</th><th>Sucursal</th><th>Inspector</th><th></th></tr>
+{% for f in filas %}<tr><td>{{ codigo(f.id) }}</td><td>{{ f.fecha }}</td><td>{{ f.empresa }}</td>
+<td>{{ f.sucursal }}</td><td>{{ f.inspector }}</td>
+<td><a href="{{ url_for('detalle', vid=f.id) }}">Ver</a></td></tr>{% endfor %}
+</table></div>{% endblock %}

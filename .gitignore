@@ -12,5 +12,10 @@ Thumbs.db
 .DS_Store
 node_modules/
 
-# Planillas de muestra con datos reales (no versionar)
-source/
+# Planillas de muestra con datos reales (no versionar).
+# Solo se versiona el código del formulario HTML de referencia (source/visita_campo/).
+source/*
+!source/visita_campo/
+source/visita_campo/visitas.db
+source/visita_campo/fotos/
+source/visita_campo/__pycache__/

@@ -1,0 +1,88 @@
+{% extends "base.html" %}{% block c %}
+<form method="post" action="{{ url_for('enviar') }}" enctype="multipart/form-data" id="frm">
+
+<div class="card titulo"><h1>DATOS DEL EQUIPO DE TRABAJO</h1><div>Visita de Campo de Mantenimiento</div>
+<div><span class="req">*</span> Obligatorio</div></div>
+
+<div class="card">
+<label class="campo">Empresa <span class="req">*</span></label>
+<select name="empresa" required><option value="">Elegir</option>{% for e in cfg.empresas %}<option>{{ e }}</option>{% endfor %}</select>
+<label class="campo">N° de Cuadrilla</label><input type="text" name="cuadrilla">
+<label class="campo">Nombres y Apellidos de los Oficiales <small>(separe los oficiales con "," coma)</small></label><input type="text" name="oficiales">
+<label class="campo">Nombres y Apellidos de los Ayudantes <small>(separe los ayudantes con "," coma)</small></label><input type="text" name="ayudantes">
+<label class="campo">Dominio del Vehículo</label><input type="text" name="dominio">
+</div>
+
+<div class="card"><h2>MANT Registro de Visita en Campo</h2>
+<label class="campo">Fecha de Visita <span class="req">*</span></label><input type="date" name="fecha" value="{{ hoy }}" required>
+<label class="campo">Hora de Visita</label><input type="time" name="hora">
+<label class="campo">Sucursal</label>
+<select name="sucursal"><option value="">Elegir</option>{% for s in cfg.sucursales %}<option>{{ s }}</option>{% endfor %}</select>
+<label class="campo">Inspector <span class="req">*</span></label>
+<select name="inspector" required><option value="">Elegir</option>{% for s in cfg.inspectores %}<option>{{ s }}</option>{% endfor %}</select>
+<label class="campo">Ciudad / Localidad</label>
+<select name="ciudad"><option value="">Elegir</option>{% for s in cfg.sucursales %}<option>{{ s }}</option>{% endfor %}</select>
+<label class="campo">Dirección donde se desarrolla la tarea</label><input type="text" name="direccion">
+<label class="campo">N° de Formulario RA-9</label><input type="text" name="ra9" inputmode="numeric">
+<label class="campo">Tipo de tareas ejecutada</label>
+<select name="tipo_tarea"><option value="">Elegir</option>{% for s in cfg.tipos_tarea %}<option>{{ s }}</option>{% endfor %}</select>
+</div>
+
+<div class="card"><h2>MÉTODOS DE TRABAJO SEGURO</h2>
+<label class="campo">Nivel de Tensión</label>
+<div class="chk"><label><input type="checkbox" name="tension" value="Baja Tensión (BT)"> Baja Tensión (BT)</label>
+<label><input type="checkbox" name="tension" value="Media Tensión (MT)"> Media Tensión (MT)</label></div>
+</div>
+
+{% for slot in [1,2,3,4] %}
+<div class="card">
+<label class="campo" style="margin-top:0">{% if slot==1 %}Método de Trabajo Aplicado - 1 <span class="req">*</span>{% else %}Seleccione {{ slot }}° Método{% endif %}</label>
+<select name="metodo_{{ slot }}" data-slot="{{ slot }}" class="selmetodo" {% if slot==1 %}required{% endif %}>
+<option value="">Elegir</option>{% for m in cfg.metodos %}<option>{{ m }}</option>{% endfor %}
+{% if slot>1 %}<option>No Aplica</option>{% endif %}</select>
+
+{% for m in cfg.metodos %}{% set mi = loop.index0 %}
+<div class="metodo" data-slot="{{ slot }}" data-nombre="{{ m }}">
+<h2 style="margin-top:16px">{{ m }}</h2>
+<table class="grid"><tr><th>Aplicación de Método de Trabajo Seguro</th><th>Sí</th><th>No</th><th>N/A</th></tr>
+{% for t in cfg.items_metodo[m] %}{% set ii = loop.index0 %}
+<tr><td>{{ slot }}.{{ mi+1 }}.{{ ii+1 }} {{ t }}</td>
+{% for v in ['Si','No','N/A'] %}<td class="op"><input type="radio" name="r_{{ slot }}_{{ mi }}_{{ ii }}" value="{{ v }}"></td>{% endfor %}</tr>
+{% endfor %}</table>
+<label class="campo">{{ slot }}.{{ mi+1 }} Registro de observaciones</label>
+<textarea name="obs_{{ slot }}_{{ mi }}"></textarea>
+</div>
+{% endfor %}
+</div>
+{% endfor %}
+
+{% macro bloque(titulo, clave, lista, opciones) %}
+<div class="card"><h2>{{ titulo }}</h2>
+<table class="grid">{% for t in lista %}<tr><td>{{ t }}</td>
+<td><select name="{{ clave }}_{{ loop.index0 }}"><option value="">–</option>{% for o in opciones %}<option>{{ o }}</option>{% endfor %}</select></td></tr>{% endfor %}</table>
+<label class="campo">Registro de observaciones</label><textarea name="obs_{{ clave }}"></textarea></div>
+{% endmacro %}
+{{ bloque('Uso de elementos de protección personal por parte del oficial','epp_of',cfg.epp_oficial,opciones_epp) }}
+{{ bloque('Uso de elementos de protección personal por parte del ayudante','epp_ay',cfg.epp_ayudante,opciones_epp) }}
+{{ bloque('Herramientas','herr',cfg.herramientas,opciones_epp) }}
+{{ bloque('Vehículo','veh',cfg.vehiculo,opciones_sna) }}
+
+<div class="card"><h2>Soporte Fotográfico</h2>
+<label class="campo">Fotos de Tarea <span class="req">*</span></label>
+<input type="file" name="fotos" accept="image/*" multiple required>
+<small>Podés elegir varias fotos o sacarlas con la cámara del celular.</small></div>
+
+<div class="card"><button type="submit" id="btn">Enviar</button></div>
+</form>
+<script>
+document.querySelectorAll('.selmetodo').forEach(sel=>{
+  sel.addEventListener('change',()=>{
+    document.querySelectorAll('.metodo[data-slot="'+sel.dataset.slot+'"]').forEach(b=>
+      b.classList.toggle('activo', b.dataset.nombre===sel.value));
+  });
+});
+document.getElementById('frm').addEventListener('submit',()=>{
+  const b=document.getElementById('btn'); b.disabled=true; b.textContent='Enviando...';
+});
+</script>
+{% endblock %}

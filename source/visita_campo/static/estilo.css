@@ -1,0 +1,27 @@
+*{box-sizing:border-box}
+body{font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif;background:#eef1f6;margin:0;color:#1f2937}
+.wrap{max-width:820px;margin:0 auto;padding:12px}
+.card{background:#fff;border-radius:10px;padding:16px 18px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.card.titulo{border-top:8px solid #305496}
+h1{margin:0 0 4px;font-size:1.5rem} h2{margin:0 0 10px;font-size:1.15rem;color:#305496}
+label.campo{display:block;font-weight:600;margin:14px 0 4px}
+label.campo small{font-weight:400;color:#6b7280}
+.req{color:#c0392b}
+input[type=text],input[type=date],input[type=time],input[type=password],select,textarea{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:6px;font-size:1rem;background:#fff}
+textarea{min-height:70px}
+.chk{display:flex;gap:18px;flex-wrap:wrap}
+.chk label{font-weight:400}
+table.grid{width:100%;border-collapse:collapse;margin-top:6px}
+table.grid th,table.grid td{border-bottom:1px solid #e5e7eb;padding:8px 6px;text-align:left;vertical-align:middle}
+table.grid th{font-size:.85rem;color:#6b7280}
+table.grid td.op{text-align:center;width:54px}
+table.grid td select{padding:6px}
+.metodo{display:none}.metodo.activo{display:block}
+button,.btn{background:#305496;color:#fff;border:0;padding:12px 22px;border-radius:8px;font-size:1rem;cursor:pointer;text-decoration:none;display:inline-block}
+button.sec,.btn.sec{background:#6b7280}
+.flash{background:#fdecea;color:#922;padding:10px 14px;border-radius:8px;margin:12px 0}
+table.lista{width:100%;border-collapse:collapse;background:#fff}
+table.lista th,table.lista td{padding:8px 10px;border-bottom:1px solid #e5e7eb;text-align:left}
+table.lista th{background:#305496;color:#fff}
+.fotos{display:flex;flex-wrap:wrap;gap:8px}.fotos img{height:150px;border-radius:6px}
+.si{color:#15803d;font-weight:600}.no{color:#b91c1c;font-weight:600}
