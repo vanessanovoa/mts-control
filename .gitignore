@@ -11,3 +11,6 @@ supabase/.env
 Thumbs.db
 .DS_Store
 node_modules/
+
+# Planillas de muestra con datos reales (no versionar)
+source/
