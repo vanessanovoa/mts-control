@@ -40,6 +40,25 @@ El sistema se rediseña por completo. Las fases de arriba corresponden al MVP an
 
 ## Log Cronológico de Avances
 
+### 2026-11-25 — Arquitectura en VPS, fotos en Storage y procedimientos
+- **Arquitectura rediseñada:** se descarta GitHub Pages. La web corre en un VPS propio con proxy HTTPS, servidor de la aplicación con render en el servidor y worker (PDF, mail, tareas). Todo salvo el login está detrás de la sesión; Supabase queda detrás del VPS y el navegador no recibe claves. Capas de seguridad: repo privado, sesión segura con CSRF, TOTP para roles globales, límite de intentos, HSTS + CSP, VPS endurecido, Cloudflare opcional y auditoría. Diagrama nuevo en `diseno/img/arquitectura.png`.
+- **Imágenes:** fotos de la tarea en Supabase Storage privado (entregadas por el servidor); logos y firmas en base64 en la base.
+- **Procedimientos:** tabla de la sección Ayuda actualizada (Admin empresa corrige y da de alta Visitantes, validación y aprobación de Inspectores, firma por visita, backup y depuración).
+- Cambios aplicados en el documento de Claude Docs y en `Diseño inicial.md`.
+- Pendiente: proveedor de VPS y dominio, Cloudflare, SvelteKit o Next.js, proveedor de correo; pasar el repositorio de GitHub a privado.
+
+### 2026-11-25 — Diseño inicial v1 subido al repo
+- Se exportó el documento de Claude Docs («MTS Control · Diseño del sistema (v1)») a `Diseño inicial.md`, con los diagramas en `diseno/img/` (modelo de datos, boceto del Inicio, arquitectura). Se quitó la mención del autor por ser un repo público.
+- El relevamiento **sigue abierto** en paralelo; el diseño v1 queda en revisión.
+- Decisiones incorporadas por el usuario en el documento: flujo de alta con aprobación de Inspectores, alta por correo con varias asignaciones, desplegable de empresa, firma dibujada en cada visita, escala SI/NO/N/A + estado Bien/Regular/Mal, imágenes en base64 dentro de la base, sucursales por empresa, Admin empresa corrige visitas de su empresa, uso en campo sin señal, backup SQL y depuración de datos de más de 13 meses.
+- Pendiente: definir qué es «empresa» (contratista o cliente con contratistas), qué son los «documentos», y corregir dos inconsistencias del documento (Arquitectura menciona Storage; tabla de procedimientos desactualizada).
+
+### 2026-11-25 — Fin del relevamiento, inicio del diseño
+- El relevamiento de la situación actual se da por terminado.
+- Comienza la fase de **diseño**: debe cubrir todo lo que hoy hacen Google Forms, el Excel y AutoCrat.
+- Los puntos abiertos del relevamiento no se siguen relevando: se resuelven como decisiones de diseño.
+- Borrador del diseño v1 (en Claude Docs, «MTS Control · Diseño del sistema (v1)»): 5 roles (Administrador y Consultor globales; Admin empresa, Inspector y Visitante creados por empresa), modelo de datos, configuración base + ajustes por empresa, motor de puntaje con checklist por persona y vehículo, vistas (Inicio, Visitas, Métricas y reportes, Recursos, Usuarios, Configuración) y flujo de la visita. En revisión con el usuario.
+
 ### 2026-11-25 — Relevamiento para el rediseño completo
 - **Decisión:** el sistema se rediseña por completo. Lo ya construido (MVP) no condiciona el diseño. Todavía no se diseña: se está relevando cómo se trabaja hoy.
 - **Cómo se trabaja hoy:** un Google Form por servicio y por cliente; cada uno guarda en su propio Excel y cada Excel ejecuta su propio AutoCrat (PDF en Drive y mail). No existe un sistema propio. El `source/visita_campo/` es solo una copia en HTML del formulario de MANT.
