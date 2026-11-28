@@ -50,8 +50,8 @@ El sistema se rediseña por completo. Las fases de arriba corresponden al MVP an
 
 ### 2026-11-28 — Estructura y alta de empresas
 - **Entregable:** `Relevamiento Estructura y alta.md` (nuevo), con la regla 15 en `AGENTS.md`.
-- **Decidido:** el alta la hace el administrador de la consultora; un solo CUIT por empresa; primero se define la sucursal y después sus zonas; destinatarios del mail por sector (nombre y correo); la nómina de personal y vehículos no es obligatoria al alta, se carga uno por uno o por Excel con una planilla descargable, y siempre se valida; no se identifica al responsable de HyS por ahora.
-- **Pendiente:** zonas de una sucursal (una o varias), validación de lo importado, permisos por rol, alta de usuarios, destinatarios por sucursal, baja de empresa y formato del código.
+- **Decidido:** el alta la hace el administrador de la consultora; un solo CUIT por empresa; primero se define la sucursal y después sus zonas; destinatarios del mail por sector (nombre y correo); la nómina de personal y vehículos no es obligatoria al alta, se carga uno por uno o por Excel con una planilla descargable, y siempre se valida; no se identifica al responsable de HyS por ahora. Después: una sucursal puede tener más de una zona; lo importado por Excel lo hace el administrador de la consultora y queda validado; usuarios: la consultora crea los administradores de cada empresa, estos cargan el resto (el inspector queda por validar) y la consultora crea visores de solo lectura.
+- **Pendiente:** roles que puede crear el administrador de empresa, permisos finos, acceso de los usuarios, inspector por validar, destinatarios por sucursal, baja de empresa y formato del código.
 
 ### 2026-11-28 — Servicio para el Grupo DESA
 - **Qué es:** el sistema también informa al Grupo DESA el estado de sus contratistas (aquí «empresa»). Detalle en `Relevamiento Grupo DESA.md` (nuevo), con punto 8 agregado en `Relevamiento inicial.md` y regla 14 en `AGENTS.md`.

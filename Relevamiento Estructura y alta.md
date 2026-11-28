@@ -25,7 +25,7 @@ Por ahora **no se identifica al responsable de HyS** de la empresa.
 ## 3. Estructura: distribuidoras, sucursales y zonas
 
 - Grupo DESA → distribuidoras → sucursales → zonas (ver `Relevamiento Grupo DESA.md`, punto 2).
-- **Orden de definición:** primero se define la **sucursal** y después **las zonas de esa sucursal**. Al dar de alta la empresa se indica en qué sucursales trabaja (y, por la sucursal, a qué distribuidora presta servicio) y luego sus zonas.
+- **Orden de definición:** primero se define la **sucursal** y después **las zonas de esa sucursal**. **Una sucursal puede tener más de una zona.** Al dar de alta la empresa se indica en qué sucursales trabaja (y, por la sucursal, a qué distribuidora presta servicio) y luego sus zonas.
 - Una empresa se carga **una sola vez** y puede estar asociada a varias distribuidoras. Sus datos no se duplican.
 - Cada visita queda asociada a una sucursal.
 - Cada sucursal puede llevar, según el archivo de DESA: distribuidora, zona, cobertura (núcleo o gira), distancia desde la base del inspector, prioridad (alta, media, baja), si hace inspecciones hoy (sí, parcial, no, a confirmar) y referente de HyS (este último, a definir).
@@ -52,28 +52,32 @@ Por ahora **no se identifica al responsable de HyS** de la empresa.
   - Personal: apellido y nombre, DNI y cargo (oficial, ayudante o chofer).
   - Vehículos: dominio, marca, modelo y tipo.
   - Antes de confirmar, el sistema muestra una vista previa y señala por fila los errores (datos faltantes, DNI o dominio repetidos, cargo o tipo no válido).
+  - **La importación la hace el administrador de la consultora y lo importado queda ya validado.** Lo que se agrega al vuelo en una visita sigue quedando pendiente de validar.
 - **Claves:** persona por DNI y vehículo por dominio, siempre dentro de la empresa (sin mezclar datos entre empresas).
 
 ## 7. Usuarios y niveles de acceso
 
-Cada empresa tiene sus **usuarios**, y cada usuario tiene un **nivel de acceso**. La lista de roles que se conoce hasta ahora es:
+Cada empresa tiene sus **usuarios**, y cada usuario tiene un **rol**.
 
-| Rol | Quién es | Qué ve o hace (propuesta, a confirmar) |
+| Rol | Quién es | Qué ve o hace |
 |---|---|---|
-| Administrador de la consultora | Gestiona el sistema | Todo: altas de empresas, usuarios, nóminas, catálogos y correcciones |
-| Inspector / consultor | Inspector de la consultora | Carga visitas de cualquier empresa; corrige las suyas hasta 1 semana |
-| Revisor | Consulta | Ve datos y informes, sin cargar ni modificar |
-| Empresa | Usuario de una contratista | Solo lo suyo, de todas sus distribuidoras; valida lo pendiente de su nómina |
-| Grupo DESA | Usuario del cliente final | Ve todas las empresas, distribuidoras y zonas |
+| Administrador de la consultora | Gestiona el sistema | Todo: altas de empresas, usuarios, nóminas (incluida la importación), catálogos, validaciones y correcciones |
+| Administrador de empresa | Responsable de una contratista | Lo suyo, de todas sus distribuidoras; carga los demás usuarios de su empresa |
+| Inspector | Inspector de la consultora o de una empresa | Carga visitas; corrige las suyas hasta 1 semana |
+| Visor | Usuario de solo lectura | Ve datos e informes, sin cargar ni modificar nada |
+| Grupo DESA | Usuario del cliente final | Ve todas las empresas, distribuidoras y zonas (a confirmar si es un rol propio o un visor) |
 
-Qué puede hacer cada rol está **por definir** (ver puntos abiertos).
+**Cómo se crean los usuarios:**
+1. Al dar de alta la empresa, **el administrador de la consultora crea los usuarios administradores de esa empresa**.
+2. **El administrador de la empresa carga el resto de los roles** de su empresa. Si carga un **inspector**, ese usuario **queda por validar** hasta que el administrador de la consultora lo confirme.
+3. **El administrador de la consultora también puede crear usuarios visor**: quienes solo ven datos y no hacen nada.
 
 ## 8. Puntos abiertos
 
-- [ ] **Zonas de una sucursal:** confirmar si una sucursal pertenece a una sola zona (como en el archivo de DESA) o puede tener varias.
-- [ ] **Validación de lo cargado en masa:** si lo que se importa por Excel queda validado o pendiente hasta que alguien lo confirme, y quién lo valida.
-- [ ] **Permisos por rol:** qué ve y qué hace cada uno (en especial empresa, revisor y DESA), y cuántos usuarios puede tener cada empresa.
-- [ ] **Alta de usuarios:** quién los crea y cómo reciben el acceso.
+- [ ] **Roles que puede crear el administrador de empresa:** además del inspector, si puede crear visores o solo la consultora.
+- [ ] **Permisos finos por rol:** en especial qué ve cada empresa de las demás cuadrillas propias y si DESA es un rol propio o un visor; cuántos usuarios puede tener cada empresa.
+- [ ] **Acceso de los usuarios:** cómo reciben la invitación o la clave y cómo se recupera.
+- [ ] **Qué pasa con un inspector por validar:** si puede cargar visitas mientras no esté validado.
 - [ ] **Destinatarios por sucursal:** si algún caso (como el de CyR hoy) necesita destinatario por sucursal además de por sector.
 - [ ] **Baja de una empresa:** qué pasa con sus visitas y su nómina cuando se da de baja o se inactiva.
 - [ ] **Código de empresa:** formato y quién lo asigna.
