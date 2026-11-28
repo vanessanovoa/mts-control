@@ -22,6 +22,19 @@ Este documento recoge **qué datos hacen falta para dar de alta una empresa** y 
 
 Por ahora **no se identifica al responsable de HyS** de la empresa.
 
+### 2.1 Modalidad de la empresa (dato obligatorio del alta)
+
+**Inicialmente la consultora es la única que hace las visitas.** Las empresas que se van cargando **no ingresan al sistema**: contratan el servicio y reciben los informes por mail. Por eso, al dar de alta una empresa hay que indicar su **modalidad**:
+
+| Modalidad | Qué significa |
+|---|---|
+| **Servicio de la consultora** *(la que rige al comienzo)* | La consultora hace las visitas y administra todo lo de la empresa (nómina, destinatarios, validaciones). **La empresa no tiene usuarios ni ingreso al sistema.** Recibe los informes por mail. |
+| **Con acceso de la empresa** *(más adelante)* | La empresa tiene sus propios usuarios (administrador de empresa, inspectores y visores) y trabaja como se describe en los puntos 7 y 8. |
+
+- La modalidad se puede **cambiar después** de dar de alta la empresa (queda registrada con fecha y autor).
+- En una empresa de modalidad **«Servicio de la consultora»** no existen los roles de empresa: solo operan el administrador general y los inspectores de la consultora, y quien ve los datos de la empresa es la consultora y Grupo DESA.
+- Una empresa que no tiene usuarios se identifica por sus datos y sus destinatarios de mail, no por un usuario.
+
 ## 3. Estructura: distribuidoras, sucursales y zonas
 
 - Grupo DESA → distribuidoras → sucursales → zonas (ver `Relevamiento Grupo DESA.md`, punto 2).
@@ -57,7 +70,7 @@ Por ahora **no se identifica al responsable de HyS** de la empresa.
 
 ## 7. Usuarios y niveles de acceso
 
-Cada empresa tiene sus **usuarios**, y cada usuario tiene un **rol**. A partir de ahora, el administrador general se llama **administrador general**.
+Cada empresa **con acceso** tiene sus **usuarios**, y cada usuario tiene un **rol**. Las empresas de modalidad «Servicio de la consultora» (2.1) no tienen usuarios: todo lo carga la consultora. El **inspector de la consultora** no pertenece a ninguna empresa y puede cargar visitas para cualquiera; el **inspector de empresa** pertenece a una sola. A partir de ahora, el administrador general se llama **administrador general**.
 
 | Rol | Quién es | Qué ve o hace |
 |---|---|---|
@@ -80,18 +93,18 @@ Cada empresa tiene sus **usuarios**, y cada usuario tiene un **rol**. A partir d
 1. La pantalla de ingreso tiene la opción **«Recuperar clave»**.
 2. Al usarla, **se envía un mail al administrador general**.
 3. Cuando el administrador general **actualiza la clave**, el sistema **responde un mail al usuario avisándole que ya puede entrar**.
-4. *(Propuesta, a confirmar)* La clave que fija el administrador general es provisoria: al entrar, el usuario debe cambiarla, igual que en el primer ingreso.
+4. La clave que fija el administrador general es **provisoria**: al entrar por primera vez, el usuario debe cambiarla (igual que en el primer ingreso).
 
-### 7.1 Tabla de permisos (propuesta para confirmar)
+### 7.1 Tabla de permisos (versión con las respuestas del usuario)
 
-Referencias: **✔** puede hacerlo · **V** solo lo ve · **—** no lo ve ni lo hace. «Su empresa» significa que solo ve lo de la empresa a la que pertenece.
+Esta tabla rige para empresas **con acceso**. En las de modalidad «Servicio de la consultora» solo cuentan las columnas de administrador general, Grupo DESA y el inspector de la consultora. Referencias: **✔** puede hacerlo · **V** solo lo ve · **—** no lo ve ni lo hace. «Su empresa» significa que solo ve lo de la empresa a la que pertenece.
 
 | Qué | Admin. general | Admin. de empresa | Inspector | Visor de empresa | Grupo DESA |
 |---|:---:|:---:|:---:|:---:|:---:|
 | **Empresas** | | | | | |
 | Dar de alta una empresa | ✔ | — | — | — | — |
 | Editar datos de la empresa (nombre, logo, sectores, sucursales y zonas) | ✔ | V | — | V | V |
-| Cargar o cambiar destinatarios del mail | ✔ | V | — | — | V |
+| Cargar o cambiar destinatarios del mail | ✔ | ✔ (su empresa) | — | — | V |
 | Configurar métodos, herramientas y vehículos de la empresa | ✔ | V | — | — | V |
 | Dar de baja o reactivar una empresa | ✔ | — | — | — | — |
 | Ver empresas dadas de baja | ✔ | — | — | — | — |
@@ -106,12 +119,12 @@ Referencias: **✔** puede hacerlo · **V** solo lo ve · **—** no lo ve ni lo
 | Ver la nómina | ✔ | V (su empresa) | V (su empresa) | V (su empresa) | V |
 | Cargar una persona o un vehículo (uno por uno) | ✔ | ✔ | ✔ (al vuelo, en la visita; queda pendiente) | — | — |
 | Importar la nómina por Excel (queda validada) | ✔ | — | — | — | — |
-| Validar lo pendiente | ✔ | A definir | — | — | — |
+| Validar lo pendiente de la nómina (personas y vehículos) | ✔ | ✔ (su empresa) | — | — | — |
 | Dar de baja o reactivar personas y vehículos | ✔ | ✔ (su empresa) | — | — | — |
 | **Visitas e informes** | | | | | |
 | Cargar una visita (solo si está validado) | ✔ | — | ✔ | — | — |
 | Corregir una visita propia (hasta 1 semana) | ✔ | — | ✔ | — | — |
-| Ver visitas e informes en PDF | ✔ (todas) | V (su empresa) | V (según definir) | V (su empresa) | V (todas, también de empresas dadas de baja) |
+| Ver visitas e informes en PDF | ✔ (todas) | V (su empresa) | V (las que hizo y las de su empresa) | V (su empresa) | V (todas, también de empresas dadas de baja) |
 | Ver dashboard y ranking | ✔ | V (su empresa) | — | V (su empresa) | V (todas) |
 | **Registro** | | | | | |
 | Ver el registro de cambios (quién y cuándo) | ✔ | — | — | — | — |
@@ -140,10 +153,11 @@ En el futuro, el personal y los vehículos se van a **controlar como en el proye
 
 ## 12. Puntos abiertos
 
-- [ ] **Confirmar la tabla de permisos** (7.1). En especial: si el administrador de empresa puede editar los destinatarios del mail de su empresa; si valida lo pendiente de su nómina; si el inspector ve las visitas de su empresa o solo las propias; si el administrador de empresa también da de baja visores; qué ve cada empresa del ranking (solo lo suyo o comparado).
+- [ ] **Modalidad de la empresa (2.1):** confirmar los nombres y alcances de las dos modalidades; **a quién se envía el mail de alta** cuando la empresa no tiene administrador de empresa (propuesta: a los destinatarios del mail cargados); y si en «Servicio de la consultora» alguien de la empresa valida lo pendiente de su nómina o lo hace solo la consultora.
+- [ ] **Inspector de la consultora:** si ve solo las visitas que hizo o todas, y si pasa por la misma validación del administrador general.
+- [ ] **Visores:** si el administrador de empresa también puede darlos de baja.
 - [ ] **Qué más puede hacer Grupo DESA** más adelante (por ahora ve todo y no modifica nada).
 - [ ] **Cuántos usuarios** puede tener cada empresa.
-- [ ] **Clave provisoria en la recuperación:** confirmar que el usuario debe cambiarla al entrar.
 - [ ] **Texto de los mails de confirmación** y copia del mail de validación de inspector.
 - [ ] **Destinatarios por sucursal:** si algún caso (como el de CyR hoy) necesita destinatario por sucursal además de por sector.
 - [ ] **Código de empresa:** formato y quién lo asigna.
