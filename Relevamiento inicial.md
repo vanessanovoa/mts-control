@@ -33,7 +33,7 @@ El formulario de Google (MANT, relevado a partir de su copia en HTML) tiene seis
 | --- | --- | --- |
 | Equipo de trabajo | Empresa, N° de cuadrilla, oficiales, ayudantes, dominio del vehículo | Oficiales y ayudantes son un solo texto separado por comas |
 | Registro de visita | Fecha, hora, sucursal, inspector, ciudad/localidad, dirección, N° de formulario RA-9, tipo de tarea | Fecha, empresa, inspector y método 1 son obligatorios |
-| Nivel de tensión | Baja tensión (BT), media tensión (MT) | Se elige una sola opción, nunca ambas a la vez (el HTML las muestra como casillas, pero la regla es una) |
+| Nivel de tensión | Baja tensión (BT), media tensión (MT) | En el sistema actual se elige una sola; **el sistema nuevo admite BT, MT o ambas** (cambio del 2026-11-28) |
 | Métodos de trabajo seguro | 4 selectores; cada método elegido abre 10 ítems Si / No / N/A y una observación | El método 1 es obligatorio; del 2 al 4 admiten "No Aplica" |
 | EPP, herramientas y vehículo | EPP oficial (14), EPP ayudante (6), herramientas (15), vehículo (11); cada bloque con observación | EPP y herramientas: SI Bien / SI Regular / SI Mal / NO / N/A; vehículo: SI / NO / N/A |
 | Soporte fotográfico | Una o varias fotos de la tarea | Obligatorias; se reducen a 1600 px |
@@ -125,7 +125,7 @@ El sistema nuevo tiene que cubrir de punta a punta lo que hoy hacen Google Forms
 
 - Formulario propio que replique los campos del formulario actual, para los tres servicios.
 - Fotos de la tarea, obligatorias y múltiples.
-- Uno o varios oficiales y uno o varios ayudantes por visita; puede no haber ayudantes.
+- Uno o varios oficiales y uno o varios ayudantes por visita; la cuadrilla puede ser solo de oficiales, solo de ayudantes o mixta.
 - Uno o varios vehículos por visita, cada uno con su propio checklist.
 
 **2. Configuración por empresa**

@@ -42,6 +42,11 @@ El sistema se rediseña por completo. Las fases de arriba corresponden al MVP an
 
 ## Log Cronológico de Avances
 
+### 2026-11-28 — Cambios al formulario: nivel de tensión y composición de la cuadrilla
+- **Nivel de tensión:** ahora se puede elegir BT, MT o ambas (al menos una). Antes era una sola opción. Actualizado en `AGENTS.md` (regla 7), `Relevamiento inicial.md`, `Relevamiento formulario.md` y la maqueta (`prototipo/index.html`, con compatibilidad para borradores viejos).
+- **Cuadrilla:** puede ser solo de oficiales (o choferes), solo de ayudantes o mixta. Ya no se exige un oficial: alcanza con una persona. Actualizado en los mismos documentos y en la validación de la maqueta.
+- **Pendiente:** el informe de muestra (`prototipo/informe/`) muestra un solo nivel de tensión; falta ver cómo se presenta «BT y MT». Falta definir cómo se puntúa el bloque de oficial o de ayudante cuando no hay nadie de ese cargo (¿no evaluado, como un bloque sin respuestas?).
+
 ### 2026-11-28 — Servicio para el Grupo DESA
 - **Qué es:** el sistema también informa al Grupo DESA el estado de sus contratistas (aquí «empresa»). Detalle en `Relevamiento Grupo DESA.md` (nuevo), con punto 8 agregado en `Relevamiento inicial.md` y regla 14 en `AGENTS.md`.
 - **Relevado:** estructura grupo → distribuidoras → zonas → sucursales; empresa cargada una sola vez y asociada a varias distribuidoras; quién ve qué; matriz de inspección por empresa; criticidad (Crítico, Mayor, Menor) distinta del peso; desvíos y alertas con criticidad; ranking e índice provisorios (campo 50 %, obrador 20 %, siniestralidad 30 %); planificación por inspector (10 visitas por semana); visita de obrador como tipo de visita; base legal con recordatorios.

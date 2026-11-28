@@ -123,7 +123,7 @@ const nuevoEstado = () => ({
   rol: "consultor", empresaId: "", sector: "",
   cuadrilla: "", equipo: [], vehiculos: [], formPersona: false, formVeh: false,
   fecha: "", hora: "", sucursal: "", sucursalNueva: "", ciudad: "", ciudadOtra: "", direccion: "", ra9: "", nis: "",
-  tension: "",
+  tension: [],
   metodos: [], metodoActivo: null, preguntando: false, eligiendo: false,
   epp: {}, eppTab: "", veh: {}, vehTab: "",
   obsGeneral: "", firma: "", paso: 0, vistos: 0, guardadoEn: "",
@@ -154,6 +154,7 @@ const guardarLuego = () => { clearTimeout(tGuardar); tGuardar = setTimeout(guard
 function hayBorrador() {
   try {
     const d = JSON.parse(localStorage.getItem(CLAVE) || "null");
+    if (d && d.S && !Array.isArray(d.S.tension)) d.S.tension = d.S.tension ? [d.S.tension] : []; /* borradores viejos: era un solo valor */
     return d && d.S && (d.S.empresaId || d.S.paso > 0) ? d : null;
   } catch (e) { return null; }
 }
@@ -192,7 +193,6 @@ function validar(p) {
     if (!S.cuadrilla.trim()) e.push("Cargá el N° de cuadrilla.");
     else if (!/^[A-Za-z0-9\-\/ ]+$/.test(S.cuadrilla.trim())) e.push("La cuadrilla solo admite letras y números.");
     if (!S.equipo.length) e.push("Agregá al menos una persona al equipo.");
-    else if (!S.equipo.some((m) => m.rol === "Oficial" || m.rol === "Chofer")) e.push("Tiene que haber al menos un oficial (o chofer).");
     if (!S.vehiculos.length) e.push("Agregá al menos un vehículo.");
   }
   if (p === 2) {
@@ -203,7 +203,7 @@ function validar(p) {
     if (!S.direccion.trim()) e.push("Cargá la dirección donde se desarrolla la tarea.");
     if (!S.ra9.trim()) e.push("Cargá el N° de formulario RA-9.");
     if (S.sector === "PNT" && !S.nis.trim()) e.push("Cargá el N° de Orden / NIS (PNT).");
-    if (!S.tension) e.push("Elegí el nivel de tensión (BT o MT).");
+    if (!S.tension.length) e.push("Elegí el nivel de tensión (BT, MT o ambos).");
   }
   if (p === 3) {
     if (S.metodoActivo) e.push("Terminá de completar el método abierto (los 10 pasos).");
@@ -322,7 +322,8 @@ function vVisita() {
   </div>
   <div class="card">
     <div class="f" style="margin:0"><span class="req" style="font-weight:600;font-size:14px">Nivel de tensión</span>
-      ${seg("tension", "x", "x", S.tension, ["BT", "MT"], { BT: "Baja tensión (BT)", MT: "Media tensión (MT)" })}</div>
+      <span class="h">Podés elegir una o las dos.</span>
+      <div class="seg">${["BT", "MT"].map((o) => `<button type="button" class="${o}${S.tension.includes(o) ? " on" : ""}" data-act="tension" data-k="x" data-i="x" data-v="${o}">${o === "BT" ? "Baja tensión (BT)" : "Media tensión (MT)"}</button>`).join("")}</div></div>
   </div>`;
 }
 
@@ -494,7 +495,7 @@ const A = {
     S.paso++; S.vistos = Math.max(S.vistos, S.paso); render(true); guardar();
   },
   seg(k, i, v) { /* no se usa */ },
-  tension(k, i, v) { S.tension = v; guardarLuego(); render(); },
+  tension(k, i, v) { S.tension = S.tension.includes(v) ? S.tension.filter((x) => x !== v) : [...S.tension, v]; guardarLuego(); render(); },
   /* Equipo */
   togPersona() { S.formPersona = !S.formPersona; render(); },
   togVeh() { S.formVeh = !S.formVeh; render(); },
