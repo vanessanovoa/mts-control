@@ -57,7 +57,7 @@ El borrador se guarda automáticamente en el dispositivo y se sube al servidor c
 - **N° de cuadrilla:** obligatorio, letras y/o números.
 - **Personal:**
   - Se elige de la nómina de la empresa. Cargos: **oficial, ayudante y chofer**. El cargo propone el rol en la visita, y el inspector lo puede cambiar.
-  - Tiene que haber al menos una persona. La cuadrilla puede tener solo oficiales (o choferes), solo ayudantes, o ambos; puede haber más de un oficial y más de un ayudante.
+  - Tiene que haber al menos una persona (sin ella no se puede controlar nada), sin importar el cargo. La cuadrilla puede tener solo oficiales (o choferes), solo ayudantes, o ambos; puede haber más de un oficial y más de un ayudante.
   - **El chofer se evalúa como oficial** (misma lista de EPP).
   - Si la persona no está: se agrega con **nombre y apellido, DNI y cargo**.
 - **Vehículos:**
@@ -78,7 +78,7 @@ El borrador se guarda automáticamente en el dispositivo y se sube al servidor c
 - **Dirección donde se desarrolla la tarea** y **N° de formulario RA-9:** obligatorios.
 - **N° de Orden / NIS:** solo PNT.
 - **Tipo de tarea:** el formulario nuevo **no lo pide**. Las 4 tareas del formulario de Google de MANT (proximidad de tensión, LAMT sin tensión, LABT con tensión, LABT sin tensión) y la tarea «Otra» quedan fuera.
-- **Nivel de tensión:** BT, MT o las dos a la vez (al menos una). Se pide en todos los formularios.
+- **Nivel de tensión:** BT, MT o las dos a la vez (al menos una). En el informe se muestra separado por un guion: `BT`, `MT` o `BT - MT`. Se pide en todos los formularios.
 
 ### 4.5 Métodos de trabajo seguro
 - Los 10 métodos (MTS-01 a MTS-10) valen para los tres sectores. Los métodos futuros se agregan por configuración.
