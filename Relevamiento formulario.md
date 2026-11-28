@@ -57,11 +57,11 @@ El borrador se guarda automáticamente en el dispositivo y se sube al servidor c
 - **N° de cuadrilla:** obligatorio, letras y/o números.
 - **Personal:**
   - Se elige de la nómina de la empresa. Cargos: **oficial, ayudante y chofer**. El cargo propone el rol en la visita, y el inspector lo puede cambiar.
-  - Tiene que haber al menos una persona (sin ella no se puede controlar nada), sin importar el cargo. La cuadrilla puede tener solo oficiales (o choferes), solo ayudantes, o ambos; puede haber más de un oficial y más de un ayudante.
+  - Tiene que haber al menos una persona (sin ella no se puede controlar nada), sin importar el cargo. **Bloques sin personal o sin vehículo:** si no hay ningún oficial (o chofer), el bloque de EPP de oficial queda **no evaluado**; si no hay ayudante, el de ayudante queda **no evaluado**; si no se carga vehículo, quedan **no evaluados** el vehículo y sus herramientas. Un bloque no evaluado no suma ni resta en el total (como un bloque sin respuestas). La cuadrilla puede tener solo oficiales (o choferes), solo ayudantes, o ambos; puede haber más de un oficial y más de un ayudante.
   - **El chofer se evalúa como oficial** (misma lista de EPP).
   - Si la persona no está: se agrega con **nombre y apellido, DNI y cargo**.
 - **Vehículos:**
-  - Se elige de los vehículos activos de la empresa. Uno o varios; al menos uno.
+  - Se elige de los vehículos activos de la empresa. Uno o varios, o ninguno (por ejemplo, una cuadrilla que trabaja a pie).
   - Si no está: se agrega con **dominio, marca, modelo y tipo**. El tipo sale de una lista corta fija (hidrogrúa, hidroelevador, automóvil, utilitario, camioneta, camión).
 - **Claves:** la persona se identifica por **DNI** y el vehículo por **dominio**, siempre dentro de la empresa (asociados a su CUIT o ID). El DNI es el número de legajo y **sale en el informe**.
 

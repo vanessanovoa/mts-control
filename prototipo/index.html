@@ -193,7 +193,6 @@ function validar(p) {
     if (!S.cuadrilla.trim()) e.push("Cargá el N° de cuadrilla.");
     else if (!/^[A-Za-z0-9\-\/ ]+$/.test(S.cuadrilla.trim())) e.push("La cuadrilla solo admite letras y números.");
     if (!S.equipo.length) e.push("Agregá al menos una persona al equipo.");
-    if (!S.vehiculos.length) e.push("Agregá al menos un vehículo.");
   }
   if (p === 2) {
     if (!S.fecha) e.push("Cargá la fecha de la visita.");
@@ -378,7 +377,7 @@ function vEpp() {
 }
 
 function vVehiculos() {
-  if (!S.vehiculos.length) return `<h1>Vehículos y herramientas</h1><div class="info">Primero cargá los vehículos en el paso Equipo.</div>`;
+  if (!S.vehiculos.length) return `<h1>Vehículos y herramientas</h1><div class="info">Esta visita no tiene vehículo (por ejemplo, una cuadrilla a pie). Si corresponde, cargalo en el paso Equipo.</div>`;
   if (!S.vehiculos.some((v) => v.key === S.vehTab)) S.vehTab = S.vehiculos[0].key;
   const v = S.vehiculos.find((x) => x.key === S.vehTab), d = datosVeh(v);
   const o = (S.veh[v.key] = S.veh[v.key] || { chk: {}, herr: {}, obsV: "", obsH: "" });

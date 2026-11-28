@@ -14,7 +14,7 @@ Decisiones y reglas vigentes:
 3. **El Excel será solo para importar el histórico.** Cuando el sistema esté habilitado, el Excel se jubila y queda únicamente el sistema nuevo.
 4. **Multi-cliente (N empresas):** hoy hay 5 empresas, con sus mails y su logo, y 3 inspectores con la imagen de su firma. El relevamiento se hace con un solo cliente de ejemplo, pero agregar clientes no debe requerir cambios de código.
 5. **Todo lo configurable se define por cliente:** métodos MTS (se pueden crear nuevos y definir cuáles usa cada empresa), matriz de herramientas, matriz de vehículos, destinatarios de mail.
-6. **Equipo de trabajo variable:** puede haber más de un oficial, más de un ayudante (o ninguno) y más de un vehículo por inspección; la cuadrilla puede ser solo de oficiales, solo de ayudantes o mixta. Cómo se modela y se puntúa se decide en el diseño.
+6. **Equipo de trabajo variable:** puede haber más de un oficial, más de un ayudante (o ninguno) y más de un vehículo por inspección; la cuadrilla puede ser solo de oficiales, solo de ayudantes o mixta, y puede no tener vehículo (cuadrilla a pie); como mínimo hay una persona. Sin oficial, sin ayudante o sin vehículo (con sus herramientas), ese bloque queda no evaluado. Cómo se modela y se puntúa se decide en el diseño.
 7. **Nivel de tensión:** se elige BT, MT o ambas (al menos una). *(Cambio del 2026-11-28: antes era una sola opción.)*
 8. **El destinatario del mail depende de cada empresa** (en la planilla actual: CyR por sucursal; el resto por empresa).
 9. **Formulario HTML de referencia:** `source/visita_campo/` es una copia en HTML (Flask) del formulario de MANT. Sirve como plantilla de campos y no está en producción.
