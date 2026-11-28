@@ -553,15 +553,16 @@ const A = {
   enviar() {
     errores = [];
     for (let p = 0; p < PASOS.length; p++) { const e = validar(p); if (e.length) { errores = [`Paso «${PASOS[p]}»: ` + e[0]]; S.paso = p; render(true); return; } }
+    const nro = (empresa().ultimo[S.sector] || 0) + 1, codigo = "VC" + S.sector + "-" + empresa().codigo + "-" + String(nro).padStart(3, "0");
     const al = resumenAlertas(), n = S.metodos.filter((m) => m.hecho).length;
     const dest = ["Mail(es) de la empresa " + empresa().nombre, usuario().nombre + " (inspector)", "Consultora (copia)"];
     try { localStorage.removeItem(CLAVE); } catch (e) {}
     $("#nav").innerHTML = ""; $("#stepper").innerHTML = "";
-    $("#vista").innerHTML = `<div class="ok-big"><div class="c">✓</div><h1 style="margin:6px 0">Visita enviada</h1><p class="sub">Simulación: en la maqueta no se guarda ni se manda nada.</p></div>
+    $("#vista").innerHTML = `<div class="ok-big"><div class="c">✓</div><h1 style="margin:6px 0">Visita enviada</h1><p style="font-size:1.15rem;margin:4px 0"><b>Código: ${esc(codigo)}</b></p><p class="sub">Simulación: en la maqueta no se guarda ni se manda nada.</p></div>
       <div class="card"><h2>Mail que saldría ahora</h2><div class="mail">
         <div><span>Para:</span> ${dest.map(esc).join(" · ")}</div>
-        <div><span>Asunto:</span> Visita de campo ${esc(S.sector)} ${esc(empresa().nombre)} · Cuad ${esc(S.cuadrilla)} · ${esc(S.fecha)}</div>
-        <div><span>Adjunto:</span> Informe PDF (${n} método(s), ${S.equipo.length} persona(s), ${S.vehiculos.length} vehículo(s), ${fotos.length} foto(s)) con la firma del inspector</div>
+        <div><span>Asunto:</span> ${esc(codigo)} · Visita de campo ${esc(S.sector)} ${esc(empresa().nombre)} · Cuad ${esc(S.cuadrilla)} · ${esc(S.fecha)}</div>
+        <div><span>Adjunto:</span> ${esc(codigo)}.pdf · Informe (${n} método(s), ${S.equipo.length} persona(s), ${S.vehiculos.length} vehículo(s), ${fotos.length} foto(s)) con la firma del inspector</div>
         <div><span>Registro:</span> el envío queda guardado en la base con fecha y hora.</div></div></div>
       ${al.length ? `<div class="err"><b>Se notifica además al administrador de la empresa y de la consultora</b><ul>${al.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
       <p class="nota">La visita se puede corregir hasta 7 días: el inspector y el administrador pueden editarla, se guarda la versión anterior y sale un mail nuevo marcado CORREGIDO.</p>

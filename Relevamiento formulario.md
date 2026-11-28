@@ -108,10 +108,31 @@ El borrador se guarda automáticamente en el dispositivo y se sube al servidor c
 - Al enviar se genera el informe y **sale el mail enseguida**, a la empresa, al inspector y a la consultora (los destinatarios exactos se definen después). El envío queda registrado en la base.
 - El informe lleva la marca de personal o vehículos no registrados, el DNI de cada persona y la firma.
 
+### 4.9 bis Código de visita
+- Cada visita lleva un código con el formato **`VC` + sector + `-` + código de la empresa + `-` + número**: `VCMANT-CMAS-002`, `VCPNT-CYR-001`, `VCPODA-GV-001` (las planillas actuales usan 2 dígitos: `VCMANT-CMAS-02`).
+- **Código de la empresa:** dato nuevo de cada empresa (corto y único), se define **al dar de alta la empresa**.
+- **Contador:** correlativo **por sector y empresa**, sin reiniciar por año, con **3 dígitos** (`001`; pasa a `1000` sin romperse).
+- **Se asigna al enviar**, de forma atómica; los borradores no consumen número. Si la importación del histórico trae códigos, el contador sigue desde el último de cada empresa y sector.
+- **Dónde aparece:** encabezado y pie de cada página del informe, asunto del mail, nombre del PDF y mensaje de «Visita enviada» («Visita enviada. Código: …»).
+- **Correcciones:** conservan el mismo código y el informe agrega la versión (`VCMANT-CMAS-002 · v2`), con una franja roja «CORREGIDO» arriba, fecha, quién y qué se corrigió.
+
 ### 4.10 Edición posterior
 - Pueden editar la visita **el inspector que la cargó y el administrador**, hasta **1 semana** después; pasado ese plazo queda cerrada.
 - Cada edición **conserva la versión anterior**, deja registrado el cambio y envía un mail nuevo marcado **CORREGIDO**.
 - Si edita el inspector no firma de nuevo. Si edita el administrador, el informe muestra al pie «Modificado por …».
+
+### 4.11 Informe PDF (muestra en `prototipo/informe/`)
+La muestra (`informe-muestra.pdf`, y `informe-muestra-corregido.pdf` para una corrección) se genera con `node prototipo/informe/generar.cjs` a partir de datos inventados y de los pesos de este documento. Define cómo es el informe que sale al enviar:
+- **Encabezado:** logo de GV a la izquierda y logo de la empresa a la derecha (si la empresa no tiene logo, su nombre en texto); título «Visita de campo · sector»; empresa, CUIT, sucursal y **código de visita**. El código también va en el pie de cada página, con «Página X de Y».
+- **Primera página:** score total con semáforo (90 % o más Satisfactorio; 75 % a menos de 90 % Aceptable; menos de 75 % Requiere atención) y una barra por bloque (métodos, EPP de oficiales y chofer, EPP de ayudantes, herramientas, vehículos) con sus puntos; datos de la visita (fecha, hora, cuadrilla, inspector, dirección, ciudad, sucursal, RA-9, nivel de tensión); equipo con DNI y rol; vehículos; carteles rojos de **no registrado / bloqueado** y aviso para la empresa; leyenda del cálculo.
+- **Sin sección «Tareas»:** el tipo de tarea no se pide; queda solo el nivel de tensión.
+- **Métodos:** una tabla por método con los 10 pasos, peso y Sí / No / N/A; los «No» van resaltados.
+- **EPP, herramientas y vehículo:** una matriz por tipo, con un ítem por fila y una columna por persona o vehículo (Bien / Regular / Mal / No / N/A). Cada estado lleva texto además de color.
+- **Debajo de cada tabla o matriz**, en este orden: **Observaciones** (siempre se muestra el recuadro; «Sin observaciones» si está vacío) y **Hallazgos** (ítems en «No» o «Mal»; «Sin hallazgos» si no hay). Así se contrasta lo marcado con lo que el inspector aclaró. En EPP y herramientas, las observaciones y los hallazgos van por persona o por vehículo.
+- **Cierre:** observación general, fotos (de 1 a 5, con leyenda) y firma dibujada con nombre del inspector, fecha y hora; a quién se notificó.
+- **Corrección:** franja roja arriba «CORREGIDO · VERSIÓN n» con fecha, quién corrigió y qué se corrigió; código con versión (`VCMANT-DNOR-002 · v2`); al pie, versión y fecha. Si corrige el administrador, «Modificado por …».
+- **Peso:** con 5 fotos de 1600 px (unos 340 KB cada una) el PDF pesa cerca de 1,7 MB; con fotos reales de celular se espera entre 1,5 y 3 MB.
+- **Pendiente:** el informe de PNT y PODA usa esta misma plantilla por ahora; el logo de cada empresa se carga al darla de alta.
 
 ## 5. Cálculo (reglas ya definidas)
 
@@ -164,7 +185,8 @@ Se usaron para poder armarla y no tuvieron objeciones al probarla. Se pueden cam
 - [ ] **Persona con rol distinto al cargo:** definir qué se informa cuando el rol en la visita difiere del cargo de la nómina.
 - [ ] **Importación del histórico:** cada método cargado en los 4 selectores viejos pasa a ser un método de la lista nueva; los «No Aplica» se descartan.
 - [ ] **Copias en HTML de PNT y PODA** para confirmar sus campos.
-- [ ] **Sección «Tareas» del informe:** qué muestra ahora que no hay tipo de tarea.
+- [x] **Sección «Tareas» del informe:** se elimina; queda solo el nivel de tensión en «Datos de la visita».
+- [x] **Semáforo del informe:** 90 % o más Satisfactorio; 75 % a menos de 90 % Aceptable; menos de 75 % Requiere atención.
 
 ## 10. Anexo: catálogo para la maqueta
 

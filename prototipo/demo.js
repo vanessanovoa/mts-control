@@ -14,6 +14,7 @@ window.DEMO = {
       id: "A",
       nombre: "Empresa Demo Norte S.R.L.",
       cuit: "30-00000001-1",
+      codigo: "DNOR", ultimo: { MANT: 1, PNT: 0, PODA: 0 },
       sucursales: ["Sucursal Centro", "Sucursal Costa", "Sucursal Valle"],
       personas: [
         { id: "a1", nombre: "Juan Pérez", dni: "10000001", cargo: "Oficial", estado: "validado" },
@@ -34,6 +35,7 @@ window.DEMO = {
       id: "B",
       nombre: "Empresa Demo Sur S.A.",
       cuit: "30-00000002-2",
+      codigo: "DSUR", ultimo: { MANT: 0, PNT: 0, PODA: 0 },
       sucursales: ["Sucursal Puerto", "Sucursal Sierra"],
       personas: [
         { id: "b1", nombre: "Pablo Suárez", dni: "20000001", cargo: "Oficial", estado: "validado" },
