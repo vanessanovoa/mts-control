@@ -109,9 +109,10 @@ Errores de copia en AutoCrat que conviene no heredar: el nombre del archivo de P
 
 Cada servicio tiene un trabajo de AutoCrat que corre al recibir una respuesta y genera el informe en PDF y el mail. Es la función que el sistema nuevo tiene que reemplazar.
 
-- **Plantilla:** un Google Doc con etiquetas `<<campo>>` y una imagen para el logo de la empresa. Todavía no fue relevada, así que no se conocen las secciones ni el diseño del informe.
+- **Plantilla:** un Google Doc con etiquetas `<<campo>>` y una imagen para el logo de la empresa. Relevada la de MANT (`source/templates/Mantenimiento GV.docx`; es el formato de referencia). Estructura del informe, en orden: logo y empresa; título «Visita de campo»; score total; datos del equipo (N° de visita, cuadrilla, oficiales, ayudantes, vehículo, profesional actuante); datos de la visita (fecha, hora, dirección, ciudad, sucursal, NIS/RA-9); tareas (tarea, nivel de tensión); tabla de los 10 métodos con la marca X; hasta 4 bloques «Método aplicado» (nombre, puntaje, pasos cumple/no cumple y observaciones); 5.1 EPP oficiales (14 ítems, puntaje y observaciones); 5.2 EPP ayudantes (6); 6. Herramientas (15); 7. Vehículos (11); «Se notificó a» (mails); registro fotográfico (hasta 5 fotos) y firma del inspector. Errores de la plantilla que no hay que heredar: la numeración de ayudantes continúa la del oficial (5.1.15 a 5.1.20), los ítems de vehículo repiten la numeración 6,x y hay dos secciones «7».
+- **Pendiente de las plantillas:** los Docs de PNT y PODA.
 - **Salida:** un PDF por visita, en una carpeta de Drive, con el nombre `VISITA DE CAMPO <servicio> <Empresa> <Fecha> CUAD <N°>`.
-- **Destinatarios:** la columna `mails` (regla de empresa y sucursal) y copia fija a la administración de GV Soluciones.
+- **Destinatarios:** de 1 a 4 personas de la empresa evaluada, con copia a la consultora (GV Soluciones). La columna `mails` de hoy aplica la regla de empresa y sucursal.
 - **Asunto:** `Visita de campo <servicio> <Empresa> <ID> Cuad Nro <N°> <Fecha>`.
 - **Cuerpo:** mensaje formal con N° de visita, profesional asignado, fecha y cuadrilla, que adjunta el informe con el detalle de las tareas y cierra con "Saludos cordiales, GV Soluciones".
 - **Disparador:** al recibir la respuesta del formulario; no hay disparo por horario.
@@ -163,13 +164,14 @@ El sistema nuevo tiene que cubrir de punta a punta lo que hoy hacen Google Forms
 
 Quedan datos por conseguir y decisiones por tomar antes de poder diseñar.
 
-- [ ] Plantilla del informe: el Google Doc que usa AutoCrat, para replicar secciones y diseño del PDF.
-- [ ] Quién recibe el informe: si se sigue enviando por mail a las empresas, o si ellas entran al sistema con un rol propio.
+- [x] Plantilla del informe de MANT: relevada (`source/templates/Mantenimiento GV.docx`). Faltan las de PNT y PODA.
+- [x] Quién recibe el informe: de 1 a 4 personas de la empresa evaluada por mail, con copia a la consultora. Queda abierto si las empresas también tendrán acceso al sistema.
 - [ ] Pesos de PNT y PODA: confirmar que son los de MANT y verificar la hoja `puntaje` de cada una.
 - [ ] Reglas de mail por sucursal para las empresas que no son CyR.
 - [ ] Vehículos múltiples: cómo se calcula el puntaje del rubro con más de un vehículo (promedio, suma o el peor).
 - [ ] Oficiales y ayudantes múltiples: si cada uno se puntúa por separado o se evalúa el equipo; hoy hay un solo juego de respuestas por visita.
 - [ ] Visita sin ayudante: cómo se trata el rubro en el total (no evaluado, como un bloque vacío).
 - [ ] "SI, Mal": si debe seguir contando como cumplido o restar puntos.
+- [x] Métodos: los 10 métodos MTS valen para los tres servicios (MANT, PNT y PODA).
 - [ ] Métodos por empresa: si una empresa solo puede elegir sus métodos habilitados o puede evaluar cualquiera.
 - [ ] Copias en HTML: confirmar que la de MANT es fiel al Google Form y conseguir las de PNT y PODA.

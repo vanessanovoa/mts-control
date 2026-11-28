@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MTS Control · Visita de campo (maqueta)</title>
+<style>
+:root{
+  --b50:#EEF4FC;--b100:#D9E6F7;--b200:#B3CDEF;--b500:#2468BE;--b600:#1553A3;--b700:#0F4183;--b900:#082549;
+  --s50:#F8FAFC;--s100:#F1F5F9;--s200:#E2E8F0;--s300:#CBD5E1;--s400:#94A3B8;--s500:#64748B;--s700:#334155;--s900:#0F172A;
+  --rojo:#DC2626;--rojo-bg:#FEE2E2;--ambar:#B45309;--ambar-bg:#FEF3C7;--verde:#15803D;--verde-bg:#DCFCE7;
+  --bg:#F6F8FC;--surface:#fff;--line:var(--s200);--txt:var(--s900);--muted:var(--s500);--primary:var(--b600);
+  --r:12px;--r-sm:8px;--sh:0 1px 2px rgba(15,23,42,.05),0 1px 3px rgba(15,23,42,.04);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0B1220;--surface:#111A2E;--line:#243049;--txt:#E6ECF7;--muted:#93A1BC;--primary:#5B9BEA;
+    --s50:#0F1830;--s100:#16213A;--s200:#243049;--s300:#34425F;--b50:#13213C;--b100:#1B2E52;--b200:#27427A;
+    --rojo-bg:#3A1518;--ambar-bg:#3B2A0C;--verde-bg:#0F2E1B;--rojo:#F87171;--ambar:#FBBF24;--verde:#4ADE80}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Inter,sans-serif;padding-bottom:84px}
+.top{position:sticky;top:0;z-index:20;background:var(--b900);color:#fff;padding:10px 16px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.top b{font-size:15px}
+.top small{opacity:.8;display:block;font-size:12px}
+.top select{background:#ffffff1f;color:#fff;border:1px solid #ffffff44;border-radius:8px;padding:6px 8px;font-size:13px;max-width:52vw}
+.top select option{color:#000}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+.steps{display:flex;gap:6px;overflow-x:auto;padding:12px 16px;scrollbar-width:none;background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:56px;z-index:15}
+.steps::-webkit-scrollbar{display:none}
+.st{flex:0 0 auto;display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--s50);color:var(--muted);border-radius:999px;padding:5px 11px;font-size:13px;white-space:nowrap;cursor:default}
+.st i{font-style:normal;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--s200);color:var(--s700);font-size:11px;font-weight:700}
+.st.on{background:var(--primary);border-color:var(--primary);color:#fff}.st.on i{background:#fff;color:var(--primary)}
+.st.ok{color:var(--verde);border-color:var(--verde)}.st.ok i{background:var(--verde);color:#fff}
+.st.ok,.st.on{cursor:pointer}
+h1{font-size:21px;margin:18px 0 4px}
+h2{font-size:17px;margin:0 0 4px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:16px;margin:0 0 14px}
+label.f{display:block;font-weight:600;font-size:14px;margin:0 0 12px}
+label.f>span.h{display:block;font-weight:400;color:var(--muted);font-size:13px;margin-top:2px}
+.req::after{content:" *";color:var(--rojo)}
+input[type=text],input[type=date],input[type=time],select,textarea{width:100%;font:inherit;color:var(--txt);background:var(--surface);border:1px solid var(--s300);border-radius:var(--r-sm);padding:11px 12px;margin-top:5px;min-height:44px}
+textarea{min-height:88px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid var(--b200);outline-offset:1px;border-color:var(--primary)}
+.row{display:grid;gap:12px}
+@media(min-width:560px){.row.c2{grid-template-columns:1fr 1fr}}
+.btn{font:inherit;font-weight:600;border:1px solid var(--s300);background:var(--surface);color:var(--txt);border-radius:var(--r-sm);padding:11px 16px;min-height:44px;cursor:pointer}
+.btn.p{background:var(--primary);border-color:var(--primary);color:#fff}
+.btn.g{border-style:dashed;color:var(--primary);width:100%}
+.btn.s{padding:7px 12px;min-height:36px;font-size:14px}
+.btn.x{color:var(--rojo);border-color:var(--rojo-bg);background:var(--rojo-bg)}
+.btn:disabled{opacity:.5}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--surface);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:space-between}
+.nav .btn{flex:1;max-width:340px}
+.err{background:var(--rojo-bg);color:var(--rojo);border:1px solid var(--rojo);border-radius:var(--r-sm);padding:10px 14px;margin:14px 0}
+.err b{display:block;margin-bottom:4px}.err ul{margin:0;padding-left:20px}
+.info{background:var(--b50);border:1px solid var(--b200);border-radius:var(--r-sm);padding:10px 14px;margin:0 0 14px;font-size:14px}
+.pill{display:inline-block;border-radius:999px;font-size:12px;font-weight:700;padding:2px 9px;vertical-align:middle}
+.pill.rojo{background:var(--rojo);color:#fff}
+.pill.ambar{background:var(--ambar-bg);color:var(--ambar);border:1px solid var(--ambar)}
+.pill.verde{background:var(--verde-bg);color:var(--verde)}
+.pill.gris{background:var(--s100);color:var(--muted);border:1px solid var(--line)}
+.item{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;border:1px solid var(--line);border-radius:var(--r-sm);padding:10px 12px;margin:0 0 8px;background:var(--s50)}
+.item.alerta{border-color:var(--rojo);background:var(--rojo-bg)}
+.item .t{font-weight:600}.item .m{font-size:13px;color:var(--muted)}
+.item select{width:auto;min-height:36px;padding:6px 8px;margin:6px 0 0}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.seg button{flex:1 1 0;min-width:64px;font:inherit;font-weight:600;font-size:14px;border:1px solid var(--s300);background:var(--surface);color:var(--txt);border-radius:var(--r-sm);padding:9px 6px;min-height:42px;cursor:pointer}
+.seg button.on.SI,.seg button.on.Bien{background:var(--verde);border-color:var(--verde);color:#fff}
+.seg button.on.NO,.seg button.on.Mal{background:var(--rojo);border-color:var(--rojo);color:#fff}
+.seg button.on.BT,.seg button.on.MT{background:var(--primary);border-color:var(--primary);color:#fff}
+.seg button.on.NA,.seg button.on.Regular{background:var(--ambar);border-color:var(--ambar);color:#fff}
+.chk{border-top:1px solid var(--line);padding:12px 0}
+.chk:first-child{border-top:0}
+.chk .q{font-size:15px}.chk .q b{color:var(--muted);font-weight:600;margin-right:6px}
+.chk .sub2{margin-top:8px;padding-left:10px;border-left:3px solid var(--b200)}
+.chk .sub2 small{color:var(--muted);font-size:12px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:0 0 10px;margin:0 0 6px}
+.tabs button{flex:0 0 auto;font:inherit;border:1px solid var(--s300);background:var(--surface);color:var(--txt);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+.tabs button.on{background:var(--primary);border-color:var(--primary);color:#fff}
+.tabs button .ck{color:var(--verde);font-weight:700}.tabs button.on .ck{color:#fff}
+.prog{height:6px;background:var(--s200);border-radius:99px;overflow:hidden;margin:8px 0 12px}.prog i{display:block;height:100%;background:var(--verde)}
+.fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-top:12px}
+.fotos div{position:relative;border-radius:var(--r-sm);overflow:hidden;border:1px solid var(--line);aspect-ratio:1}
+.fotos img{width:100%;height:100%;object-fit:cover;display:block}
+.fotos button{position:absolute;top:4px;right:4px;border:0;background:#000a;color:#fff;border-radius:50%;width:28px;height:28px;font-size:16px;cursor:pointer}
+canvas.firma{width:100%;height:190px;border:2px dashed var(--s300);border-radius:var(--r-sm);background:#fff;touch-action:none;display:block}
+.sum{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:14px}.sum div{background:var(--s50);border:1px solid var(--line);border-radius:var(--r-sm);padding:8px 10px}.sum b{display:block;font-size:12px;color:var(--muted);font-weight:600}
+.ban{background:var(--ambar-bg);border:1px solid var(--ambar);border-radius:var(--r-sm);padding:12px 14px;margin:14px 0;font-size:14px}
+.ban .acc{display:flex;gap:8px;margin-top:8px}
+.mail{border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface);font-size:14px;overflow:hidden}
+.mail>div{padding:8px 12px;border-bottom:1px solid var(--line)}.mail>div:last-child{border:0}.mail span{color:var(--muted)}
+.ok-big{text-align:center;padding:10px 0}.ok-big .c{width:56px;height:56px;border-radius:50%;background:var(--verde);color:#fff;display:grid;place-items:center;font-size:30px;margin:6px auto}
+.nota{font-size:12px;color:var(--muted)}
+.hide{display:none}
+</style>
+</head>
+<body>
+<header class="top">
+  <div><b>MTS Control · Visita de campo</b><small id="guardado">Maqueta · sin guardar</small></div>
+  <select id="rol" aria-label="Vista de la maqueta"></select>
+</header>
+<nav class="steps" id="stepper" aria-label="Pasos"></nav>
+<main class="wrap" id="vista"></main>
+<div class="nav" id="nav"></div>
+
+<script src="catalogo.js"></script>
+<script src="demo.js"></script>
+<script>
+"use strict";
+/* ============================================================
+   Maqueta del formulario de visita de campo (una sola para todos los servicios).
+   No guarda nada en servidor, no calcula puntajes y no envía mails: es para probar la carga.
+   ============================================================ */
+const CAT = window.CATALOGO, DEMO = window.DEMO;
+const CLAVE = "mts_proto_borrador_v1";
+const PASOS = ["Inicio", "Equipo", "Visita", "Métodos", "EPP", "Vehículos", "Fotos", "Firma"];
+const ESTADOS_EPP = ["Bien", "Regular", "Mal"];
+
+/* ---------- Estado ---------- */
+const nuevoEstado = () => ({
+  rol: "consultor", empresaId: "", sector: "",
+  cuadrilla: "", equipo: [], vehiculos: [], formPersona: false, formVeh: false,
+  fecha: "", hora: "", sucursal: "", sucursalNueva: "", ciudad: "", ciudadOtra: "", direccion: "", ra9: "", nis: "",
+  tension: "",
+  metodos: [], metodoActivo: null, preguntando: false, eligiendo: false,
+  epp: {}, eppTab: "", veh: {}, vehTab: "",
+  obsGeneral: "", firma: "", paso: 0, vistos: 0, guardadoEn: "",
+});
+let S = nuevoEstado();
+let fotos = [];          // archivos elegidos (no se guardan en el borrador de la maqueta)
+let errores = [];
+let uid = 1;
+
+/* ---------- Utilidades ---------- */
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const empresa = () => DEMO.empresas.find((e) => e.id === S.empresaId);
+const delSector = (it) => it.s.includes(S.sector);
+const lista = (arr) => arr.filter(delSector);
+const sectorNombre = () => (DEMO.sectores.find((x) => x.id === S.sector) || {}).nombre || "";
+const nid = (p) => p + uid++;
+
+function guardar() {
+  try {
+    S.guardadoEn = new Date().toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit" });
+    localStorage.setItem(CLAVE, JSON.stringify({ S, uid }));
+    $("#guardado").textContent = "Borrador guardado " + S.guardadoEn;
+  } catch (e) { $("#guardado").textContent = "Maqueta · sin guardar"; }
+}
+let tGuardar;
+const guardarLuego = () => { clearTimeout(tGuardar); tGuardar = setTimeout(guardar, 400); };
+function hayBorrador() {
+  try {
+    const d = JSON.parse(localStorage.getItem(CLAVE) || "null");
+    return d && d.S && (d.S.empresaId || d.S.paso > 0) ? d : null;
+  } catch (e) { return null; }
+}
+
+/* ---------- Banderas de personas y vehículos ----------
+   "nuevo": se cargó al vuelo y no está en la nómina.
+   "bloqueado": la persona ya estaba cargada pero sigue pendiente de validar por la empresa. */
+function buscarPersonaPorDni(dni) { return empresa().personas.find((p) => p.dni === dni); }
+function buscarVehPorDominio(dom) { return empresa().vehiculos.find((v) => v.dominio === dom); }
+function estadoPersona(m) {
+  if (m.personaId) { const p = empresa().personas.find((x) => x.id === m.personaId); return p.estado === "pendiente" ? "bloqueado" : "ok"; }
+  return "nuevo";
+}
+function estadoVeh(v) {
+  if (v.vehId) { const x = empresa().vehiculos.find((q) => q.id === v.vehId); return x.estado === "pendiente" ? "bloqueado" : "ok"; }
+  return "nuevo";
+}
+const datosPersona = (m) => (m.personaId ? empresa().personas.find((p) => p.id === m.personaId) : m.nuevo);
+const datosVeh = (v) => (v.vehId ? empresa().vehiculos.find((x) => x.id === v.vehId) : v.nuevo);
+const pillEstado = (e) =>
+  e === "bloqueado" ? '<span class="pill rojo">BLOQUEADO · sigue sin validar</span>'
+  : e === "nuevo" ? '<span class="pill rojo">No registrado · pendiente de validar</span>' : '<span class="pill verde">En nómina</span>';
+
+/* Quién se evalúa con qué lista de EPP: el chofer se toma como oficial por ahora. */
+const listaEpp = (rol) => (rol === "Ayudante" ? lista(CAT.epp_ayudante) : lista(CAT.epp_oficial));
+const evaluados = () => S.equipo.map((m) => ({ m, d: datosPersona(m) }));
+
+/* ---------- Validaciones por paso ---------- */
+function validar(p) {
+  const e = [];
+  if (p === 0) {
+    if (!S.empresaId) e.push("Elegí la empresa.");
+    if (!S.sector) e.push("Elegí el sector a controlar.");
+  }
+  if (p === 1) {
+    if (!S.cuadrilla.trim()) e.push("Cargá el N° de cuadrilla.");
+    else if (!/^[A-Za-z0-9\-\/ ]+$/.test(S.cuadrilla.trim())) e.push("La cuadrilla solo admite letras y números.");
+    if (!S.equipo.length) e.push("Agregá al menos una persona al equipo.");
+    else if (!S.equipo.some((m) => m.rol === "Oficial" || m.rol === "Chofer")) e.push("Tiene que haber al menos un oficial (o chofer).");
+    if (!S.vehiculos.length) e.push("Agregá al menos un vehículo.");
+  }
+  if (p === 2) {
+    if (!S.fecha) e.push("Cargá la fecha de la visita.");
+    if (!S.hora) e.push("Cargá la hora de la visita.");
+    if (!S.sucursal) e.push("Elegí la sucursal."); else if (S.sucursal === "__nueva" && !S.sucursalNueva.trim()) e.push("Escribí el nombre de la sucursal nueva.");
+    if (!S.ciudad) e.push("Elegí la ciudad."); else if (S.ciudad === "__otra" && !S.ciudadOtra.trim()) e.push("Escribí la ciudad.");
+    if (!S.direccion.trim()) e.push("Cargá la dirección donde se desarrolla la tarea.");
+    if (!S.ra9.trim()) e.push("Cargá el N° de formulario RA-9.");
+    if (S.sector === "PNT" && !S.nis.trim()) e.push("Cargá el N° de Orden / NIS (PNT).");
+    if (!S.tension) e.push("Elegí el nivel de tensión (BT o MT).");
+  }
+  if (p === 3) {
+    if (S.metodoActivo) e.push("Terminá de completar el método abierto (los 10 pasos).");
+    else if (!S.metodos.some((m) => m.hecho)) e.push("Evaluá al menos un método de trabajo seguro.");
+  }
+  if (p === 4) {
+    evaluados().forEach(({ m, d }) => {
+      const faltan = faltanEpp(m);
+      if (faltan) e.push(`EPP de ${d.nombre}: faltan ${faltan} ítem(s) por completar.`);
+    });
+  }
+  if (p === 5) {
+    S.vehiculos.forEach((v) => {
+      const d = datosVeh(v), f = faltanVeh(v);
+      if (f) e.push(`Vehículo ${d.dominio}: faltan ${f} ítem(s) por completar.`);
+    });
+  }
+  if (p === 6) { if (!fotos.length) e.push("Subí al menos una foto de la tarea."); }
+  if (p === 7) { if (!S.firma) e.push("Falta la firma del inspector."); }
+  return e;
+}
+function faltanEpp(m) {
+  const r = (S.epp[m.key] || {}).r || {};
+  return listaEpp(m.rol).filter((it) => { const x = r[it.t]; return !x || !x.c || (x.c === "SI" && !x.e); }).length;
+}
+function faltanVeh(v) {
+  const o = S.veh[v.key] || {}, c = o.chk || {}, h = o.herr || {};
+  return lista(CAT.vehiculo).filter((it) => !c[it.t]).length +
+    lista(CAT.herramientas).filter((it) => { const x = h[it.t]; return !x || !x.c || (x.c === "SI" && !x.e); }).length;
+}
+const pasoOk = (p) => validar(p).length === 0;
+
+/* ---------- Componentes ---------- */
+function seg(act, key, item, valor, opciones, etiquetas = {}) {
+  return `<div class="seg">${opciones.map((o) =>
+    `<button type="button" class="${o.replace("/", "")}${valor === o.replace("/", "") ? " on" : ""}" data-act="${act}" data-k="${esc(key)}" data-i="${esc(item)}" data-v="${o}">${etiquetas[o] || o}</button>`).join("")}</div>`;
+}
+const opciones = (arr, sel, vacio = "Seleccioná…") =>
+  `<option value="">${vacio}</option>` + arr.map((x) => `<option value="${esc(x.v ?? x)}"${(x.v ?? x) === sel ? " selected" : ""}>${esc(x.t ?? x)}</option>`).join("");
+const campo = (titulo, ruta, valor, { tipo = "text", req = true, ayuda = "", ph = "", max = "" } = {}) =>
+  `<label class="f"><span class="${req ? "req" : ""}">${titulo}</span>${ayuda ? `<span class="h">${ayuda}</span>` : ""}
+   <input type="${tipo}" data-b="${ruta}" value="${esc(valor)}" placeholder="${esc(ph)}" ${max ? `maxlength="${max}"` : ""} autocomplete="off"></label>`;
+
+/* ---------- Pasos ---------- */
+function vInicio() {
+  const consultor = S.rol === "consultor";
+  const e = empresa();
+  return `<h1>Nueva visita de campo</h1><p class="sub">Un solo formulario para todos los sectores.</p>
+  <div class="card">
+    <label class="f"><span class="req">Empresa</span>
+      ${consultor
+        ? `<span class="h">Como consultor podés cargar para cualquier empresa. Los datos que siguen son solo de la empresa elegida.</span>
+           <select data-b="empresaId" data-r="inicio">${opciones(DEMO.empresas.map((x) => ({ v: x.id, t: x.nombre })), S.empresaId)}</select>`
+        : `<span class="h">Tu usuario pertenece a esta empresa: no hace falta elegirla.</span><input type="text" value="${esc(e.nombre)}" disabled>`}
+    </label>
+    <label class="f"><span class="req">Sector a controlar</span><span class="h">Define las listas de EPP y herramientas y los campos propios.</span>
+      <select data-b="sector" data-r="inicio" ${S.empresaId ? "" : "disabled"}>${opciones(DEMO.sectores.map((x) => ({ v: x.id, t: x.nombre + " (" + x.id + ")" })), S.sector, S.empresaId ? "Seleccioná…" : "Elegí primero la empresa")}</select>
+    </label>
+    <p class="nota">Inspector: <b>${esc(usuario().nombre)}</b> (ya identificado al ingresar). Más sectores se suman desde la configuración.</p>
+  </div>`;
+}
+const usuario = () => (S.rol === "consultor" ? { nombre: "Inspector Demo (consultora)" } : { nombre: "Inspector Demo (Empresa Norte)" });
+
+function vEquipo() {
+  const e = empresa();
+  const usadosP = S.equipo.map((m) => m.personaId).filter(Boolean);
+  const usadosV = S.vehiculos.map((v) => v.vehId).filter(Boolean);
+  const dispP = e.personas.filter((p) => !usadosP.includes(p.id));
+  const dispV = e.vehiculos.filter((v) => !usadosV.includes(v.id));
+  return `<h1>Equipo de trabajo</h1><p class="sub">${esc(e.nombre)} · ${esc(S.sector)}</p>
+  <div class="card">${campo("N° de cuadrilla", "cuadrilla", S.cuadrilla, { ayuda: "Puede llevar números y letras.", max: 12 })}</div>
+
+  <div class="card"><h2>Personal</h2><p class="sub">Elegí de la nómina de la empresa. El chofer se evalúa como oficial.</p>
+    ${S.equipo.map((m) => { const d = datosPersona(m), st = estadoPersona(m);
+      return `<div class="item ${st !== "ok" ? "alerta" : ""}"><div><div class="t">${esc(d.nombre)}</div><div class="m">DNI ${esc(d.dni)}</div><div style="margin:4px 0">${pillEstado(st)}</div>
+        <select data-b="equipo.${m.key}.rol" data-r="equipo" aria-label="Rol en esta visita">${DEMO.cargos.map((c) => `<option${c === m.rol ? " selected" : ""}>${c}</option>`).join("")}</select></div>
+        <button class="btn s x" data-act="quitarPersona" data-k="${m.key}" aria-label="Quitar">Quitar</button></div>`; }).join("") || '<p class="nota">Todavía no agregaste personas.</p>'}
+    <label class="f" style="margin-top:12px"><span>Agregar de la nómina</span>
+      <select id="selPersona">${`<option value="">Seleccioná una persona…</option>` + dispP.map((p) => `<option value="${p.id}">${esc(p.nombre)} · ${esc(p.cargo)}${p.estado === "pendiente" ? " ⚠ pendiente de validar" : ""}</option>`).join("")}</select></label>
+    <button class="btn s" data-act="addPersona">Agregar a la visita</button>
+    <p style="margin:14px 0 8px"><button class="btn g" data-act="togPersona">${S.formPersona ? "Cancelar" : "＋ La persona no está en la lista: agregarla"}</button></p>
+    ${S.formPersona ? `<div class="info"><b>Persona nueva</b><br>Queda como «no registrada» en el informe hasta que la empresa la valide.
+      <div class="row c2" style="margin-top:10px"><label class="f"><span class="req">Nombre y apellido</span><input type="text" id="pNombre" autocomplete="off"></label>
+      <label class="f"><span class="req">DNI</span><input type="text" id="pDni" inputmode="numeric" maxlength="8" autocomplete="off"></label></div>
+      <label class="f"><span class="req">Cargo</span><select id="pCargo">${DEMO.cargos.map((c) => `<option>${c}</option>`).join("")}</select></label>
+      <button class="btn p s" data-act="guardarPersona">Agregar a la visita</button></div>` : ""}
+  </div>
+
+  <div class="card"><h2>Vehículos</h2><p class="sub">Uno o varios. Cada uno tendrá su control de vehículo y de herramientas.</p>
+    ${S.vehiculos.map((v) => { const d = datosVeh(v), st = estadoVeh(v);
+      return `<div class="item ${st !== "ok" ? "alerta" : ""}"><div><div class="t">${esc(d.dominio)} · ${esc(d.tipo)}</div><div class="m">${esc(d.marca)} ${esc(d.modelo)}</div><div style="margin-top:4px">${pillEstado(st)}</div></div>
+        <button class="btn s x" data-act="quitarVeh" data-k="${v.key}">Quitar</button></div>`; }).join("") || '<p class="nota">Todavía no agregaste vehículos.</p>'}
+    <label class="f" style="margin-top:12px"><span>Agregar de los vehículos activos</span>
+      <select id="selVeh"><option value="">Seleccioná un vehículo…</option>${dispV.map((v) => `<option value="${v.id}">${esc(v.dominio)} · ${esc(v.tipo)} · ${esc(v.marca)} ${esc(v.modelo)}${v.estado === "pendiente" ? " ⚠ pendiente de validar" : ""}</option>`).join("")}</select></label>
+    <button class="btn s" data-act="addVeh">Agregar a la visita</button>
+    <p style="margin:14px 0 8px"><button class="btn g" data-act="togVeh">${S.formVeh ? "Cancelar" : "＋ El vehículo no está en la lista: agregarlo"}</button></p>
+    ${S.formVeh ? `<div class="info"><b>Vehículo nuevo</b><br>Queda como «no registrado» hasta que la empresa lo valide.
+      <div class="row c2" style="margin-top:10px"><label class="f"><span class="req">Dominio</span><input type="text" id="vDominio" maxlength="8" autocomplete="off" style="text-transform:uppercase"></label>
+      <label class="f"><span class="req">Tipo</span><select id="vTipo">${DEMO.tiposVehiculo.map((t) => `<option>${t}</option>`).join("")}</select></label>
+      <label class="f"><span class="req">Marca</span><input type="text" id="vMarca" autocomplete="off"></label>
+      <label class="f"><span class="req">Modelo</span><input type="text" id="vModelo" autocomplete="off"></label></div>
+      <button class="btn p s" data-act="guardarVeh">Agregar a la visita</button></div>` : ""}
+  </div>`;
+}
+
+function vVisita() {
+  const e = empresa();
+  return `<h1>Datos de la visita</h1><p class="sub">Cargá la fecha y hora reales de la visita, aunque el informe se haga después.</p>
+  <div class="card"><div class="row c2">${campo("Fecha de la visita", "fecha", S.fecha, { tipo: "date" })}${campo("Hora de la visita", "hora", S.hora, { tipo: "time" })}</div>
+    <label class="f"><span class="req">Sucursal</span><select data-b="sucursal" data-r="visita">${opciones([...e.sucursales, { v: "__nueva", t: "Otra… (agregar sucursal nueva)" }], S.sucursal)}</select></label>
+    ${S.sucursal === "__nueva" ? `<div class="info">La sucursal nueva queda <b>pendiente de validar</b> por el administrador.</div>${campo("Nombre de la sucursal nueva", "sucursalNueva", S.sucursalNueva)}` : ""}
+    <label class="f"><span class="req">Ciudad / Localidad</span><select data-b="ciudad" data-r="visita">${opciones([...DEMO.ciudades, { v: "__otra", t: "Otra… (se amplió el rango de desplazamiento)" }], S.ciudad)}</select></label>
+    ${S.ciudad === "__otra" ? campo("Ciudad / Localidad", "ciudadOtra", S.ciudadOtra) : ""}
+    ${campo("Dirección donde se desarrolla la tarea", "direccion", S.direccion)}
+    <div class="row c2">${campo("N° de formulario RA-9", "ra9", S.ra9)}${S.sector === "PNT" ? campo("N° de Orden / NIS", "nis", S.nis, { ayuda: "Solo PNT" }) : ""}</div>
+  </div>
+  <div class="card">
+    <div class="f" style="margin:0"><span class="req" style="font-weight:600;font-size:14px">Nivel de tensión</span>
+      ${seg("tension", "x", "x", S.tension, ["BT", "MT"], { BT: "Baja tensión (BT)", MT: "Media tensión (MT)" })}</div>
+  </div>`;
+}
+
+/* Métodos: lista de hasta 10, sin repetir. Al terminar uno se pregunta si se quiere analizar otro. */
+function vMetodos() {
+  const usados = S.metodos.map((m) => m.id);
+  const libres = CAT.metodos.filter((m) => !usados.includes(m.id));
+  const act = S.metodoActivo ? S.metodos.find((m) => m.id === S.metodoActivo) : null;
+  let html = `<h1>Métodos de trabajo seguro</h1><p class="sub">Evaluá cada método aplicado en la tarea. Cada método tiene 10 pasos y no se puede repetir. Evaluados: <b>${S.metodos.filter((m) => m.hecho).length}</b> de ${CAT.metodos.length}.</p>`;
+  const hechos = S.metodos.filter((m) => m.hecho && m.id !== S.metodoActivo);
+  html += hechos.map((m) => { const def = CAT.metodos.find((x) => x.id === m.id);
+    const c = (v) => m.r.filter((x) => x === v).length;
+    return `<div class="item"><div><div class="t">${esc(m.id)} ${esc(def.nombre)}</div><div class="m">SI ${c("SI")} · NO ${c("NO")} · N/A ${c("NA")}${m.obs ? " · con observación" : ""}</div></div>
+      <div style="display:flex;gap:6px"><button class="btn s" data-act="editarMetodo" data-k="${m.id}">Editar</button><button class="btn s x" data-act="quitarMetodo" data-k="${m.id}">Quitar</button></div></div>`; }).join("");
+  if (act) {
+    const def = CAT.metodos.find((x) => x.id === act.id);
+    const resp = act.r.filter(Boolean).length;
+    html += `<div class="card"><h2>${esc(act.id)} ${esc(def.nombre)}</h2>
+      <div class="prog"><i style="width:${resp * 10}%"></i></div><p class="nota" style="margin:0 0 6px">${resp} de 10 pasos completados</p>
+      ${def.items.map((t, i) => `<div class="chk"><div class="q"><b>${i + 1}</b>${esc(t)}</div>${seg("mAns", act.id, i, act.r[i], ["SI", "NO", "N/A"])}</div>`).join("")}
+      <label class="f" style="margin-top:12px"><span>Observaciones de este método</span><textarea data-b="metodo.${act.id}.obs" placeholder="Opcional">${esc(act.obs)}</textarea></label>
+      <div style="display:flex;gap:8px"><button class="btn p" data-act="terminarMetodo" style="flex:1">Terminar este método</button><button class="btn" data-act="cancelarMetodo">Cancelar</button></div></div>`;
+  } else if (S.preguntando && libres.length) {
+    html += `<div class="card" style="border-color:var(--primary)"><h2>Método guardado ✓</h2><p>¿Querés analizar un nuevo método?</p>
+      <div style="display:flex;gap:8px"><button class="btn p" data-act="otroMetodo" style="flex:1">Sí, agregar otro</button><button class="btn" data-act="noOtro" style="flex:1">No, continuar</button></div></div>`;
+  } else if (S.eligiendo || !S.metodos.length) {
+    html += `<div class="card"><h2>${S.metodos.length ? "Agregar otro método" : "Elegí el primer método"}</h2>
+      <label class="f"><span class="req">Método de trabajo aplicado</span><select id="selMetodo"><option value="">Seleccioná…</option>${libres.map((m) => `<option value="${m.id}">${esc(m.id)} ${esc(m.nombre)}</option>`).join("")}</select></label>
+      <div style="display:flex;gap:8px"><button class="btn p" data-act="empezarMetodo" style="flex:1">Empezar</button>${S.metodos.length ? '<button class="btn" data-act="cancelarEleccion">Cancelar</button>' : ""}</div></div>`;
+  } else if (libres.length) {
+    html += `<button class="btn g" data-act="otroMetodo">＋ Agregar otro método</button>`;
+  } else html += `<div class="info">Ya evaluaste los 10 métodos disponibles.</div>`;
+  return html;
+}
+
+function vEpp() {
+  const ev = evaluados();
+  if (!ev.length) return `<h1>EPP</h1><div class="info">Primero cargá el equipo de trabajo.</div>`;
+  if (!ev.some(({ m }) => m.key === S.eppTab)) S.eppTab = ev[0].m.key;
+  const { m, d } = ev.find(({ m }) => m.key === S.eppTab);
+  const items = listaEpp(m.rol);
+  const o = (S.epp[m.key] = S.epp[m.key] || { r: {}, obs: "" });
+  const hechos = items.length - faltanEpp(m);
+  return `<h1>Elementos de protección personal</h1><p class="sub">Se controla a cada persona por separado. El puntaje de la visita suma a todas.</p>
+  <div class="tabs">${ev.map(({ m: x, d: dd }) => `<button class="${x.key === S.eppTab ? "on" : ""}" data-act="eppTab" data-k="${x.key}">${esc(dd.nombre.split(" ")[0])} · ${x.rol}${faltanEpp(x) === 0 ? ' <span class="ck">✓</span>' : ""}</button>`).join("")}</div>
+  <div class="card"><h2>${esc(d.nombre)} <span class="pill gris">${m.rol}</span></h2><p class="nota" style="margin:0">DNI ${esc(d.dni)} · lista de ${m.rol === "Ayudante" ? "ayudante" : "oficial"} (${items.length} ítems)</p>
+    <div class="prog"><i style="width:${(hechos / items.length) * 100}%"></i></div>
+    ${items.map((it, i) => { const x = o.r[it.t] || {};
+      return `<div class="chk"><div class="q"><b>${i + 1}</b>${esc(it.t)}</div>${seg("eppC", m.key, it.t, x.c, ["SI", "NO", "N/A"])}
+      ${x.c === "SI" ? `<div class="sub2"><small>Estado del elemento</small>${seg("eppE", m.key, it.t, x.e, ESTADOS_EPP)}</div>` : ""}</div>`; }).join("")}
+    <label class="f" style="margin-top:12px"><span>Observaciones (EPP de ${esc(d.nombre)})</span><textarea data-b="epp.${m.key}.obs" placeholder="Opcional">${esc(o.obs)}</textarea></label></div>`;
+}
+
+function vVehiculos() {
+  if (!S.vehiculos.length) return `<h1>Vehículos y herramientas</h1><div class="info">Primero cargá los vehículos en el paso Equipo.</div>`;
+  if (!S.vehiculos.some((v) => v.key === S.vehTab)) S.vehTab = S.vehiculos[0].key;
+  const v = S.vehiculos.find((x) => x.key === S.vehTab), d = datosVeh(v);
+  const o = (S.veh[v.key] = S.veh[v.key] || { chk: {}, herr: {}, obsV: "", obsH: "" });
+  const iv = lista(CAT.vehiculo), ih = lista(CAT.herramientas);
+  return `<h1>Vehículos y herramientas</h1><p class="sub">Las herramientas son del vehículo: se controlan por cada uno.</p>
+  <div class="tabs">${S.vehiculos.map((x) => `<button class="${x.key === S.vehTab ? "on" : ""}" data-act="vehTab" data-k="${x.key}">${esc(datosVeh(x).dominio)}${faltanVeh(x) === 0 ? ' <span class="ck">✓</span>' : ""}</button>`).join("")}</div>
+  <div class="card"><h2>${esc(d.dominio)} · ${esc(d.tipo)}</h2><p class="nota" style="margin:0">${esc(d.marca)} ${esc(d.modelo)}</p>
+    <h2 style="margin-top:16px">Estado del vehículo</h2>
+    ${iv.map((it, i) => `<div class="chk"><div class="q"><b>${i + 1}</b>${esc(it.t)}</div>${seg("vehC", v.key, it.t, o.chk[it.t], ["SI", "NO", "N/A"])}</div>`).join("")}
+    <label class="f" style="margin-top:12px"><span>Observaciones del vehículo</span><textarea data-b="veh.${v.key}.obsV" placeholder="Opcional">${esc(o.obsV)}</textarea></label></div>
+  <div class="card"><h2>Herramientas del vehículo ${esc(d.dominio)}</h2><p class="nota" style="margin:0">${ih.length} ítems del sector ${esc(S.sector)}</p>
+    ${ih.map((it, i) => { const x = o.herr[it.t] || {};
+      return `<div class="chk"><div class="q"><b>${i + 1}</b>${esc(it.t)}</div>${seg("herC", v.key, it.t, x.c, ["SI", "NO", "N/A"])}
+      ${x.c === "SI" ? `<div class="sub2"><small>Estado de la herramienta</small>${seg("herE", v.key, it.t, x.e, ESTADOS_EPP)}</div>` : ""}</div>`; }).join("")}
+    <label class="f" style="margin-top:12px"><span>Observaciones de las herramientas</span><textarea data-b="veh.${v.key}.obsH" placeholder="Opcional">${esc(o.obsH)}</textarea></label></div>`;
+}
+
+function vFotos() {
+  return `<h1>Fotos y observación general</h1>
+  <div class="card"><label class="f"><span class="req">Fotos de la tarea</span><span class="h">De 1 a 5 fotos. Al menos una es obligatoria. Se reducen de tamaño al enviar.</span></label>
+    <button class="btn p" data-act="elegirFoto" ${fotos.length >= 5 ? "disabled" : ""}>📷 ${fotos.length ? "Agregar otra foto" : "Sacar o elegir foto"}</button>
+    <input type="file" id="inFoto" accept="image/*" multiple class="hide">
+    <p class="nota">${fotos.length} de 5 fotos</p>
+    <div class="fotos">${fotos.map((f, i) => `<div><img src="${f.url}" alt="Foto ${i + 1}"><button data-act="quitarFoto" data-k="${i}" aria-label="Quitar foto ${i + 1}">×</button></div>`).join("")}</div>
+    <p class="nota">En esta maqueta las fotos no se guardan en el borrador: si recargás la página hay que volver a elegirlas.</p></div>
+  <div class="card"><label class="f"><span>Observación general de la visita</span><span class="h">Algo en particular que quieras comentar. Opcional.</span>
+    <textarea data-b="obsGeneral">${esc(S.obsGeneral)}</textarea></label></div>`;
+}
+
+function resumenAlertas() {
+  const a = [];
+  S.equipo.forEach((m) => { const st = estadoPersona(m), d = datosPersona(m);
+    if (st === "nuevo") a.push(`${d.nombre} (DNI ${d.dni}): no registrado, pendiente de validar por la empresa.`);
+    if (st === "bloqueado") a.push(`${d.nombre} (DNI ${d.dni}): BLOQUEADO. Ya estaba cargado y sigue sin validar.`); });
+  S.vehiculos.forEach((v) => { const st = estadoVeh(v), d = datosVeh(v);
+    if (st === "nuevo") a.push(`Vehículo ${d.dominio}: no registrado, pendiente de validar.`);
+    if (st === "bloqueado") a.push(`Vehículo ${d.dominio}: BLOQUEADO. Ya estaba cargado y sigue sin validar.`); });
+  if (S.sucursal === "__nueva") a.push(`Sucursal nueva «${S.sucursalNueva}»: pendiente de validar por el administrador.`);
+  return a;
+}
+function vFirma() {
+  const al = resumenAlertas();
+  return `<h1>Revisión y firma</h1><p class="sub">Al enviar se genera el informe y sale el mail. Después podés corregirlo durante 7 días.</p>
+  <div class="card"><div class="sum">
+    <div><b>Empresa</b>${esc(empresa().nombre)}</div><div><b>Sector</b>${esc(sectorNombre())}</div>
+    <div><b>Cuadrilla</b>${esc(S.cuadrilla)}</div><div><b>Fecha y hora</b>${esc(S.fecha)} ${esc(S.hora)}</div>
+    <div><b>Personal</b>${S.equipo.length}</div><div><b>Vehículos</b>${S.vehiculos.length}</div>
+    <div><b>Métodos evaluados</b>${S.metodos.filter((m) => m.hecho).length}</div><div><b>Fotos</b>${fotos.length}</div></div></div>
+  ${al.length ? `<div class="err"><b>Avisos que irán en el informe y al administrador</b><ul>${al.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
+  <div class="card"><label class="f"><span class="req">Firma del inspector</span><span class="h">${esc(usuario().nombre)} · firmá con el dedo o el mouse.</span></label>
+    <canvas class="firma" id="firma"></canvas><p style="margin:10px 0 0"><button class="btn s" data-act="limpiarFirma">Borrar firma</button></p></div>`;
+}
+
+const VISTAS = [vInicio, vEquipo, vVisita, vMetodos, vEpp, vVehiculos, vFotos, vFirma];
+
+/* ---------- Render ---------- */
+function render(scroll = false) {
+  const p = S.paso;
+  $("#vista").innerHTML = (errores.length ? `<div class="err" role="alert"><b>Falta completar:</b><ul>${errores.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : "") + VISTAS[p]();
+  $("#stepper").innerHTML = PASOS.map((n, i) => `<button type="button" class="st ${i === p ? "on" : i < S.vistos ? "ok" : ""}" data-act="ir" data-k="${i}" ${i > S.vistos ? "disabled" : ""} style="font:inherit;font-size:13px"><i>${i < S.vistos && i !== p ? "✓" : i + 1}</i>${n}</button>`).join("");
+  $("#nav").innerHTML = `<button class="btn" data-act="atras" ${p === 0 ? "disabled" : ""}>Atrás</button>` +
+    (p === PASOS.length - 1 ? `<button class="btn p" data-act="enviar">Firmar y enviar</button>` : `<button class="btn p" data-act="sig">Siguiente</button>`);
+  if (p === 7) initFirma();
+  if (scroll) window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* ---------- Firma ---------- */
+function initFirma() {
+  const cv = $("#firma"); if (!cv) return;
+  const dpr = window.devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight;
+  cv.width = w * dpr; cv.height = h * dpr;
+  const c = cv.getContext("2d"); c.scale(dpr, dpr); c.lineWidth = 2.4; c.lineCap = "round"; c.lineJoin = "round"; c.strokeStyle = "#0F172A";
+  if (S.firma) { const im = new Image(); im.onload = () => c.drawImage(im, 0, 0, w, h); im.src = S.firma; }
+  let dib = false, ult = null;
+  const pos = (e) => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  cv.onpointerdown = (e) => { dib = true; ult = pos(e); cv.setPointerCapture(e.pointerId); c.beginPath(); c.moveTo(ult.x, ult.y); c.lineTo(ult.x + .1, ult.y + .1); c.stroke(); };
+  cv.onpointermove = (e) => { if (!dib) return; const p = pos(e); c.beginPath(); c.moveTo(ult.x, ult.y); c.lineTo(p.x, p.y); c.stroke(); ult = p; };
+  const fin = () => { if (!dib) return; dib = false; S.firma = cv.toDataURL("image/png"); guardarLuego(); };
+  cv.onpointerup = fin; cv.onpointercancel = fin;
+}
+
+/* ---------- Acciones ---------- */
+function fijar(ruta, valor) {
+  const p = ruta.split("."); let o = S;
+  if (p[0] === "equipo") { const m = S.equipo.find((x) => x.key === p[1]); m[p[2]] = valor; return; }
+  if (p[0] === "metodo") { S.metodos.find((x) => x.id === p[1])[p[2]] = valor; return; }
+  if (p[0] === "epp") { (S.epp[p[1]] = S.epp[p[1]] || { r: {}, obs: "" })[p[2]] = valor; return; }
+  if (p[0] === "veh") { (S.veh[p[1]] = S.veh[p[1]] || { chk: {}, herr: {}, obsV: "", obsH: "" })[p[2]] = valor; return; }
+  S[ruta] = valor;
+}
+function enBind(el) {
+  const ruta = el.dataset.b; fijar(ruta, el.value);
+  if (ruta === "empresaId") { Object.assign(S, { sector: "", equipo: [], vehiculos: [], sucursal: "", epp: {}, veh: {}, formPersona: false, formVeh: false }); }
+  if (ruta === "sector") { S.epp = {}; S.veh = {}; }
+  guardarLuego();
+  if (el.dataset.r) render();
+}
+document.addEventListener("input", (e) => { const el = e.target; if (el.dataset && el.dataset.b && !el.dataset.r && el.tagName !== "SELECT") { fijar(el.dataset.b, el.value); guardarLuego(); } });
+document.addEventListener("change", (e) => {
+  const el = e.target;
+  if (el.dataset && el.dataset.b && (el.tagName === "SELECT" || el.dataset.r)) enBind(el);
+  if (el.id === "inFoto") {
+    [...el.files].forEach((f) => { if (fotos.length < 5) fotos.push({ file: f, url: URL.createObjectURL(f) }); });
+    render();
+  }
+});
+
+const A = {
+  ir(k) { const n = +k; if (n <= S.vistos) { S.paso = n; errores = []; render(true); guardar(); } },
+  atras() { S.paso = Math.max(0, S.paso - 1); errores = []; render(true); guardar(); },
+  sig() {
+    errores = validar(S.paso);
+    if (errores.length) { render(true); return; }
+    S.paso++; S.vistos = Math.max(S.vistos, S.paso); render(true); guardar();
+  },
+  seg(k, i, v) { /* no se usa */ },
+  tension(k, i, v) { S.tension = v; guardarLuego(); render(); },
+  /* Equipo */
+  togPersona() { S.formPersona = !S.formPersona; render(); },
+  togVeh() { S.formVeh = !S.formVeh; render(); },
+  addPersona() { const id = $("#selPersona").value; if (!id) return; const p = empresa().personas.find((x) => x.id === id);
+    S.equipo.push({ key: nid("m"), personaId: id, nuevo: null, rol: p.cargo }); guardar(); render(); },
+  guardarPersona() {
+    const nombre = $("#pNombre").value.trim(), dni = $("#pDni").value.replace(/\D/g, ""), cargo = $("#pCargo").value;
+    if (!nombre || dni.length < 7) { alert("Completá el nombre y un DNI válido (7 u 8 números)."); return; }
+    if (S.equipo.some((m) => datosPersona(m).dni === dni)) { alert("Esa persona ya está en la visita."); return; }
+    const ex = buscarPersonaPorDni(dni);
+    if (ex) { if (!confirm(`El DNI ${dni} ya está en la nómina (${ex.nombre}). Se agrega esa persona.`)) return;
+      S.equipo.push({ key: nid("m"), personaId: ex.id, nuevo: null, rol: ex.cargo }); }
+    else S.equipo.push({ key: nid("m"), personaId: null, nuevo: { nombre, dni, cargo }, rol: cargo });
+    S.formPersona = false; guardar(); render();
+  },
+  quitarPersona(k) { S.equipo = S.equipo.filter((m) => m.key !== k); delete S.epp[k]; guardar(); render(); },
+  addVeh() { const id = $("#selVeh").value; if (!id) return; S.vehiculos.push({ key: nid("v"), vehId: id, nuevo: null }); guardar(); render(); },
+  guardarVeh() {
+    const dominio = $("#vDominio").value.trim().toUpperCase().replace(/\s/g, ""), tipo = $("#vTipo").value, marca = $("#vMarca").value.trim(), modelo = $("#vModelo").value.trim();
+    if (dominio.length < 6 || !marca || !modelo) { alert("Completá dominio, marca y modelo."); return; }
+    if (S.vehiculos.some((v) => datosVeh(v).dominio === dominio)) { alert("Ese vehículo ya está en la visita."); return; }
+    const ex = buscarVehPorDominio(dominio);
+    if (ex) { if (!confirm(`El dominio ${dominio} ya está en la nómina. Se agrega ese vehículo.`)) return; S.vehiculos.push({ key: nid("v"), vehId: ex.id, nuevo: null }); }
+    else S.vehiculos.push({ key: nid("v"), vehId: null, nuevo: { dominio, tipo, marca, modelo } });
+    S.formVeh = false; guardar(); render();
+  },
+  quitarVeh(k) { S.vehiculos = S.vehiculos.filter((v) => v.key !== k); delete S.veh[k]; guardar(); render(); },
+  /* Métodos */
+  otroMetodo() { S.preguntando = false; S.eligiendo = true; render(); },
+  noOtro() { S.preguntando = false; S.eligiendo = false; render(); },
+  cancelarEleccion() { S.eligiendo = false; render(); },
+  empezarMetodo() { const id = $("#selMetodo").value; if (!id) { alert("Elegí un método."); return; }
+    S.metodos.push({ id, r: Array(10).fill(null), obs: "", hecho: false }); S.metodoActivo = id; S.eligiendo = false; guardar(); render(true); },
+  mAns(k, i, v) { S.metodos.find((m) => m.id === k).r[+i] = v === "N/A" ? "NA" : v; guardarLuego(); render(); },
+  terminarMetodo() {
+    const m = S.metodos.find((x) => x.id === S.metodoActivo);
+    const f = m.r.filter((x) => !x).length;
+    if (f) { errores = [`Faltan ${f} paso(s) del método por responder (SI, NO o N/A).`]; render(true); return; }
+    errores = []; m.hecho = true; S.metodoActivo = null; S.preguntando = true; guardar(); render(true);
+  },
+  cancelarMetodo() { const m = S.metodos.find((x) => x.id === S.metodoActivo); if (!m.hecho) S.metodos = S.metodos.filter((x) => x !== m); S.metodoActivo = null; errores = []; guardar(); render(); },
+  editarMetodo(k) { S.metodoActivo = k; S.preguntando = false; render(true); },
+  quitarMetodo(k) { if (confirm("¿Quitar este método de la visita?")) { S.metodos = S.metodos.filter((m) => m.id !== k); guardar(); render(); } },
+  /* EPP, vehículos y herramientas */
+  eppTab(k) { S.eppTab = k; render(); },
+  eppC(k, i, v) { const o = (S.epp[k] = S.epp[k] || { r: {}, obs: "" }); const x = (o.r[i] = o.r[i] || {}); x.c = v === "N/A" ? "NA" : v; if (x.c !== "SI") delete x.e; guardarLuego(); render(); },
+  eppE(k, i, v) { S.epp[k].r[i].e = v; guardarLuego(); render(); },
+  vehTab(k) { S.vehTab = k; render(); },
+  vehC(k, i, v) { const o = (S.veh[k] = S.veh[k] || { chk: {}, herr: {}, obsV: "", obsH: "" }); o.chk[i] = v === "N/A" ? "NA" : v; guardarLuego(); render(); },
+  herC(k, i, v) { const o = (S.veh[k] = S.veh[k] || { chk: {}, herr: {}, obsV: "", obsH: "" }); const x = (o.herr[i] = o.herr[i] || {}); x.c = v === "N/A" ? "NA" : v; if (x.c !== "SI") delete x.e; guardarLuego(); render(); },
+  herE(k, i, v) { S.veh[k].herr[i].e = v; guardarLuego(); render(); },
+  /* Fotos y firma */
+  elegirFoto() { $("#inFoto").click(); },
+  quitarFoto(k) { fotos.splice(+k, 1); render(); },
+  limpiarFirma() { S.firma = ""; guardar(); render(); },
+  enviar() {
+    errores = [];
+    for (let p = 0; p < PASOS.length; p++) { const e = validar(p); if (e.length) { errores = [`Paso «${PASOS[p]}»: ` + e[0]]; S.paso = p; render(true); return; } }
+    const al = resumenAlertas(), n = S.metodos.filter((m) => m.hecho).length;
+    const dest = ["Mail(es) de la empresa " + empresa().nombre, usuario().nombre + " (inspector)", "Consultora (copia)"];
+    try { localStorage.removeItem(CLAVE); } catch (e) {}
+    $("#nav").innerHTML = ""; $("#stepper").innerHTML = "";
+    $("#vista").innerHTML = `<div class="ok-big"><div class="c">✓</div><h1 style="margin:6px 0">Visita enviada</h1><p class="sub">Simulación: en la maqueta no se guarda ni se manda nada.</p></div>
+      <div class="card"><h2>Mail que saldría ahora</h2><div class="mail">
+        <div><span>Para:</span> ${dest.map(esc).join(" · ")}</div>
+        <div><span>Asunto:</span> Visita de campo ${esc(S.sector)} ${esc(empresa().nombre)} · Cuad ${esc(S.cuadrilla)} · ${esc(S.fecha)}</div>
+        <div><span>Adjunto:</span> Informe PDF (${n} método(s), ${S.equipo.length} persona(s), ${S.vehiculos.length} vehículo(s), ${fotos.length} foto(s)) con la firma del inspector</div>
+        <div><span>Registro:</span> el envío queda guardado en la base con fecha y hora.</div></div></div>
+      ${al.length ? `<div class="err"><b>Se notifica además al administrador de la empresa y de la consultora</b><ul>${al.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
+      <p class="nota">La visita se puede corregir hasta 7 días: el inspector y el administrador pueden editarla, se guarda la versión anterior y sale un mail nuevo marcado CORREGIDO.</p>
+      <p><button class="btn p" data-act="nueva" style="width:100%">Cargar otra visita</button></p>`;
+    window.scrollTo({ top: 0 });
+  },
+  nueva() { const rol = S.rol; S = nuevoEstado(); S.rol = rol; if (rol === "empresa") S.empresaId = "A"; fotos = []; errores = []; render(true); },
+  retomar() { const d = hayBorrador(); S = Object.assign(nuevoEstado(), d.S); uid = d.uid || uid; $("#rol").value = S.rol; $("#ban")?.remove(); render(true); },
+  descartar() { try { localStorage.removeItem(CLAVE); } catch (e) {} $("#ban")?.remove(); },
+};
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-act]"); if (!b || b.disabled) return;
+  const f = A[b.dataset.act]; if (f) f(b.dataset.k, b.dataset.i, b.dataset.v);
+});
+
+/* ---------- Arranque ---------- */
+function cambiarRol(rol) {
+  S = nuevoEstado(); S.rol = rol; if (rol === "empresa") S.empresaId = "A"; fotos = []; errores = []; render(true);
+}
+$("#rol").innerHTML = `<option value="consultor">Vista: inspector de la consultora</option><option value="empresa">Vista: inspector de empresa</option>`;
+$("#rol").addEventListener("change", (e) => { if (!S.empresaId && S.paso === 0 || confirm("Cambiar de vista reinicia el formulario. ¿Seguir?")) cambiarRol(e.target.value); else e.target.value = S.rol; });
+render();
+const bor = hayBorrador();
+if (bor) {
+  const d = document.createElement("div"); d.className = "wrap";
+  d.innerHTML = `<div class="ban" id="ban"><b>Hay un borrador guardado${bor.S.guardadoEn ? " a las " + esc(bor.S.guardadoEn) : ""}.</b> ¿Querés retomarlo?<div class="acc"><button class="btn s p" data-act="retomar">Retomar</button><button class="btn s" data-act="descartar">Empezar de nuevo</button></div></div>`;
+  $("#vista").before(d);
+  const q = d.querySelector("#ban"); q.addEventListener("click", () => setTimeout(() => d.remove(), 0));
+}
+</script>
+</body>
+</html>

@@ -34,11 +34,37 @@ El sistema se rediseña por completo. Las fases de arriba corresponden al MVP an
 | Hoja `puntaje` de MANT (métodos, EPP, herramientas, vehículo) | Relevado |
 | Diferencias entre MANT, PNT y PODA (por encabezados) | Relevado |
 | Configuración de AutoCrat (nombre, asunto, cuerpo, destinatarios) | Relevado |
-| Plantilla del informe (Google Doc de AutoCrat) | Pendiente |
+| Plantilla del informe de MANT (`source/templates/Mantenimiento GV.docx`) | Relevado |
+| Plantillas del informe de PNT y PODA | Pendiente |
 | Hoja `puntaje` de PNT y PODA, y reglas de mail de las demás empresas | Pendiente |
 | Equipo de trabajo (varios oficiales, ayudantes y vehículos) | A definir en el diseño |
 
 ## Log Cronológico de Avances
+
+### 2026-11-28 — Primera maqueta del formulario (`prototipo/`)
+- **Qué es:** maqueta HTML para celular (`prototipo/index.html`, con `catalogo.js` y `demo.js`) para probar cómo carga el inspector. No guarda en servidor, no calcula puntajes y no envía mails. Todos los datos de `demo.js` son inventados.
+- **Pasos:** Inicio (empresa y sector), Equipo, Visita, Métodos, EPP, Vehículos y herramientas, Fotos y observación general, Firma.
+- **Decisiones del usuario que recoge:**
+  - Un solo formulario para todos los sectores; se elige primero la empresa (solo el consultor) y después el sector.
+  - Personas y vehículos salen de la nómina de la empresa; si no están, se cargan al vuelo (persona: nombre, DNI y cargo; vehículo: dominio, marca, modelo y tipo) y quedan pendientes de validar. Si siguen pendientes en una visita posterior, se marcan como BLOQUEADOS.
+  - Cargos: oficial, ayudante y chofer (el chofer se evalúa como oficial).
+  - Métodos: hasta 10, sin repetir, con los 10 pasos obligatorios y la pregunta «¿analizar otro método?».
+  - EPP por persona (SI / NO / N/A y, si es SI, Bien / Regular / Mal). Herramientas y vehículo por vehículo.
+  - Fotos de 1 a 5 (al menos una), observación general, firma dibujada en pantalla y borrador automático.
+  - Edición posterior: inspector y administrador, hasta 1 semana, con la versión anterior guardada y mail «CORREGIDO».
+- **Hallazgos al leer las planillas:** la hoja `puntaje` de PNT y de PODA es una copia de la de MANT, así que **faltan los pesos reales de PNT y PODA**. Los 10 métodos son idénticos en los tres servicios. EPP del oficial: PNT usa «Guantes dieléctricos» (sin «Clase 2») y no tiene protector de brazos ni de piernas. Herramientas: 8 ítems comunes, 7 propios de PNT y 7 propios de MANT y PODA (22 en total). Vehículo: 11 ítems iguales.
+- **Confirmado después:** «Guantes dieléctricos» es un solo ítem en los tres servicios (sin «Clase 2»); los 10 métodos son iguales en MANT, PNT y PODA.
+- **Prueba de la maqueta:** se corrigió el botón de nivel de tensión (no se veía marcado) y se quitó el campo «Tipo de tarea». El usuario dio por buena la versión 1 del formulario («por ahora quedaría así»).
+- **Entregable:** `Relevamiento formulario.md` (raíz del repo) con el flujo, los campos y las reglas del formulario, los hallazgos, los puntos abiertos y el catálogo completo con los pesos de MANT.
+- **Decidido después:** los pesos de PNT y PODA son los de MANT; «Regular» y «Mal» restan puntos.
+- **Escala de estado y pesos provisorios:** Bien suma el 100 % del peso, Regular el 50 % y Mal 0 %. Las 7 herramientas propias de PNT llevan peso 2 (provisorio).
+- **Decidido después:** se saca el campo «Tipo de tarea» del formulario; el informe de PNT y PODA usa por ahora la plantilla de MANT; el chofer suma puntos como oficial.
+- **Pendiente:** destinatarios del mail; cómo la empresa habilita lo pendiente.
+
+### 2026-11-26 — Respuestas del usuario
+- La plantilla del informe de MANT está en `source/templates/Mantenimiento GV.docx` y es el formato de referencia. Relevada (estructura en `Relevamiento inicial.md`).
+- El mail va a 1 a 4 personas de la empresa evaluada, con copia a la consultora.
+- Los 10 métodos MTS aplican a los tres servicios.
 
 ### 2026-11-25 — Relevamiento para el rediseño completo
 - **Decisión:** el sistema se rediseña por completo. Lo ya construido (MVP) no condiciona el diseño. Todavía no se diseña: se está relevando cómo se trabaja hoy.

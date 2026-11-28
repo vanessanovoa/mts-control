@@ -6,7 +6,7 @@ Este documento contiene el contexto integral, arquitectura, decisiones de diseñ
 
 ## 0. Rediseño en curso (2026-11-25) · LEER PRIMERO
 
-El sistema se va a **rediseñar por completo**. Estado actual: fase de **relevamiento**; todavía no hay diseño aprobado y no se debe proponer ni implementar hasta que el usuario lo pida. El detalle está en `Relevamiento inicial.md` (raíz del repo).
+El sistema se va a **rediseñar por completo**. Estado actual: fase de **relevamiento**; todavía no hay diseño aprobado y no se debe proponer ni implementar hasta que el usuario lo pida. El detalle está en `Relevamiento inicial.md` (cómo se trabaja hoy y alcance) y en `Relevamiento formulario.md` (cómo es el formulario de carga, versión 1, con el catálogo de ítems y pesos), ambos en la raíz del repo. La maqueta del formulario está en `prototipo/` (datos de ejemplo inventados; no es el sistema).
 
 Decisiones y reglas vigentes:
 1. **Lo ya construido no condiciona el diseño.** El MVP (`docs/`, parser, motor de puntajes, dashboard) y las secciones 1 a 5 de este archivo describen el sistema anterior. No se usan como base ni para justificar decisiones.
@@ -19,10 +19,11 @@ Decisiones y reglas vigentes:
 8. **El destinatario del mail depende de cada empresa** (en la planilla actual: CyR por sucursal; el resto por empresa).
 9. **Formulario HTML de referencia:** `source/visita_campo/` es una copia en HTML (Flask) del formulario de MANT. Sirve como plantilla de campos y no está en producción.
 10. **Fórmulas del Excel que el sistema nuevo debe reproducir a partir de las respuestas:** marcas X por método, método aplicado, puntajes 1 a 4, puntajes de oficial, ayudante, herramientas y vehículo, total, ID por servicio, fotos, logo, firma y destinatarios. No heredar los pesos escritos a mano en cada fórmula ni los errores de las planillas.
-11. **Regla de puntaje de las planillas:** SI suma el peso; NO o vacío suma 0; N/A suma 0 y descuenta su peso del denominador; un bloque sin respuestas se considera no evaluado. Escala de pesos: Alto 3, Moderado 2, Bajo 1.
-12. **Repositorio público:** no subir `source/` ni datos de personas, ni correos de contacto en los documentos.
+11. **Regla de puntaje de las planillas:** SI suma el peso; NO o vacío suma 0; N/A suma 0 y descuenta su peso del denominador; un bloque sin respuestas se considera no evaluado. Escala de pesos: Alto 3, Moderado 2, Bajo 1. En EPP y herramientas el estado resta puntos: Bien suma el 100 % del peso, Regular el 50 % y Mal 0 % (el denominador no cambia).
+12. **Repositorio público:** no subir `source/` ni datos de personas, ni correos de contacto en los documentos. Los datos de `prototipo/` son inventados y deben seguir siéndolo.
+13. **Decisiones del formulario (resumen; detalle en `Relevamiento formulario.md`):** un solo formulario para todos los sectores; el consultor elige empresa y después sector; personal y vehículos salen de la nómina de la empresa (clave: DNI y dominio, siempre dentro de la empresa, sin mezclar datos entre empresas) y lo agregado al vuelo queda pendiente de validar, con aviso de bloqueo si sigue pendiente en una visita posterior; hasta 10 métodos sin repetir con los 10 pasos obligatorios; EPP por persona (el chofer cuenta como oficial); herramientas y vehículo por vehículo; de 1 a 5 fotos; firma dibujada; el mail sale al enviar; el inspector y el administrador pueden corregir hasta 1 semana, con versión anterior guardada y mail «CORREGIDO»; el tipo de tarea ya no se pide.
 
-Pendientes del relevamiento (detalle en `Relevamiento inicial.md`): plantilla del informe de AutoCrat, quién recibe el informe, pesos de PNT y PODA, reglas de mail de las demás empresas, puntaje con varios vehículos, oficiales o ayudantes, tratamiento de «SI, Mal» y métodos habilitados por empresa.
+Pendientes del relevamiento (detalle en la sección «Puntos abiertos» de `Relevamiento formulario.md`): destinatarios del mail y a quién se avisa un bloqueo, cómo la empresa valida lo pendiente desde el informe, métodos y sectores por empresa, rol en la visita distinto del cargo, importación del histórico, copias HTML de PNT y PODA y qué muestra la sección «Tareas» del informe. Pesos de PNT y PODA: son los de MANT (las 7 herramientas propias de PNT llevan peso 2, provisorio). Informe de PNT y PODA: por ahora la plantilla de MANT.
 
 ---
 
