@@ -46,7 +46,7 @@ El sistema se rediseña por completo. Las fases de arriba corresponden al MVP an
 - **Nivel de tensión:** ahora se puede elegir BT, MT o ambas (al menos una). Antes era una sola opción. Actualizado en `AGENTS.md` (regla 7), `Relevamiento inicial.md`, `Relevamiento formulario.md` y la maqueta (`prototipo/index.html`, con compatibilidad para borradores viejos).
 - **Cuadrilla:** puede ser solo de oficiales (o choferes), solo de ayudantes o mixta. Ya no se exige un oficial: alcanza con una persona. Actualizado en los mismos documentos y en la validación de la maqueta.
 - **Presentación:** el nivel de tensión se muestra separado por un guion (`BT - MT`). Falta actualizar la muestra del informe (`prototipo/informe/`), que muestra un solo nivel.
-- **Pendiente:** falta definir cómo se puntúa el bloque de oficial o de ayudante cuando no hay nadie de ese cargo (¿no evaluado, como un bloque sin respuestas?).
+- **Decidido:** sin oficial, sin ayudante o sin vehículo (cuadrilla a pie) ese bloque queda no evaluado; el vehículo ya no es obligatorio. Actualizado en `AGENTS.md`, `Relevamiento formulario.md` y la maqueta.
 
 ### 2026-11-28 — Servicio para el Grupo DESA
 - **Qué es:** el sistema también informa al Grupo DESA el estado de sus contratistas (aquí «empresa»). Detalle en `Relevamiento Grupo DESA.md` (nuevo), con punto 8 agregado en `Relevamiento inicial.md` y regla 14 en `AGENTS.md`.
