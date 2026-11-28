@@ -160,6 +160,10 @@ El sistema nuevo tiene que cubrir de punta a punta lo que hoy hacen Google Forms
 
 - Login real con roles (administrador, auditor, revisor) y gestión de usuarios.
 
+**8. Servicio para el Grupo DESA**
+
+- Informar a DESA el estado de sus contratistas: ranking, planificación de visitas, criticidad y seguimiento de desvíos, visita de obrador y base legal. Detalle en `Relevamiento Grupo DESA.md`.
+
 ## Puntos abiertos
 
 Quedan datos por conseguir y decisiones por tomar antes de poder diseñar.

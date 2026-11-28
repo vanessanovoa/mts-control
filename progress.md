@@ -38,8 +38,15 @@ El sistema se rediseña por completo. Las fases de arriba corresponden al MVP an
 | Plantillas del informe de PNT y PODA | Pendiente |
 | Hoja `puntaje` de PNT y PODA, y reglas de mail de las demás empresas | Pendiente |
 | Equipo de trabajo (varios oficiales, ayudantes y vehículos) | A definir en el diseño |
+| Servicio para el Grupo DESA (`Relevamiento Grupo DESA.md`) | Relevado (parte por parte; puntos abiertos en el documento) |
 
 ## Log Cronológico de Avances
+
+### 2026-11-28 — Servicio para el Grupo DESA
+- **Qué es:** el sistema también informa al Grupo DESA el estado de sus contratistas (aquí «empresa»). Detalle en `Relevamiento Grupo DESA.md` (nuevo), con punto 8 agregado en `Relevamiento inicial.md` y regla 14 en `AGENTS.md`.
+- **Relevado:** estructura grupo → distribuidoras → zonas → sucursales; empresa cargada una sola vez y asociada a varias distribuidoras; quién ve qué; matriz de inspección por empresa; criticidad (Crítico, Mayor, Menor) distinta del peso; desvíos y alertas con criticidad; ranking e índice provisorios (campo 50 %, obrador 20 %, siniestralidad 30 %); planificación por inspector (10 visitas por semana); visita de obrador como tipo de visita; base legal con recordatorios.
+- **Origen:** Excel de relevamiento de DESA en `source/templates/` (no se sube al repositorio). El documento no copia sucursales, direcciones ni contactos.
+- **Pendiente:** criterio de ítem crítico, seguimiento de desvíos, cálculo definitivo del ranking, matriz de cada empresa, planificación, ítems del obrador, base legal y sus responsables (lista completa en el documento).
 
 ### 2026-11-28 — Primera maqueta del formulario (`prototipo/`)
 - **Qué es:** maqueta HTML para celular (`prototipo/index.html`, con `catalogo.js` y `demo.js`) para probar cómo carga el inspector. No guarda en servidor, no calcula puntajes y no envía mails. Todos los datos de `demo.js` son inventados.

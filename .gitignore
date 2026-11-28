@@ -19,3 +19,6 @@ source/*
 source/visita_campo/visitas.db
 source/visita_campo/fotos/
 source/visita_campo/__pycache__/
+
+# Informes exportados
+MTS-Control_*.pdf
