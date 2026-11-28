@@ -190,7 +190,7 @@ h3 em{margin-left:auto;font-style:normal;font-weight:700;font-size:9pt}.pt.ok{co
 @media screen{body{max-width:900px;margin:0 auto;padding:14px 16px 40px;background:#fff}.barra{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:10px;background:#22252a;color:#fff;padding:8px 12px;border-radius:6px;margin-bottom:12px;font-size:9.5pt}.barra a{background:var(--or);color:#fff;text-decoration:none;font-weight:700;padding:6px 12px;border-radius:5px}.t{display:block;overflow-x:auto}.datos{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.fotos{grid-template-columns:1fr 1fr}}
 @media print{.barra{display:none}}
 </style></head><body>
-<div class="barra"><span>Informe ${codigoVer}</span><a href="${codigoVer.split(" ")[0]}${CORR ? "-v2" : ""}.pdf" download>Descargar PDF</a></div>
+<div class="barra"><span>Informe ${codigoVer}</span><a href="${CORR ? "informe-muestra-corregido.pdf" : "informe-muestra.pdf"}" target="_blank">Descargar PDF</a></div>
 
 ${V.corr ? `<div class="corr"><b>CORREGIDO · VERSIÓN ${V.corr.v}</b> · ${V.corr.fecha} ${V.corr.hora} · por ${e(V.corr.quien)}<br>${e(V.corr.motivo)} Este informe reemplaza a la versión 1.</div>` : ""}
 <div class="top"><img src="${logo}" alt="GV Soluciones"><div class="mid"><h1>VISITA DE CAMPO · ${V.servicio.toUpperCase()}</h1><p>Informe de inspección de seguridad</p></div><div class="lg2" title="Logo de la empresa (ejemplo)">${V.logoEmpresa}</div></div>
