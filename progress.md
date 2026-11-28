@@ -45,7 +45,7 @@ El sistema se rediseña por completo. Las fases de arriba corresponden al MVP an
 ### 2026-11-28 — Cambios al formulario: nivel de tensión y composición de la cuadrilla
 - **Nivel de tensión:** ahora se puede elegir BT, MT o ambas (al menos una). Antes era una sola opción. Actualizado en `AGENTS.md` (regla 7), `Relevamiento inicial.md`, `Relevamiento formulario.md` y la maqueta (`prototipo/index.html`, con compatibilidad para borradores viejos).
 - **Cuadrilla:** puede ser solo de oficiales (o choferes), solo de ayudantes o mixta. Ya no se exige un oficial: alcanza con una persona. Actualizado en los mismos documentos y en la validación de la maqueta.
-- **Presentación:** el nivel de tensión se muestra separado por un guion (`BT - MT`). Falta actualizar la muestra del informe (`prototipo/informe/`), que muestra un solo nivel.
+- **Presentación:** el nivel de tensión se muestra separado por un guion (`BT - MT`). La muestra del informe (`prototipo/informe/`) se regeneró y ahora muestra `BT - MT`. La maqueta se verificó en Chrome sin ventana: carga sin errores de consola, el nivel de tensión admite BT, MT o ambas (y exige al menos una), con una sola persona (oficial o ayudante) y sin vehículo se puede avanzar, y el paso de vehículos avisa que no hay vehículo; los borradores viejos se migran.
 - **Decidido:** sin oficial, sin ayudante o sin vehículo (cuadrilla a pie) ese bloque queda no evaluado; el vehículo ya no es obligatorio. Actualizado en `AGENTS.md`, `Relevamiento formulario.md` y la maqueta.
 
 ### 2026-11-28 — Servicio para el Grupo DESA

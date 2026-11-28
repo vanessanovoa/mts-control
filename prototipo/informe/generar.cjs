@@ -36,7 +36,7 @@ const V = {
   id: "VCMANT-DNOR-002", empresa: "Empresa Demo Norte S.R.L.", cuit: "30-00000001-1", logoEmpresa: "DN",
   servicio: "Mantenimiento", cuadrilla: "C-12", inspector: "Inspector Demo Uno",
   fecha: "27/11/2026", hora: "14:30", direccion: "Calle Ficticia 1234", ciudad: "Villa Alta",
-  sucursal: "Sucursal Centro", ra9: "RA9-000123", tension: "MT",
+  sucursal: "Sucursal Centro", ra9: "RA9-000123", tension: ["BT", "MT"], /* BT, MT o las dos: se muestra separado por un guion */
   destinatarios: ["seguridad@empresa-demo-norte.example", "inspector.demo1@consultora.example", "control@consultora.example"],
   obsGeneral: "Cuadrilla organizada y con buena comunicación. Se recomienda reponer los conos de señalización de la camioneta y regularizar la documentación del ayudante nuevo antes de la próxima visita.",
 };
@@ -204,7 +204,7 @@ ${V.corr ? `<div class="corr"><b>CORREGIDO · VERSIÓN ${V.corr.v}</b> · ${V.co
 
 <h2>Datos de la visita</h2>
 <div class="datos">${dato("Fecha", V.fecha)}${dato("Hora", V.hora)}${dato("Cuadrilla", V.cuadrilla)}${dato("Inspector", V.inspector)}
-${dato("Dirección", V.direccion)}${dato("Ciudad", V.ciudad)}${dato("Sucursal", V.sucursal)}${dato("N° formulario RA-9", V.ra9)}${dato("Nivel de tensión", V.tension === "MT" ? "Media tensión (MT)" : "Baja tensión (BT)")}</div>
+${dato("Dirección", V.direccion)}${dato("Ciudad", V.ciudad)}${dato("Sucursal", V.sucursal)}${dato("N° formulario RA-9", V.ra9)}${dato("Nivel de tensión", V.tension.join(" - "))}</div>
 
 <h2>Equipo de trabajo</h2>
 <table class="t eq"><thead><tr><th>Nombre y apellido</th><th>DNI (legajo)</th><th>Rol en la visita</th><th class="c">Puntaje EPP</th></tr></thead><tbody>
