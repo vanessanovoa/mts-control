@@ -16,7 +16,7 @@ Este documento recoge **qué datos hacen falta para dar de alta una empresa** y 
 |---|:---:|---|
 | Razón social / nombre | Sí | Informe y selector del formulario |
 | CUIT | Sí | Clave de la empresa; sale en el informe. **Una empresa tiene un solo CUIT** (y no se repite entre empresas) |
-| Código de empresa | Sí | Forma el código de visita (`VC` + sector + `-` + código + `-` + número de 3 dígitos) |
+| Código de empresa | Sí | Forma el código de visita (`VC` + sector + `-` + código + `-` + número de 3 dígitos). **Se elige al dar de alta** y el sistema solo verifica que **no se repita** |
 | Logo | No | Encabezado del informe; si falta, se muestra el nombre en texto |
 | Estado (activa / inactiva) | Sí | Una empresa inactiva no aparece para cargar visitas |
 | Sectores que presta (MANT, PNT, PODA) | Sí | El consultor elige primero la empresa y después el sector; solo se ofrecen los de la empresa |
@@ -29,11 +29,11 @@ Por ahora **no se identifica al responsable de HyS** de la empresa.
 
 | Modalidad | Qué significa |
 |---|---|
-| **Servicio de la consultora** *(la que rige al comienzo)* | La consultora hace las visitas y administra todo lo de la empresa (nómina, destinatarios, validaciones). **La empresa no tiene usuarios ni ingreso al sistema.** Recibe los informes por mail. |
-| **Con acceso de la empresa** *(más adelante)* | La empresa tiene sus propios usuarios (administrador de empresa, inspectores y visores) y trabaja como se describe en los puntos 7 y 8. |
+| **Consultora** *(la que rige al comienzo)* | La consultora hace las visitas y administra todo lo de la empresa (nómina, destinatarios, validaciones). **La empresa no tiene usuarios ni ingreso al sistema.** Recibe los informes por mail. |
+| **Licencia** *(para las empresas que contratan el sistema)* | La empresa tiene sus propios usuarios (administrador de empresa, inspectores y visores) y trabaja como se describe en los puntos 7 y 8. |
 
 - La modalidad se puede **cambiar después** de dar de alta la empresa (queda registrada con fecha y autor).
-- En una empresa de modalidad **«Servicio de la consultora»** no existen los roles de empresa: solo operan el administrador general y los inspectores de la consultora, y quien ve los datos de la empresa es la consultora y Grupo DESA.
+- En una empresa de modalidad **«Consultora»** no existen los roles de empresa: solo operan el administrador general y los inspectores de la consultora, y quien ve los datos de la empresa es la consultora y Grupo DESA.
 - Una empresa que no tiene usuarios se identifica por sus datos y sus destinatarios de mail, no por un usuario.
 - **Mail de alta:** si la empresa no tiene usuarios, el mail de confirmación del alta se envía **a los mails de destinatarios que se cargaron** para esa empresa.
 - **Nómina:** en esta modalidad **las empresas pueden entregarle la nómina a la consultora** (por ejemplo, en la planilla de Excel definida) y **la carga el administrador general** por importación, con lo que queda validada.
@@ -52,6 +52,7 @@ Por ahora **no se identifica al responsable de HyS** de la empresa.
 - Cada destinatario lleva **nombre de la persona y correo**.
 - De 1 a 4 personas por sector, con copia fija a la consultora.
 - Los correos y nombres son datos de la base de datos del sistema, nunca de este repositorio.
+- **No hay destinatarios por sucursal:** los destinatarios se ponen en la lista de mails de la empresa, por sector. Si un caso (como el de CyR hoy) necesita un contacto de sucursal, se agrega como un destinatario más de la lista.
 - A quién se avisa un bloqueo sigue abierto (ver «Puntos abiertos» de `Relevamiento formulario.md`).
 
 ## 5. Configuración por empresa
@@ -73,13 +74,13 @@ Por ahora **no se identifica al responsable de HyS** de la empresa.
 
 ## 7. Usuarios y niveles de acceso
 
-Cada empresa **con acceso** tiene sus **usuarios**, y cada usuario tiene un **rol**. Las empresas de modalidad «Servicio de la consultora» (2.1) no tienen usuarios: todo lo carga la consultora. El **inspector de la consultora** no pertenece a ninguna empresa y puede cargar visitas para cualquiera; el **inspector de empresa** pertenece a una sola. A partir de ahora, el administrador general se llama **administrador general**.
+Cada empresa con modalidad **Licencia** tiene sus **usuarios**, y cada usuario tiene un **rol**. Las empresas de modalidad «Consultora» (2.1) no tienen usuarios: todo lo carga la consultora. El **inspector de la consultora** no pertenece a ninguna empresa y puede cargar visitas para cualquiera; el **inspector de empresa** pertenece a una sola. A partir de ahora, el administrador general se llama **administrador general**.
 
 | Rol | Quién es | Qué ve o hace |
 |---|---|---|
 | Administrador general | Gestiona el sistema (consultora) | Todo: altas y bajas de empresas, usuarios de cualquier empresa, nóminas (incluida la importación), catálogos, validaciones de inspectores y correcciones |
 | Administrador de empresa | Responsable de una contratista | Lo suyo, de todas sus distribuidoras; da de alta usuarios inspector y visor de su empresa; da de baja y reactiva personas, vehículos e inspectores |
-| Inspector | Inspector de la consultora o de una empresa | Carga visitas; corrige las suyas hasta 1 semana. **No puede trabajar hasta que el administrador general lo valide** |
+| Inspector | Inspector de la consultora o de una empresa | Carga visitas; corrige las suyas hasta 1 semana. **No puede trabajar hasta que el administrador general lo valide**. El **inspector de la consultora ve todas las empresas** que maneja la consultora y **solo modifica sus propios trabajos**; el de una empresa ve lo que hizo y lo de su empresa |
 | Visor | Usuario de solo lectura | Ve datos e informes, sin cargar ni modificar nada |
 | Grupo DESA | Usuario del cliente final | **Es un visor de todas las empresas** (distribuidoras y zonas incluidas): **por ahora ve todo y no puede modificar nada** |
 
@@ -100,7 +101,7 @@ Cada empresa **con acceso** tiene sus **usuarios**, y cada usuario tiene un **ro
 
 ### 7.1 Tabla de permisos (versión con las respuestas del usuario)
 
-Esta tabla rige para empresas **con acceso**. En las de modalidad «Servicio de la consultora» solo cuentan las columnas de administrador general, Grupo DESA y el inspector de la consultora. Referencias: **✔** puede hacerlo · **V** solo lo ve · **—** no lo ve ni lo hace. «Su empresa» significa que solo ve lo de la empresa a la que pertenece.
+Esta tabla rige para empresas con modalidad **Licencia**. En las de modalidad «Consultora» solo cuentan las columnas de administrador general, Grupo DESA y el inspector de la consultora. Referencias: **✔** puede hacerlo · **V** solo lo ve · **—** no lo ve ni lo hace. «Su empresa» significa que solo ve lo de la empresa a la que pertenece.
 
 | Qué | Admin. general | Admin. de empresa | Inspector | Visor de empresa | Grupo DESA |
 |---|:---:|:---:|:---:|:---:|:---:|
@@ -143,8 +144,38 @@ Esta tabla rige para empresas **con acceso**. En las de modalidad «Servicio de 
 
 - **Al dar de alta una empresa:** se envía **al administrador de la empresa** un mail que detalla **todos los datos tal como se cargaron** (empresa, CUIT, código, sectores, sucursales y zonas, destinatarios, usuarios iniciales) y la **fecha de confirmación**.
 - **Cada vez que el administrador general valida un inspector:** se envía un mail confirmando que **ya puede empezar a trabajar**.
-- **El texto exacto de cada mail se define después.** Por definir también: si el mail de validación de un inspector lleva copia al administrador de la empresa.
+- **Los textos de abajo son borradores sencillos; se corrigen después.** Por definir también: si el mail de validación de un inspector lleva copia al administrador de la empresa.
 - **Recuperación de clave:** el sistema también envía un mail (al administrador general al pedirla y al usuario cuando se actualiza); ver el punto 7.
+
+### 9.1 Borradores de texto (se corrigen después)
+
+Los campos entre `<<` y `>>` los completa el sistema. Los mails son de ejemplo, sin datos reales.
+
+**Alta de la empresa** (a los destinatarios cargados, o al administrador de la empresa si la tiene)
+> **Asunto:** Alta de <<empresa>> en MTS Control
+>
+> Hola. Confirmamos el alta de <<empresa>> en MTS Control, con estos datos:
+> - CUIT: <<cuit>> · Código: <<codigo>> · Modalidad: <<modalidad>>
+> - Sectores: <<sectores>>
+> - Sucursales y zonas: <<sucursales_zonas>>
+> - Destinatarios de los informes: <<destinatarios_por_sector>>
+>
+> Fecha de confirmación: <<fecha>>. Si algún dato no es correcto, respondé este mail.
+
+**Inspector validado** (al inspector)
+> **Asunto:** Ya podés empezar a trabajar en MTS Control
+>
+> Hola <<nombre>>. El administrador general validó tu usuario de <<empresa>>. Ya podés ingresar y cargar visitas. Fecha de validación: <<fecha>>.
+
+**Pedido de recuperación de clave** (al administrador general)
+> **Asunto:** Pedido de recuperación de clave
+>
+> <<nombre>> (<<empresa>>) pidió recuperar su clave el <<fecha>>. Actualizala desde el sistema para que pueda volver a entrar.
+
+**Clave actualizada** (al usuario)
+> **Asunto:** Ya podés ingresar a MTS Control
+>
+> Hola <<nombre>>. Se actualizó tu clave. Al ingresar, el sistema te va a pedir que la cambies por una nueva.
 
 ## 10. Registro de cambios (quién y cuándo)
 
@@ -156,13 +187,9 @@ En el futuro, el personal y los vehículos se van a **controlar como en el proye
 
 ## 12. Puntos abiertos
 
-- [ ] **Modalidad de la empresa (2.1):** confirmar los nombres de las dos modalidades.
-- [ ] **Inspector de la consultora:** se toma igual que el inspector de empresa (pasa por la validación del administrador general y ve las visitas que hizo); confirmar si ve además las de otras empresas o inspectores.
-- [ ] **Pedido de alta de DESA:** qué datos se piden a cada empresa y en qué formato (a definir).
+- [ ] **Pedido de alta de DESA:** qué datos se piden a cada empresa y en qué formato (el usuario lo está analizando).
 - [ ] **Visores:** si el administrador de empresa también puede darlos de baja.
 - [ ] **Qué más puede hacer Grupo DESA** más adelante (por ahora ve todo y no modifica nada).
 - [ ] **Cuántos usuarios** puede tener cada empresa.
-- [ ] **Texto de los mails de confirmación** y copia del mail de validación de inspector.
-- [ ] **Destinatarios por sucursal:** si algún caso (como el de CyR hoy) necesita destinatario por sucursal además de por sector.
-- [ ] **Código de empresa:** formato y quién lo asigna.
+- [ ] **Texto de los mails:** hay borradores sencillos en el punto 9.1; se corrigen después. Por definir si el mail de validación de un inspector lleva copia al administrador de la empresa.
 - [ ] **Unificación con Sicop-cumplimiento:** qué datos de personas y vehículos se van a controlar y cómo se vinculan (ver después).
