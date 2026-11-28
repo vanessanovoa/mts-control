@@ -6,7 +6,7 @@ Este documento recoge **qué datos hacen falta para dar de alta una empresa** y 
 
 ## 1. Quién da de alta
 
-- El alta de una empresa la hace **el administrador de la consultora**. La empresa no se da de alta sola.
+- El alta de una empresa la hace **el administrador general**. La empresa no se da de alta sola.
 - Agregar una empresa no debe requerir cambios de código.
 
 ## 2. Datos de la empresa
@@ -52,32 +52,57 @@ Por ahora **no se identifica al responsable de HyS** de la empresa.
   - Personal: apellido y nombre, DNI y cargo (oficial, ayudante o chofer).
   - Vehículos: dominio, marca, modelo y tipo.
   - Antes de confirmar, el sistema muestra una vista previa y señala por fila los errores (datos faltantes, DNI o dominio repetidos, cargo o tipo no válido).
-  - **La importación la hace el administrador de la consultora y lo importado queda ya validado.** Lo que se agrega al vuelo en una visita sigue quedando pendiente de validar.
+  - **La importación la hace el administrador general y lo importado queda ya validado.** Lo que se agrega al vuelo en una visita sigue quedando pendiente de validar.
 - **Claves:** persona por DNI y vehículo por dominio, siempre dentro de la empresa (sin mezclar datos entre empresas).
 
 ## 7. Usuarios y niveles de acceso
 
-Cada empresa tiene sus **usuarios**, y cada usuario tiene un **rol**.
+Cada empresa tiene sus **usuarios**, y cada usuario tiene un **rol**. A partir de ahora, el administrador general se llama **administrador general**.
 
 | Rol | Quién es | Qué ve o hace |
 |---|---|---|
-| Administrador de la consultora | Gestiona el sistema | Todo: altas de empresas, usuarios, nóminas (incluida la importación), catálogos, validaciones y correcciones |
-| Administrador de empresa | Responsable de una contratista | Lo suyo, de todas sus distribuidoras; carga los demás usuarios de su empresa |
-| Inspector | Inspector de la consultora o de una empresa | Carga visitas; corrige las suyas hasta 1 semana |
+| Administrador general | Gestiona el sistema (consultora) | Todo: altas y bajas de empresas, usuarios de cualquier empresa, nóminas (incluida la importación), catálogos, validaciones de inspectores y correcciones |
+| Administrador de empresa | Responsable de una contratista | Lo suyo, de todas sus distribuidoras; da de alta usuarios inspector y visor de su empresa; da de baja y reactiva personas, vehículos e inspectores |
+| Inspector | Inspector de la consultora o de una empresa | Carga visitas; corrige las suyas hasta 1 semana. **No puede trabajar hasta que el administrador general lo valide** |
 | Visor | Usuario de solo lectura | Ve datos e informes, sin cargar ni modificar nada |
-| Grupo DESA | Usuario del cliente final | Ve todas las empresas, distribuidoras y zonas (a confirmar si es un rol propio o un visor) |
+| Grupo DESA | Usuario del cliente final | **Es un visor, pero de todas las empresas** (distribuidoras y zonas incluidas). Qué más puede ver o hacer se define después |
 
 **Cómo se crean los usuarios:**
-1. Al dar de alta la empresa, **el administrador de la consultora crea los usuarios administradores de esa empresa**.
-2. **El administrador de la empresa carga el resto de los roles** de su empresa. Si carga un **inspector**, ese usuario **queda por validar** hasta que el administrador de la consultora lo confirme.
-3. **El administrador de la consultora también puede crear usuarios visor**: quienes solo ven datos y no hacen nada.
+1. Al dar de alta la empresa, el **administrador general crea todos los usuarios iniciales**.
+2. Después, **cada empresa puede dar de alta a sus inspectores y visores** (el administrador de empresa).
+3. El administrador general **puede seguir dando de alta usuarios** para cualquier empresa.
+4. **Inspectores:** quedan **por validar** y no pueden trabajar hasta que el administrador general los valida. Cada validación dispara el mail del punto 9.
+5. **Visores:** los puede crear el administrador general o el administrador de la empresa (en su empresa). Solo ven datos.
 
-## 8. Puntos abiertos
+**Primer ingreso:** el usuario debe **cambiar su clave** la primera vez que entra.
 
-- [ ] **Roles que puede crear el administrador de empresa:** además del inspector, si puede crear visores o solo la consultora.
-- [ ] **Permisos finos por rol:** en especial qué ve cada empresa de las demás cuadrillas propias y si DESA es un rol propio o un visor; cuántos usuarios puede tener cada empresa.
-- [ ] **Acceso de los usuarios:** cómo reciben la invitación o la clave y cómo se recupera.
-- [ ] **Qué pasa con un inspector por validar:** si puede cargar visitas mientras no esté validado.
+## 8. Bajas y reactivaciones
+
+- **Baja de empresa:** la hace solo el administrador general. Al darla de baja se da de baja **todo lo referido a esa empresa**: personal, vehículos e inspectores.
+- Una baja significa que **no se ve más en el sistema**, salvo para el administrador general. **La historia queda guardada** y el administrador general puede **volver a activar** la empresa.
+- **Personas, vehículos e inspectores:** cada empresa puede darlos de baja y volver a activarlos. **Reactivar un inspector exige una nueva validación del administrador general.**
+
+## 9. Mails de confirmación
+
+- **Al dar de alta una empresa:** se envía un mail que detalla **todos los datos tal como se cargaron** (empresa, CUIT, código, sectores, sucursales y zonas, destinatarios, usuarios iniciales) y la **fecha de confirmación**.
+- **Cada vez que el administrador general valida un inspector:** se envía un mail confirmando que **ya puede empezar a trabajar**.
+- A quién se envía cada uno y el texto exacto quedan por definir.
+
+## 10. Registro de cambios (quién y cuándo)
+
+**Todos estos cambios se guardan con la fecha en que se hicieron y quién los hizo**: altas, bajas, reactivaciones, validaciones, importaciones, cambios de datos de la empresa y de los destinatarios, y creación de usuarios.
+
+## 11. Hacia dónde va (contexto)
+
+En el futuro, el personal y los vehículos se van a **controlar como en el proyecto Sicop-cumplimiento**, y la idea es **unificar** ambos sistemas. Por ahora es solo el contexto de hacia dónde se va: no cambia lo relevado aquí, pero conviene que el modelo de personas y vehículos pueda crecer en ese sentido.
+
+## 12. Puntos abiertos
+
+- [ ] **Qué más ve o hace Grupo DESA** (es un visor de todas las empresas; el resto se define después).
+- [ ] **Permisos finos por rol** y cuántos usuarios puede tener cada empresa.
+- [ ] **Recuperación de clave** y cómo recibe el usuario su acceso inicial.
+- [ ] **Mails de confirmación:** destinatarios y texto de cada uno.
 - [ ] **Destinatarios por sucursal:** si algún caso (como el de CyR hoy) necesita destinatario por sucursal además de por sector.
-- [ ] **Baja de una empresa:** qué pasa con sus visitas y su nómina cuando se da de baja o se inactiva.
+- [ ] **Baja de empresa con visitas ya enviadas:** si sus informes siguen disponibles para DESA o solo para el administrador general.
 - [ ] **Código de empresa:** formato y quién lo asigna.
+- [ ] **Unificación con Sicop-cumplimiento:** qué datos de personas y vehículos se van a controlar y cómo se vinculan (ver después).
