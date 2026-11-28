@@ -65,7 +65,7 @@ Cada empresa tiene sus **usuarios**, y cada usuario tiene un **rol**. A partir d
 | Administrador de empresa | Responsable de una contratista | Lo suyo, de todas sus distribuidoras; da de alta usuarios inspector y visor de su empresa; da de baja y reactiva personas, vehículos e inspectores |
 | Inspector | Inspector de la consultora o de una empresa | Carga visitas; corrige las suyas hasta 1 semana. **No puede trabajar hasta que el administrador general lo valide** |
 | Visor | Usuario de solo lectura | Ve datos e informes, sin cargar ni modificar nada |
-| Grupo DESA | Usuario del cliente final | **Es un visor, pero de todas las empresas** (distribuidoras y zonas incluidas). Qué más puede ver o hacer se define después |
+| Grupo DESA | Usuario del cliente final | **Es un visor de todas las empresas** (distribuidoras y zonas incluidas): **por ahora ve todo y no puede modificar nada** |
 
 **Cómo se crean los usuarios:**
 1. Al dar de alta la empresa, el **administrador general crea todos los usuarios iniciales**.
@@ -76,17 +76,59 @@ Cada empresa tiene sus **usuarios**, y cada usuario tiene un **rol**. A partir d
 
 **Primer ingreso:** el usuario debe **cambiar su clave** la primera vez que entra.
 
+**Recuperar la clave:**
+1. La pantalla de ingreso tiene la opción **«Recuperar clave»**.
+2. Al usarla, **se envía un mail al administrador general**.
+3. Cuando el administrador general **actualiza la clave**, el sistema **responde un mail al usuario avisándole que ya puede entrar**.
+4. *(Propuesta, a confirmar)* La clave que fija el administrador general es provisoria: al entrar, el usuario debe cambiarla, igual que en el primer ingreso.
+
+### 7.1 Tabla de permisos (propuesta para confirmar)
+
+Referencias: **✔** puede hacerlo · **V** solo lo ve · **—** no lo ve ni lo hace. «Su empresa» significa que solo ve lo de la empresa a la que pertenece.
+
+| Qué | Admin. general | Admin. de empresa | Inspector | Visor de empresa | Grupo DESA |
+|---|:---:|:---:|:---:|:---:|:---:|
+| **Empresas** | | | | | |
+| Dar de alta una empresa | ✔ | — | — | — | — |
+| Editar datos de la empresa (nombre, logo, sectores, sucursales y zonas) | ✔ | V | — | V | V |
+| Cargar o cambiar destinatarios del mail | ✔ | V | — | — | V |
+| Configurar métodos, herramientas y vehículos de la empresa | ✔ | V | — | — | V |
+| Dar de baja o reactivar una empresa | ✔ | — | — | — | — |
+| Ver empresas dadas de baja | ✔ | — | — | — | — |
+| **Usuarios** | | | | | |
+| Crear administradores de empresa | ✔ | — | — | — | — |
+| Crear inspectores | ✔ (cualquier empresa) | ✔ (su empresa; quedan por validar) | — | — | — |
+| Crear visores | ✔ (cualquier empresa) | ✔ (su empresa) | — | — | — |
+| Validar un inspector | ✔ | — | — | — | — |
+| Dar de baja o reactivar inspectores | ✔ | ✔ (su empresa; reactivar exige nueva validación) | — | — | — |
+| Atender una recuperación de clave | ✔ | — | — | — | — |
+| **Personal y vehículos** | | | | | |
+| Ver la nómina | ✔ | V (su empresa) | V (su empresa) | V (su empresa) | V |
+| Cargar una persona o un vehículo (uno por uno) | ✔ | ✔ | ✔ (al vuelo, en la visita; queda pendiente) | — | — |
+| Importar la nómina por Excel (queda validada) | ✔ | — | — | — | — |
+| Validar lo pendiente | ✔ | A definir | — | — | — |
+| Dar de baja o reactivar personas y vehículos | ✔ | ✔ (su empresa) | — | — | — |
+| **Visitas e informes** | | | | | |
+| Cargar una visita (solo si está validado) | ✔ | — | ✔ | — | — |
+| Corregir una visita propia (hasta 1 semana) | ✔ | — | ✔ | — | — |
+| Ver visitas e informes en PDF | ✔ (todas) | V (su empresa) | V (según definir) | V (su empresa) | V (todas, también de empresas dadas de baja) |
+| Ver dashboard y ranking | ✔ | V (su empresa) | — | V (su empresa) | V (todas) |
+| **Registro** | | | | | |
+| Ver el registro de cambios (quién y cuándo) | ✔ | — | — | — | — |
+
+
 ## 8. Bajas y reactivaciones
 
 - **Baja de empresa:** la hace solo el administrador general. Al darla de baja se da de baja **todo lo referido a esa empresa**: personal, vehículos e inspectores.
-- Una baja significa que **no se ve más en el sistema**, salvo para el administrador general. **La historia queda guardada** y el administrador general puede **volver a activar** la empresa.
+- Una baja significa que **no se ve más en el sistema**, salvo para el administrador general. **Excepción:** los **informes de una empresa dada de baja siguen disponibles para el Grupo DESA**. **La historia queda guardada** y el administrador general puede **volver a activar** la empresa.
 - **Personas, vehículos e inspectores:** cada empresa puede darlos de baja y volver a activarlos. **Reactivar un inspector exige una nueva validación del administrador general.**
 
 ## 9. Mails de confirmación
 
-- **Al dar de alta una empresa:** se envía un mail que detalla **todos los datos tal como se cargaron** (empresa, CUIT, código, sectores, sucursales y zonas, destinatarios, usuarios iniciales) y la **fecha de confirmación**.
+- **Al dar de alta una empresa:** se envía **al administrador de la empresa** un mail que detalla **todos los datos tal como se cargaron** (empresa, CUIT, código, sectores, sucursales y zonas, destinatarios, usuarios iniciales) y la **fecha de confirmación**.
 - **Cada vez que el administrador general valida un inspector:** se envía un mail confirmando que **ya puede empezar a trabajar**.
-- A quién se envía cada uno y el texto exacto quedan por definir.
+- **El texto exacto de cada mail se define después.** Por definir también: si el mail de validación de un inspector lleva copia al administrador de la empresa.
+- **Recuperación de clave:** el sistema también envía un mail (al administrador general al pedirla y al usuario cuando se actualiza); ver el punto 7.
 
 ## 10. Registro de cambios (quién y cuándo)
 
@@ -98,11 +140,11 @@ En el futuro, el personal y los vehículos se van a **controlar como en el proye
 
 ## 12. Puntos abiertos
 
-- [ ] **Qué más ve o hace Grupo DESA** (es un visor de todas las empresas; el resto se define después).
-- [ ] **Permisos finos por rol** y cuántos usuarios puede tener cada empresa.
-- [ ] **Recuperación de clave** y cómo recibe el usuario su acceso inicial.
-- [ ] **Mails de confirmación:** destinatarios y texto de cada uno.
+- [ ] **Confirmar la tabla de permisos** (7.1). En especial: si el administrador de empresa puede editar los destinatarios del mail de su empresa; si valida lo pendiente de su nómina; si el inspector ve las visitas de su empresa o solo las propias; si el administrador de empresa también da de baja visores; qué ve cada empresa del ranking (solo lo suyo o comparado).
+- [ ] **Qué más puede hacer Grupo DESA** más adelante (por ahora ve todo y no modifica nada).
+- [ ] **Cuántos usuarios** puede tener cada empresa.
+- [ ] **Clave provisoria en la recuperación:** confirmar que el usuario debe cambiarla al entrar.
+- [ ] **Texto de los mails de confirmación** y copia del mail de validación de inspector.
 - [ ] **Destinatarios por sucursal:** si algún caso (como el de CyR hoy) necesita destinatario por sucursal además de por sector.
-- [ ] **Baja de empresa con visitas ya enviadas:** si sus informes siguen disponibles para DESA o solo para el administrador general.
 - [ ] **Código de empresa:** formato y quién lo asigna.
 - [ ] **Unificación con Sicop-cumplimiento:** qué datos de personas y vehículos se van a controlar y cómo se vinculan (ver después).
