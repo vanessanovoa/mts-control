@@ -56,7 +56,8 @@ El sistema se rediseña por completo. Las fases de arriba corresponden al MVP an
 - **Decidido después:** el administrador de empresa edita los destinatarios y valida lo pendiente de su nómina (también el administrador general); el inspector ve lo que hizo y lo de su empresa; cada empresa ve solo lo suyo; la clave de recuperación es provisoria y se cambia al entrar. **Importante:** inicialmente la consultora hace todas las visitas y las empresas no ingresan al sistema; al dar de alta se indica la **modalidad** (**Consultora** o **Licencia**), que se puede cambiar después.
 - **Decidido después:** una empresa se da de alta cuando el Grupo DESA la solicita (se le piden los datos); sin usuarios, el mail de alta va a los destinatarios cargados; la nómina que entrega la empresa la importa el administrador general (queda validada); el inspector de la consultora sigue las mismas reglas que el de empresa.
 - **Decidido después:** modalidades **Consultora** y **Licencia**; el inspector de la consultora ve todas las empresas y modifica solo sus trabajos; los destinatarios van por sector (sin destinatarios por sucursal); el código de empresa se elige al alta y solo se verifica que no se repita; borradores sencillos de los 4 mails en el punto 9.1.
-- **Pendiente:** qué datos se piden a cada empresa cuando DESA la solicita (lo analiza el usuario) y la corrección de los textos de los mails.
+- **Decidido después:** a la empresa que DESA solicita se le piden solo los datos necesarios para el alta (punto 2, sucursales y zonas, destinatarios por sector y, si la tiene, la nómina).
+- **Pendiente:** corrección de los textos de los mails.
 
 ### 2026-11-28 — Servicio para el Grupo DESA
 - **Qué es:** el sistema también informa al Grupo DESA el estado de sus contratistas (aquí «empresa»). Detalle en `Relevamiento Grupo DESA.md` (nuevo), con punto 8 agregado en `Relevamiento inicial.md` y regla 14 en `AGENTS.md`.

@@ -8,7 +8,7 @@ Este documento recoge **qué datos hacen falta para dar de alta una empresa** y 
 
 - El alta de una empresa la hace **el administrador general**. La empresa no se da de alta sola.
 - Agregar una empresa no debe requerir cambios de código.
-- **Origen del alta:** una empresa se da de alta **cuando el Grupo DESA la solicita**. En ese momento la consultora **pide los datos de la empresa** (los del punto 2, los destinatarios del mail y, si los tiene, la nómina) y los carga en el sistema.
+- **Origen del alta:** una empresa se da de alta **cuando el Grupo DESA la solicita**. En ese momento la consultora **pide a la empresa los datos necesarios para el alta**: los del punto 2 (razón social, CUIT, logo si lo tiene, sectores), las sucursales y zonas donde trabaja, los destinatarios del mail por sector y, si los tiene, la nómina de personal y vehículos. El código de empresa y la modalidad los define la consultora al cargarla.
 
 ## 2. Datos de la empresa
 
@@ -187,7 +187,6 @@ En el futuro, el personal y los vehículos se van a **controlar como en el proye
 
 ## 12. Puntos abiertos
 
-- [ ] **Pedido de alta de DESA:** qué datos se piden a cada empresa y en qué formato (el usuario lo está analizando).
 - [ ] **Visores:** si el administrador de empresa también puede darlos de baja.
 - [ ] **Qué más puede hacer Grupo DESA** más adelante (por ahora ve todo y no modifica nada).
 - [ ] **Cuántos usuarios** puede tener cada empresa.
