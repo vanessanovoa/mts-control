@@ -48,6 +48,11 @@ El sistema se rediseña por completo. Las fases de arriba corresponden al MVP an
 - **Presentación:** el nivel de tensión se muestra separado por un guion (`BT - MT`). La muestra del informe (`prototipo/informe/`) se regeneró y ahora muestra `BT - MT`. La maqueta se verificó en Chrome sin ventana: carga sin errores de consola, el nivel de tensión admite BT, MT o ambas (y exige al menos una), con una sola persona (oficial o ayudante) y sin vehículo se puede avanzar, y el paso de vehículos avisa que no hay vehículo; los borradores viejos se migran.
 - **Decidido:** sin oficial, sin ayudante o sin vehículo (cuadrilla a pie) ese bloque queda no evaluado; el vehículo ya no es obligatorio. Actualizado en `AGENTS.md`, `Relevamiento formulario.md` y la maqueta.
 
+### 2026-11-28 — Estructura y alta de empresas
+- **Entregable:** `Relevamiento Estructura y alta.md` (nuevo), con la regla 15 en `AGENTS.md`.
+- **Decidido:** el alta la hace el administrador de la consultora; un solo CUIT por empresa; primero se define la sucursal y después sus zonas; destinatarios del mail por sector (nombre y correo); la nómina de personal y vehículos no es obligatoria al alta, se carga uno por uno o por Excel con una planilla descargable, y siempre se valida; no se identifica al responsable de HyS por ahora.
+- **Pendiente:** zonas de una sucursal (una o varias), validación de lo importado, permisos por rol, alta de usuarios, destinatarios por sucursal, baja de empresa y formato del código.
+
 ### 2026-11-28 — Servicio para el Grupo DESA
 - **Qué es:** el sistema también informa al Grupo DESA el estado de sus contratistas (aquí «empresa»). Detalle en `Relevamiento Grupo DESA.md` (nuevo), con punto 8 agregado en `Relevamiento inicial.md` y regla 14 en `AGENTS.md`.
 - **Relevado:** estructura grupo → distribuidoras → zonas → sucursales; empresa cargada una sola vez y asociada a varias distribuidoras; quién ve qué; matriz de inspección por empresa; criticidad (Crítico, Mayor, Menor) distinta del peso; desvíos y alertas con criticidad; ranking e índice provisorios (campo 50 %, obrador 20 %, siniestralidad 30 %); planificación por inspector (10 visitas por semana); visita de obrador como tipo de visita; base legal con recordatorios.

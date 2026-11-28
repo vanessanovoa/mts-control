@@ -27,6 +27,8 @@ Pendientes del relevamiento (detalle en la sección «Puntos abiertos» de `Rele
 
 14. **Servicio para el Grupo DESA (detalle en `Relevamiento Grupo DESA.md`):** el sistema informa a DESA el estado de sus contratistas (lo que aquí es «empresa»). Estructura grupo → distribuidoras → zonas → sucursales; una empresa se carga una sola vez y puede estar asociada a varias distribuidoras (se clasifica al darla de alta); DESA y la consultora ven todo y cada empresa solo lo suyo, de todas sus distribuidoras; la matriz de inspección se define por empresa; la criticidad (Crítico, Mayor, Menor) es distinta del peso; los desvíos y la alerta a DESA se registran con su criticidad; ranking e índice provisorios (campo 50 %, obrador 20 %, siniestralidad 30 %); planificación por inspector con objetivo de 10 visitas por semana; el obrador es un tipo de visita; la base legal se carga y se actualiza con recordatorios. Se incorpora parte por parte.
 
+15. **Alta de empresas y estructura (detalle en `Relevamiento Estructura y alta.md`):** el alta la hace el administrador de la consultora; datos: razón social, CUIT (uno solo por empresa), código, logo (opcional), estado y sectores; primero se define la sucursal y después sus zonas; los destinatarios del mail (nombre y correo) se cargan por sector; la nómina de personal y de vehículos no es obligatoria al alta, se carga uno por uno o por una planilla Excel descargable con formato definido, y siempre debe validarse; cada empresa tiene usuarios con distintos niveles de acceso (por definir). Sin datos de personas ni correos en el repositorio.
+
 ---
 
 ## 1. Propósito y Alcance del Sistema (sistema anterior, no usar como base)
