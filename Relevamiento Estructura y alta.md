@@ -8,6 +8,7 @@ Este documento recoge **qué datos hacen falta para dar de alta una empresa** y 
 
 - El alta de una empresa la hace **el administrador general**. La empresa no se da de alta sola.
 - Agregar una empresa no debe requerir cambios de código.
+- **Origen del alta:** una empresa se da de alta **cuando el Grupo DESA la solicita**. En ese momento la consultora **pide los datos de la empresa** (los del punto 2, los destinatarios del mail y, si los tiene, la nómina) y los carga en el sistema.
 
 ## 2. Datos de la empresa
 
@@ -34,6 +35,8 @@ Por ahora **no se identifica al responsable de HyS** de la empresa.
 - La modalidad se puede **cambiar después** de dar de alta la empresa (queda registrada con fecha y autor).
 - En una empresa de modalidad **«Servicio de la consultora»** no existen los roles de empresa: solo operan el administrador general y los inspectores de la consultora, y quien ve los datos de la empresa es la consultora y Grupo DESA.
 - Una empresa que no tiene usuarios se identifica por sus datos y sus destinatarios de mail, no por un usuario.
+- **Mail de alta:** si la empresa no tiene usuarios, el mail de confirmación del alta se envía **a los mails de destinatarios que se cargaron** para esa empresa.
+- **Nómina:** en esta modalidad **las empresas pueden entregarle la nómina a la consultora** (por ejemplo, en la planilla de Excel definida) y **la carga el administrador general** por importación, con lo que queda validada.
 
 ## 3. Estructura: distribuidoras, sucursales y zonas
 
@@ -153,8 +156,9 @@ En el futuro, el personal y los vehículos se van a **controlar como en el proye
 
 ## 12. Puntos abiertos
 
-- [ ] **Modalidad de la empresa (2.1):** confirmar los nombres y alcances de las dos modalidades; **a quién se envía el mail de alta** cuando la empresa no tiene administrador de empresa (propuesta: a los destinatarios del mail cargados); y si en «Servicio de la consultora» alguien de la empresa valida lo pendiente de su nómina o lo hace solo la consultora.
-- [ ] **Inspector de la consultora:** si ve solo las visitas que hizo o todas, y si pasa por la misma validación del administrador general.
+- [ ] **Modalidad de la empresa (2.1):** confirmar los nombres de las dos modalidades.
+- [ ] **Inspector de la consultora:** se toma igual que el inspector de empresa (pasa por la validación del administrador general y ve las visitas que hizo); confirmar si ve además las de otras empresas o inspectores.
+- [ ] **Pedido de alta de DESA:** qué datos se piden a cada empresa y en qué formato (a definir).
 - [ ] **Visores:** si el administrador de empresa también puede darlos de baja.
 - [ ] **Qué más puede hacer Grupo DESA** más adelante (por ahora ve todo y no modifica nada).
 - [ ] **Cuántos usuarios** puede tener cada empresa.
