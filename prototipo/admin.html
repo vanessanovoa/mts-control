@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MTS Control · Alta de empresas y usuarios (maqueta)</title>
+<style>
+:root{
+  --b50:#EEF4FC;--b100:#D9E6F7;--b200:#B3CDEF;--b500:#2468BE;--b600:#1553A3;--b700:#0F4183;--b900:#082549;
+  --s50:#F8FAFC;--s100:#F1F5F9;--s200:#E2E8F0;--s300:#CBD5E1;--s500:#64748B;--s700:#334155;--s900:#0F172A;
+  --rojo:#DC2626;--rojo-bg:#FEE2E2;--ambar:#B45309;--ambar-bg:#FEF3C7;--verde:#15803D;--verde-bg:#DCFCE7;
+  --bg:#F6F8FC;--surface:#fff;--line:var(--s200);--txt:var(--s900);--muted:var(--s500);--primary:var(--b600);
+  --r:12px;--r-sm:8px;--sh:0 1px 2px rgba(15,23,42,.05),0 1px 3px rgba(15,23,42,.04);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0B1220;--surface:#111A2E;--line:#243049;--txt:#E6ECF7;--muted:#93A1BC;--primary:#5B9BEA;
+    --s50:#0F1830;--s100:#16213A;--s200:#243049;--s300:#34425F;--s700:#C7D2E6;--b50:#13213C;--b100:#1B2E52;--b200:#27427A;
+    --rojo-bg:#3A1518;--ambar-bg:#3B2A0C;--verde-bg:#0F2E1B;--rojo:#F87171;--ambar:#FBBF24;--verde:#4ADE80}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Inter,sans-serif}
+.top{background:var(--b900);color:#fff;padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.top b{font-size:15px}.top small{opacity:.8;display:block;font-size:12px}
+.top .quien{font-size:13px;background:#ffffff1f;border:1px solid #ffffff44;border-radius:999px;padding:4px 12px}
+.app{display:grid;grid-template-columns:210px 1fr;min-height:calc(100vh - 56px)}
+@media(max-width:760px){.app{grid-template-columns:1fr}}
+.side{background:var(--surface);border-right:1px solid var(--line);padding:14px 10px}
+@media(max-width:760px){.side{display:flex;gap:6px;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}}
+.side button{display:block;width:100%;text-align:left;font:inherit;background:none;border:0;border-radius:var(--r-sm);padding:9px 12px;color:var(--txt);cursor:pointer;white-space:nowrap}
+.side button.on{background:var(--b50);color:var(--primary);font-weight:700}
+.side button .n{float:right;background:var(--ambar-bg);color:var(--ambar);border-radius:999px;font-size:11px;font-weight:700;padding:0 7px}
+main{padding:18px 20px 60px;max-width:1040px;width:100%}
+h1{font-size:21px;margin:0 0 2px}h2{font-size:16px;margin:0 0 6px}h3{font-size:14px;margin:14px 0 6px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:16px;margin:0 0 14px}
+label.f{display:block;font-weight:600;font-size:14px;margin:0 0 12px}
+label.f>span.h{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.req::after{content:" *";color:var(--rojo)}
+input[type=text],input[type=email],select,textarea{width:100%;font:inherit;color:var(--txt);background:var(--surface);border:1px solid var(--s300);border-radius:var(--r-sm);padding:9px 11px;margin-top:4px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid var(--b200);outline-offset:1px;border-color:var(--primary)}
+.grid{display:grid;gap:12px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:2fr 1fr 1fr}
+@media(max-width:640px){.g2,.g3{grid-template-columns:1fr}}
+.btn{font:inherit;font-weight:600;border:1px solid var(--s300);background:var(--surface);color:var(--txt);border-radius:var(--r-sm);padding:9px 14px;cursor:pointer}
+.btn.p{background:var(--primary);border-color:var(--primary);color:#fff}
+.btn.s{padding:5px 10px;font-size:13px}
+.btn.x{color:var(--rojo);border-color:var(--rojo-bg);background:var(--rojo-bg)}
+.btn.ok{color:var(--verde);border-color:var(--verde-bg);background:var(--verde-bg)}
+.btn:disabled{opacity:.5;cursor:default}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:0 0 12px}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--muted);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;border-bottom:1px solid var(--line);padding:6px 8px}
+td{border-bottom:1px solid var(--line);padding:8px;vertical-align:middle}
+tr.baja td{opacity:.55}
+.scroll{overflow-x:auto}
+.pill{display:inline-block;border-radius:999px;font-size:12px;font-weight:700;padding:2px 9px;white-space:nowrap}
+.pill.v{background:var(--verde-bg);color:var(--verde)}.pill.a{background:var(--ambar-bg);color:var(--ambar)}
+.pill.r{background:var(--rojo-bg);color:var(--rojo)}.pill.b{background:var(--b100);color:var(--b700)}.pill.g{background:var(--s200);color:var(--s700)}
+.steps{display:flex;gap:6px;overflow-x:auto;margin:0 0 14px}
+.st{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:5px 12px;font-size:13px}
+.st.on{background:var(--primary);border-color:var(--primary);color:#fff}.st.ok{color:var(--verde);border-color:var(--verde)}
+.err{background:var(--rojo-bg);color:var(--rojo);border:1px solid var(--rojo);border-radius:var(--r-sm);padding:10px 14px;margin:0 0 14px}
+.err ul{margin:4px 0 0;padding-left:20px}
+.info{background:var(--b50);border:1px solid var(--b200);border-radius:var(--r-sm);padding:10px 14px;margin:0 0 14px;font-size:14px}
+.warn{background:var(--ambar-bg);color:var(--ambar);border-radius:var(--r-sm);padding:8px 12px;margin:8px 0;font-size:13px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:0 0 14px;overflow-x:auto}
+.tabs button{font:inherit;background:none;border:0;border-bottom:3px solid transparent;padding:8px 14px;color:var(--muted);cursor:pointer;white-space:nowrap}
+.tabs button.on{color:var(--primary);border-color:var(--primary);font-weight:700}
+.radio{display:flex;gap:10px;flex-wrap:wrap}
+.opt{flex:1 1 260px;border:2px solid var(--line);border-radius:var(--r-sm);padding:10px 12px;cursor:pointer;background:var(--surface)}
+.opt.on{border-color:var(--primary);background:var(--b50)}.opt b{display:block}.opt span{color:var(--muted);font-size:13px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--s300);border-radius:999px;padding:5px 12px;cursor:pointer;background:var(--surface);font-size:14px}
+.chip.on{background:var(--primary);border-color:var(--primary);color:#fff}
+.mod{position:fixed;inset:0;background:#0009;display:grid;place-items:center;padding:16px;z-index:50}
+.mod>div{background:var(--surface);border-radius:var(--r);max-width:620px;width:100%;max-height:90vh;overflow:auto;padding:18px}
+.mail{border:1px solid var(--line);border-radius:var(--r-sm);padding:12px 14px;background:var(--s50);font-size:14px;white-space:pre-wrap}
+.mail .cab{color:var(--muted);font-size:13px;margin-bottom:8px;white-space:normal}
+.contador{font-size:13px;color:var(--muted)}
+.nota{color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<div class="top"><div><b>MTS Control · Alta de empresas y usuarios</b><small>Maqueta con datos inventados · no guarda nada</small></div><div class="quien">Administrador general 1</div></div>
+<div class="app"><nav class="side" id="nav"></nav><main id="main"></main></div>
+<div id="modal"></div>
+<script>
+/* ---------- Catálogos (inventados) ---------- */
+const SECTORES = ["MANT", "PNT", "PODA"];
+const DISTRIS = {
+  EDEN: ["Sucursal Norte", "Sucursal Centro", "Sucursal Este"],
+  EDEA: ["Sucursal Costa", "Sucursal Sierras"],
+  EDELAP: ["Sucursal Capital", "Sucursal Sur"],
+  EDES: ["Sucursal Puerto", "Sucursal Valle"],
+};
+const ZONAS = ["Zona A", "Zona B", "Zona C", "Zona D"];
+const CARGOS = ["Oficial", "Ayudante", "Chofer"];
+const TIPOS = ["Hidrogrúa", "Hidroelevador", "Automóvil", "Utilitario", "Camioneta", "Camión"];
+const LIM = { administrador: 1, inspector: 2, visor: 2 };
+const ROL_EMP = { administrador: "Administrador de empresa", inspector: "Inspector de empresa", visor: "Visor de empresa" };
+const ROL_CONS = { admin_general: "Administrador general", insp_cons: "Inspector de la consultora", visor_cons: "Visor de la consultora", desa: "Grupo DESA" };
+const ACTOR = "Administrador general 1";
+
+/* ---------- Datos de ejemplo ---------- */
+let nid = 100;
+const ahora = () => new Date().toLocaleString("es-AR", { dateStyle: "short", timeStyle: "short" });
+const DB = {
+  empresas: [
+    { id: 1, codigo: "AL", nombre: "Empresa Demo Norte S.R.L.", cuit: "30-00000001-1", modalidad: "Licencia", sectores: ["MANT", "PNT"], estado: "activa", logo: "logo-norte.png",
+      sucursales: [{ distri: "EDEN", sucursal: "Sucursal Norte", zonas: ["Zona A", "Zona B"] }],
+      dest: [{ sector: "MANT", nombre: "Persona Uno", mail: "uno@ejemplo.test" }, { sector: "PNT", nombre: "Persona Dos", mail: "dos@ejemplo.test" }],
+      personas: [{ id: 1, nombre: "Pérez, Juan", dni: "10000001", cargo: "Oficial", estado: "validado" }, { id: 2, nombre: "Romero, Carlos", dni: "10000002", cargo: "Ayudante", estado: "pendiente" }],
+      vehiculos: [{ id: 3, dominio: "AA111AA", marca: "Marca X", modelo: "Modelo 1", tipo: "Hidroelevador", estado: "validado" }] },
+    { id: 2, codigo: "BE", nombre: "Empresa Demo Sur S.A.", cuit: "30-00000002-2", modalidad: "Consultora", sectores: ["PODA"], estado: "activa", logo: "",
+      sucursales: [{ distri: "EDES", sucursal: "Sucursal Puerto", zonas: ["Zona C"] }],
+      dest: [{ sector: "PODA", nombre: "Persona Tres", mail: "tres@ejemplo.test" }], personas: [], vehiculos: [] },
+  ],
+  usuarios: [
+    { id: 1, nombre: "Admin Uno", mail: "admin1@ejemplo.test", rol: "admin_general", empresaId: null, estado: "activo" },
+    { id: 2, nombre: "Admin Dos", mail: "admin2@ejemplo.test", rol: "admin_general", empresaId: null, estado: "activo" },
+    { id: 3, nombre: "Inspector Cons.", mail: "insp.c@ejemplo.test", rol: "insp_cons", empresaId: null, estado: "activo" },
+    { id: 4, nombre: "Visor Cons.", mail: "visor.c@ejemplo.test", rol: "visor_cons", empresaId: null, estado: "activo" },
+    { id: 5, nombre: "Usuario DESA", mail: "desa@ejemplo.test", rol: "desa", empresaId: null, estado: "activo" },
+    { id: 6, nombre: "Responsable Norte", mail: "resp@ejemplo.test", rol: "administrador", empresaId: 1, estado: "activo" },
+    { id: 7, nombre: "Inspector Norte", mail: "insp.n@ejemplo.test", rol: "inspector", empresaId: 1, estado: "por validar" },
+  ],
+  pedidos: [{ usuarioId: 6, fecha: ahora() }],
+  log: [{ f: ahora(), q: ACTOR, t: "Datos de ejemplo cargados (maqueta)" }],
+};
+const registrar = (t) => DB.log.unshift({ f: ahora(), q: ACTOR, t });
+const emp = (id) => DB.empresas.find((e) => e.id === id);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const solo = (c) => String(c).replace(/\D/g, "");
+const mailOk = (m) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m);
+/* Si la empresa está de baja, todo lo suyo se ve de baja (y vuelve al reactivarla). */
+const estEf = (e, x) => (e.estado === "baja" ? "baja" : x);
+const pill = (est) => ({ validado: "v", activo: "v", activa: "v", pendiente: "a", "por validar": "a", baja: "r" }[est] ? `<span class="pill ${{ validado: "v", activo: "v", activa: "v", pendiente: "a", "por validar": "a", baja: "r" }[est]}">${est === "baja" ? "De baja" : est[0].toUpperCase() + est.slice(1)}</span>` : esc(est));
+
+/* ---------- Estado de pantalla ---------- */
+let S = { vista: "empresas", empId: null, tab: "datos" };
+let W = null;      // asistente de alta
+let IMP = null;    // importación de nómina en curso
+let errores = [];
+const PASOS = ["Datos", "Sucursales y zonas", "Destinatarios", "Nómina", "Usuarios", "Confirmar"];
+const nuevoW = () => ({ paso: 0, d: { nombre: "", cuit: "", codigo: "", modalidad: "Consultora", sectores: [], logo: "" }, suc: [], dest: [], personas: [], vehiculos: [], usuarios: [] });
+
+/* ---------- Plantillas de Excel (en la maqueta se usa CSV) ---------- */
+const PLANTILLA = {
+  personas: { cab: "Apellido y nombre;DNI;Cargo", ej: "Pérez, Juan;10000001;Oficial", archivo: "plantilla-personal.csv" },
+  vehiculos: { cab: "Dominio;Marca;Modelo;Tipo", ej: "AA111AA;Marca X;Modelo 1;Hidroelevador", archivo: "plantilla-vehiculos.csv" },
+};
+const EJEMPLO_IMP = {
+  personas: "Apellido y nombre;DNI;Cargo\nGómez, Mario;10000010;Oficial\nSuárez, Pablo;10000011;Ayudante\nMolina, Hugo;abc;Ayudante\nLuna, Ana;10000012;Gerente\nGómez, Mario;10000010;Oficial",
+  vehiculos: "Dominio;Marca;Modelo;Tipo\nAB123CD;Marca X;Modelo 2;Camioneta\nAC456EF;Marca Y;Modelo 3;Hidrogrúa\nAD789GH;Marca Y;Modelo 3;Avión\nAB123CD;Marca X;Modelo 2;Camioneta",
+};
+function parsear(kind, texto, existentes) {
+  const filas = texto.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+  if (filas.length && /dni|dominio/i.test(filas[0])) filas.shift();
+  const vistos = new Set(existentes.map((x) => (kind === "personas" ? x.dni : x.dominio.toUpperCase())));
+  return filas.map((l, i) => {
+    const c = l.split(l.includes(";") ? ";" : /[,\t]/).map((x) => x.trim()); /* con ";" el nombre puede llevar coma */
+    const r = { n: i + 1, c, err: "" };
+    if (kind === "personas") {
+      if (c.length < 3 || c.some((x) => !x)) r.err = "Faltan datos";
+      else if (!/^\d{7,8}$/.test(c[1])) r.err = "DNI no válido";
+      else if (!CARGOS.includes(c[2])) r.err = "Cargo no válido";
+      else if (vistos.has(c[1])) r.err = "DNI repetido";
+      if (!r.err) vistos.add(c[1]);
+      r.dato = { nombre: c[0], dni: c[1], cargo: c[2] };
+    } else {
+      if (c.length < 4 || c.some((x) => !x)) r.err = "Faltan datos";
+      else if (!TIPOS.includes(c[3])) r.err = "Tipo no válido";
+      else if (vistos.has(c[0].toUpperCase())) r.err = "Dominio repetido";
+      if (!r.err) vistos.add(c[0].toUpperCase());
+      r.dato = { dominio: (c[0] || "").toUpperCase(), marca: c[1], modelo: c[2], tipo: c[3] };
+    }
+    return r;
+  });
+}
+
+/* ---------- Mails (borradores del relevamiento) ---------- */
+function mailModal({ para, cc, asunto, cuerpo }) {
+  $("#modal").innerHTML = `<div class="mod"><div><h2>Mail que enviaría el sistema</h2>
+  <div class="mail"><div class="cab"><b>Para:</b> ${esc(para)}${cc ? `<br><b>Copia:</b> ${esc(cc)}` : ""}<br><b>Asunto:</b> ${esc(asunto)}</div>${esc(cuerpo)}</div>
+  <p class="nota">Texto de ejemplo (tono formal, borrador del relevamiento). En la maqueta no se envía nada.</p>
+  <div class="bar" style="justify-content:flex-end;margin:0"><button class="btn p" data-act="cerrar">Cerrar</button></div></div></div>`;
+}
+const $ = (s) => document.querySelector(s);
+
+/* ---------- Render ---------- */
+function render() {
+  const porValidar = DB.usuarios.filter((u) => u.estado === "por validar").length + DB.pedidos.length;
+  $("#nav").innerHTML = [["empresas", "Empresas"], ["usuarios", "Usuarios"], ["registro", "Registro de cambios"]]
+    .map(([k, t]) => `<button class="${(S.vista === k || (k === "empresas" && (S.vista === "alta" || S.vista === "detalle"))) ? "on" : ""}" data-act="vista" data-k="${k}">${t}${k === "usuarios" && porValidar ? `<span class="n">${porValidar}</span>` : ""}</button>`).join("");
+  const v = { empresas: vEmpresas, alta: vAlta, detalle: vDetalle, usuarios: vUsuarios, registro: vRegistro }[S.vista];
+  $("#main").innerHTML = v();
+}
+const errBox = () => errores.length ? `<div class="err"><b>Revisá estos datos:</b><ul>${errores.map((e) => `<li>${esc(e)}</li>`).join("")}</ul></div>` : "";
+
+function vEmpresas() {
+  return `<div class="bar"><div><h1>Empresas</h1><p class="sub" style="margin:0">El administrador general las da de alta cuando el Grupo DESA las solicita.</p></div><button class="btn p" data-act="nueva">+ Nueva empresa</button></div>
+  <div class="card scroll"><table><tr><th>Código</th><th>Empresa</th><th>CUIT</th><th>Modalidad</th><th>Sectores</th><th>Estado</th><th></th></tr>
+  ${DB.empresas.map((e) => `<tr class="${e.estado === "baja" ? "baja" : ""}"><td><b>${esc(e.codigo)}</b></td><td>${esc(e.nombre)}</td><td>${esc(e.cuit)}</td>
+    <td><span class="pill ${e.modalidad === "Licencia" ? "b" : "g"}">${e.modalidad}</span></td><td>${e.sectores.join(", ")}</td><td>${pill(e.estado)}</td>
+    <td><div class="acts"><button class="btn s" data-act="abrir" data-k="${e.id}">Abrir</button>
+    <button class="btn s ${e.estado === "baja" ? "ok" : "x"}" data-act="bajaEmp" data-k="${e.id}">${e.estado === "baja" ? "Reactivar" : "Dar de baja"}</button></div></td></tr>`).join("")}</table></div>
+  <p class="nota">Una empresa dada de baja deja de verse en el sistema (salvo para el administrador general y para el Grupo DESA, que conserva sus informes). La historia queda guardada y se puede reactivar.</p>`;
+}
+
+/* ----- Asistente de alta ----- */
+function vAlta() {
+  const p = W.paso;
+  const cuerpo = [aDatos, aSuc, aDest, aNomina, aUsuarios, aConfirmar][p]();
+  return `<h1>Alta de empresa</h1><p class="sub">Paso ${p + 1} de ${PASOS.length}</p>
+  <div class="steps">${PASOS.map((t, i) => `<span class="st ${i === p ? "on" : i < p ? "ok" : ""}">${i + 1}. ${t}</span>`).join("")}</div>
+  ${errBox()}${cuerpo}
+  <div class="bar"><button class="btn" data-act="${p === 0 ? "cancelarAlta" : "atras"}">${p === 0 ? "Cancelar" : "← Atrás"}</button>
+  <button class="btn p" data-act="${p === PASOS.length - 1 ? "confirmar" : "sig"}">${p === PASOS.length - 1 ? "Confirmar alta" : "Siguiente →"}</button></div>`;
+}
+function aDatos() {
+  const d = W.d;
+  return `<div class="card"><div class="grid g2">
+    <label class="f"><span class="req">Razón social</span><input type="text" data-b="d.nombre" value="${esc(d.nombre)}"></label>
+    <label class="f"><span class="req">CUIT</span><span class="h">Un solo CUIT por empresa; no puede repetirse.</span><input type="text" data-b="d.cuit" value="${esc(d.cuit)}" placeholder="30-00000000-0"></label>
+    <label class="f"><span class="req">Código de empresa</span><span class="h">Lo elegís vos; el sistema solo verifica que no se repita.</span><input type="text" data-b="d.codigo" value="${esc(d.codigo)}" maxlength="6"></label>
+    <label class="f"><span>Logo (opcional)</span><span class="h">Si falta, el informe muestra el nombre en texto.</span><input type="text" data-b="d.logo" value="${esc(d.logo)}" placeholder="nombre-del-archivo.png"></label></div>
+  <div class="f"><b style="font-size:14px">Modalidad</b><div class="radio" style="margin-top:6px">
+    <div class="opt ${d.modalidad === "Consultora" ? "on" : ""}" data-act="modalidad" data-k="Consultora"><b>Consultora</b><span>La consultora hace las visitas. La empresa no ingresa al sistema y recibe los informes por mail.</span></div>
+    <div class="opt ${d.modalidad === "Licencia" ? "on" : ""}" data-act="modalidad" data-k="Licencia"><b>Licencia</b><span>La empresa contrata el sistema y tiene sus propios usuarios (1 administrador, 2 inspectores, 2 visores).</span></div></div></div>
+  <div class="f" style="margin-top:12px"><b style="font-size:14px" class="req">Sectores que presta</b><div class="chips" style="margin-top:6px">${SECTORES.map((s) => `<span class="chip ${d.sectores.includes(s) ? "on" : ""}" data-act="sector" data-k="${s}">${s}</span>`).join("")}</div></div></div>`;
+}
+function aSuc() {
+  return `<div class="info">Primero se define la <b>sucursal</b> (con su distribuidora) y después <b>las zonas de esa sucursal</b>. Una sucursal puede tener más de una zona.</div>
+  ${W.suc.map((s, i) => `<div class="card"><div class="bar" style="margin:0"><div><b>${esc(s.sucursal)}</b> <span class="pill b">${s.distri}</span></div><button class="btn s x" data-act="quitarSuc" data-k="${i}">Quitar</button></div>
+    <h3>Zonas de esta sucursal</h3><div class="chips">${ZONAS.map((z) => `<span class="chip ${s.zonas.includes(z) ? "on" : ""}" data-act="zona" data-k="${i}" data-v="${z}">${z}</span>`).join("")}</div></div>`).join("")}
+  <div class="card"><h3 style="margin-top:0">Agregar sucursal</h3><div class="grid g2">
+    <label class="f"><span>Distribuidora</span><select id="selDistri" data-act="cambiaDistri">${Object.keys(DISTRIS).map((d) => `<option ${d === (W.distri || "EDEN") ? "selected" : ""}>${d}</option>`).join("")}</select></label>
+    <label class="f"><span>Sucursal</span><select id="selSuc">${DISTRIS[W.distri || "EDEN"].filter((n) => !W.suc.some((s) => s.sucursal === n)).map((n) => `<option>${n}</option>`).join("")}</select></label></div>
+  <button class="btn" data-act="addSuc">+ Agregar sucursal</button></div>`;
+}
+function aDest() {
+  const sec = W.d.sectores;
+  return `<div class="info">Los destinatarios se cargan <b>por sector</b>: el informe de cada sector puede ir a personas distintas. De 1 a 4 por sector; la consultora recibe copia fija.</div>
+  ${sec.map((s) => { const l = W.dest.filter((x) => x.sector === s); return `<div class="card"><div class="bar" style="margin:0"><h2>${s}</h2><span class="contador">${l.length} de 4</span></div>
+    ${l.map((x) => `<div class="bar" style="margin:4px 0"><span><b>${esc(x.nombre)}</b> · ${esc(x.mail)}</span><button class="btn s x" data-act="quitarDest" data-k="${W.dest.indexOf(x)}">Quitar</button></div>`).join("") || '<p class="nota">Sin destinatarios todavía.</p>'}
+    ${l.length < 4 ? `<div class="grid g2" style="margin-top:8px"><input type="text" id="dn-${s}" placeholder="Nombre de la persona"><input type="email" id="dm-${s}" placeholder="correo@ejemplo.test"></div><button class="btn s" style="margin-top:8px" data-act="addDest" data-k="${s}">+ Agregar</button>` : ""}</div>`; }).join("")}`;
+}
+function aNomina() {
+  return `<div class="info">La nómina <b>no es obligatoria</b> al alta: se puede ir cargando con las visitas, y lo agregado al vuelo queda pendiente de validar. Lo que importa el administrador general queda <b>validado</b>.</div>
+  ${nominaHTML(W.personas, W.vehiculos, "wiz")}`;
+}
+function aUsuarios() {
+  if (W.d.modalidad === "Consultora") return `<div class="info">La empresa es de modalidad <b>Consultora</b>: no tiene usuarios ni ingreso al sistema. Los informes llegan por mail a los destinatarios cargados.</div>`;
+  const cuenta = (r) => W.usuarios.filter((u) => u.rol === r).length;
+  return `<div class="info">Usuarios iniciales de la empresa. Límites por ahora: 1 administrador, 2 inspectores y 2 visores. Los <b>inspectores quedan por validar</b> y no pueden trabajar hasta que el administrador general los valide.</div>
+  ${Object.keys(ROL_EMP).map((r) => `<div class="card"><div class="bar" style="margin:0"><h2>${ROL_EMP[r]}</h2><span class="contador">${cuenta(r)} de ${LIM[r]}</span></div>
+    ${W.usuarios.map((u, i) => u.rol === r ? `<div class="bar" style="margin:4px 0"><span><b>${esc(u.nombre)}</b> · ${esc(u.mail)} ${r === "inspector" ? '<span class="pill a">por validar</span>' : ""}</span><button class="btn s x" data-act="quitarUsr" data-k="${i}">Quitar</button></div>` : "").join("")}
+    ${cuenta(r) < LIM[r] ? `<div class="grid g2" style="margin-top:8px"><input type="text" id="un-${r}" placeholder="Nombre"><input type="email" id="um-${r}" placeholder="correo@ejemplo.test"></div><button class="btn s" style="margin-top:8px" data-act="addUsr" data-k="${r}">+ Agregar</button>` : '<p class="nota">Límite alcanzado: para más usuarios hace falta autorización.</p>'}</div>`).join("")}`;
+}
+function aConfirmar() {
+  const d = W.d;
+  return `<div class="card"><h2>Resumen del alta</h2>
+  <table><tr><th>Razón social</th><td>${esc(d.nombre)}</td></tr><tr><th>CUIT</th><td>${esc(d.cuit)}</td></tr><tr><th>Código</th><td>${esc(d.codigo.toUpperCase())}</td></tr>
+  <tr><th>Modalidad</th><td>${d.modalidad}</td></tr><tr><th>Sectores</th><td>${d.sectores.join(", ")}</td></tr>
+  <tr><th>Sucursales y zonas</th><td>${W.suc.map((s) => `${s.distri} · ${esc(s.sucursal)} (${s.zonas.join(", ")})`).join("<br>")}</td></tr>
+  <tr><th>Destinatarios</th><td>${d.sectores.map((s) => `<b>${s}:</b> ${W.dest.filter((x) => x.sector === s).map((x) => esc(x.nombre)).join(", ")}`).join("<br>")}</td></tr>
+  <tr><th>Nómina</th><td>${W.personas.length} persona(s) y ${W.vehiculos.length} vehículo(s), validados</td></tr>
+  <tr><th>Usuarios</th><td>${d.modalidad === "Consultora" ? "Ninguno (modalidad Consultora)" : W.usuarios.length + " usuario(s)"}</td></tr></table></div>
+  <p class="nota">Al confirmar se envía un mail con todos estos datos y la fecha de confirmación, y el alta queda en el registro de cambios.</p>`;
+}
+
+/* ----- Nómina (compartida por el asistente y la ficha) ----- */
+function nominaHTML(personas, vehiculos, target) {
+  const imp = IMP && IMP.target === target ? impHTML() : "";
+  const fila = (x, k, i) => k === "personas"
+    ? `<tr class="${x.estado === "baja" ? "baja" : ""}"><td>${esc(x.nombre)}</td><td>${esc(x.dni)}</td><td>${x.cargo}</td><td>${pill(x.estado || "validado")}</td><td>${target === "wiz" ? `<button class="btn s x" data-act="quitarN" data-k="${k}" data-i="${i}">Quitar</button>` : accionesN(x, k)}</td></tr>`
+    : `<tr class="${x.estado === "baja" ? "baja" : ""}"><td>${esc(x.dominio)}</td><td>${esc(x.marca)} ${esc(x.modelo)}</td><td>${x.tipo}</td><td>${pill(x.estado || "validado")}</td><td>${target === "wiz" ? `<button class="btn s x" data-act="quitarN" data-k="${k}" data-i="${i}">Quitar</button>` : accionesN(x, k)}</td></tr>`;
+  return `${imp}<div class="card"><div class="bar" style="margin:0"><h2>Personal (${personas.length})</h2><div class="acts">
+    <button class="btn s" data-act="plantilla" data-k="personas">⬇ Descargar planilla</button><button class="btn s" data-act="impAbrir" data-k="personas" data-t="${target}">⬆ Subir planilla</button></div></div>
+    <div class="scroll"><table><tr><th>Apellido y nombre</th><th>DNI</th><th>Cargo</th><th>Estado</th><th></th></tr>${personas.map((x, i) => fila(x, "personas", i)).join("") || '<tr><td colspan="5" class="nota">Sin personal cargado.</td></tr>'}</table></div>
+    <div class="grid g3" style="margin-top:10px"><input type="text" id="pn" placeholder="Apellido y nombre"><input type="text" id="pd" placeholder="DNI"><select id="pc">${CARGOS.map((c) => `<option>${c}</option>`).join("")}</select></div>
+    <button class="btn s" style="margin-top:8px" data-act="addPersona" data-t="${target}">+ Agregar persona</button></div>
+  <div class="card"><div class="bar" style="margin:0"><h2>Vehículos (${vehiculos.length})</h2><div class="acts">
+    <button class="btn s" data-act="plantilla" data-k="vehiculos">⬇ Descargar planilla</button><button class="btn s" data-act="impAbrir" data-k="vehiculos" data-t="${target}">⬆ Subir planilla</button></div></div>
+    <div class="scroll"><table><tr><th>Dominio</th><th>Marca y modelo</th><th>Tipo</th><th>Estado</th><th></th></tr>${vehiculos.map((x, i) => fila(x, "vehiculos", i)).join("") || '<tr><td colspan="5" class="nota">Sin vehículos cargados.</td></tr>'}</table></div>
+    <div class="grid g3" style="margin-top:10px"><input type="text" id="vd" placeholder="Dominio"><input type="text" id="vm" placeholder="Marca y modelo"><select id="vt">${TIPOS.map((c) => `<option>${c}</option>`).join("")}</select></div>
+    <button class="btn s" style="margin-top:8px" data-act="addVeh" data-t="${target}">+ Agregar vehículo</button></div>`;
+}
+const accionesN = (x, k) => `<div class="acts">${x.estado === "pendiente" ? `<button class="btn s ok" data-act="validarN" data-k="${k}" data-i="${x.id}">Validar</button>` : ""}
+  <button class="btn s ${x.estado === "baja" ? "ok" : "x"}" data-act="bajaN" data-k="${k}" data-i="${x.id}">${x.estado === "baja" ? "Reactivar" : "Dar de baja"}</button></div>`;
+function impHTML() {
+  const k = IMP.kind, ok = IMP.rows.filter((r) => !r.err).length;
+  return `<div class="card" style="border-color:var(--primary)"><h2>Importar ${k === "personas" ? "personal" : "vehículos"}</h2>
+  <p class="nota">En el sistema real se sube un Excel (.xlsx) con el formato de la planilla descargable; la maqueta lee un archivo .csv.</p>
+  <div class="acts"><input type="file" id="archivo" accept=".csv,.txt"><button class="btn s" data-act="impEjemplo">Usar archivo de ejemplo</button><button class="btn s" data-act="impCerrar">Cancelar</button></div>
+  ${IMP.rows.length ? `<h3>Vista previa: ${ok} fila(s) correcta(s) y ${IMP.rows.length - ok} con error</h3><div class="scroll"><table><tr><th>#</th><th>Datos</th><th>Resultado</th></tr>
+  ${IMP.rows.map((r) => `<tr><td>${r.n}</td><td>${r.c.map(esc).join(" · ")}</td><td>${r.err ? `<span class="pill r">${r.err}</span>` : '<span class="pill v">OK</span>'}</td></tr>`).join("")}</table></div>
+  <p class="nota">Solo se importan las filas correctas, y quedan <b>validadas</b>.</p><button class="btn p" data-act="impOk" ${ok ? "" : "disabled"}>Importar ${ok} fila(s)</button>` : ""}</div>`;
+}
+
+/* ----- Ficha de empresa ----- */
+function vDetalle() {
+  const e = emp(S.empId);
+  const tabs = [["datos", "Datos"], ["nomina", "Nómina"], ...(e.modalidad === "Licencia" ? [["usuarios", "Usuarios"]] : []), ["historial", "Historial"]];
+  let c = "";
+  if (S.tab === "datos") c = `<div class="card"><table><tr><th>CUIT</th><td>${esc(e.cuit)}</td></tr><tr><th>Código</th><td>${esc(e.codigo)}</td></tr><tr><th>Modalidad</th><td>${e.modalidad} <button class="btn s" data-act="cambiaMod" data-k="${e.id}">Cambiar a ${e.modalidad === "Licencia" ? "Consultora" : "Licencia"}</button></td></tr>
+    <tr><th>Sectores</th><td>${e.sectores.join(", ")}</td></tr><tr><th>Logo</th><td>${esc(e.logo) || "Sin logo (se usa el nombre)"}</td></tr>
+    <tr><th>Sucursales y zonas</th><td>${e.sucursales.map((s) => `${s.distri} · ${esc(s.sucursal)} (${s.zonas.join(", ")})`).join("<br>")}</td></tr>
+    <tr><th>Destinatarios</th><td>${e.sectores.map((s) => `<b>${s}:</b> ${e.dest.filter((x) => x.sector === s).map((x) => `${esc(x.nombre)} (${esc(x.mail)})`).join(", ")}`).join("<br>")}</td></tr></table></div>`;
+  if (S.tab === "nomina") c = nominaHTML(e.personas.map((x) => ({ ...x, estado: estEf(e, x.estado) })), e.vehiculos.map((x) => ({ ...x, estado: estEf(e, x.estado) })), e.id);
+  if (S.tab === "usuarios") c = usuariosEmp(e);
+  if (S.tab === "historial") c = `<div class="card scroll"><table><tr><th>Fecha</th><th>Quién</th><th>Qué</th></tr>${DB.log.filter((l) => l.t.includes(e.nombre)).map((l) => `<tr><td>${l.f}</td><td>${l.q}</td><td>${esc(l.t)}</td></tr>`).join("") || '<tr><td colspan="3" class="nota">Sin movimientos.</td></tr>'}</table></div>`;
+  return `<div class="bar"><div><button class="btn s" data-act="vista" data-k="empresas">← Empresas</button><h1 style="margin-top:8px">${esc(e.nombre)} ${pill(e.estado)}</h1></div></div>
+  <div class="tabs">${tabs.map(([k, t]) => `<button class="${S.tab === k ? "on" : ""}" data-act="tab" data-k="${k}">${t}</button>`).join("")}</div>${c}`;
+}
+function usuariosEmp(e) {
+  const us = DB.usuarios.filter((u) => u.empresaId === e.id);
+  const cuenta = (r) => us.filter((u) => u.rol === r && u.estado !== "baja").length;
+  return `<div class="bar"><span class="contador">Administrador ${cuenta("administrador")}/${LIM.administrador} · Inspectores ${cuenta("inspector")}/${LIM.inspector} · Visores ${cuenta("visor")}/${LIM.visor}</span><button class="btn p" data-act="nuevoUsr" data-k="${e.id}">+ Nuevo usuario</button></div>
+  <div class="card scroll">${tablaUsuarios(us)}</div>`;
+}
+function tablaUsuarios(us) {
+  return `<table><tr><th>Nombre</th><th>Correo</th><th>Rol</th><th>Empresa</th><th>Estado</th><th></th></tr>${us.map((u) => { const e = u.empresaId ? emp(u.empresaId) : null; const est = e ? estEf(e, u.estado) : u.estado;
+    return `<tr class="${est === "baja" ? "baja" : ""}"><td>${esc(u.nombre)}</td><td>${esc(u.mail)}</td><td>${ROL_EMP[u.rol] || ROL_CONS[u.rol]}</td><td>${e ? esc(e.codigo) : "Consultora"}</td><td>${pill(est)}</td>
+    <td><div class="acts">${est === "por validar" ? `<button class="btn s ok" data-act="validarU" data-k="${u.id}">Validar</button>` : ""}
+    <button class="btn s ${u.estado === "baja" ? "ok" : "x"}" data-act="bajaU" data-k="${u.id}">${u.estado === "baja" ? "Reactivar" : "Dar de baja"}</button></div></td></tr>`; }).join("")}</table>`;
+}
+function vUsuarios() {
+  return `<div class="bar"><div><h1>Usuarios</h1><p class="sub" style="margin:0">El administrador general puede crear usuarios de cualquier tipo.</p></div><button class="btn p" data-act="nuevoUsr" data-k="0">+ Nuevo usuario</button></div>
+  ${DB.pedidos.length ? `<div class="card" style="border-color:var(--ambar)"><h2>Pedidos de recuperación de clave (${DB.pedidos.length})</h2>
+  ${DB.pedidos.map((p, i) => { const u = DB.usuarios.find((x) => x.id === p.usuarioId); return `<div class="bar" style="margin:4px 0"><span><b>${esc(u.nombre)}</b> · ${u.empresaId ? esc(emp(u.empresaId).codigo) : "Consultora"} · pedido el ${p.fecha}</span><button class="btn s p" data-act="actClave" data-k="${i}">Actualizar clave</button></div>`; }).join("")}</div>` : ""}
+  <div class="card scroll">${tablaUsuarios(DB.usuarios)}</div>
+  <p class="nota">Los roles del sistema anterior (administrador, auditor, revisor) se descartan. Un usuario pertenece a una sola empresa: si trabaja en dos, tiene dos usuarios.</p>`;
+}
+function vRegistro() {
+  return `<h1>Registro de cambios</h1><p class="sub">Todo cambio se guarda con la fecha y quién lo hizo.</p>
+  <div class="card scroll"><table><tr><th>Fecha</th><th>Quién</th><th>Qué</th></tr>${DB.log.map((l) => `<tr><td>${l.f}</td><td>${l.q}</td><td>${esc(l.t)}</td></tr>`).join("")}</table></div>`;
+}
+
+/* ---------- Validaciones del asistente ---------- */
+function validarPaso(p) {
+  const e = [], d = W.d;
+  if (p === 0) {
+    if (!d.nombre.trim()) e.push("Cargá la razón social.");
+    if (solo(d.cuit).length !== 11) e.push("El CUIT debe tener 11 dígitos.");
+    else if (DB.empresas.some((x) => solo(x.cuit) === solo(d.cuit))) e.push("Ese CUIT ya está cargado en otra empresa.");
+    if (!d.codigo.trim()) e.push("Elegí un código de empresa.");
+    else if (DB.empresas.some((x) => x.codigo.toUpperCase() === d.codigo.trim().toUpperCase())) e.push("Ese código ya existe: elegí otro.");
+    if (!d.sectores.length) e.push("Elegí al menos un sector.");
+  }
+  if (p === 1) {
+    if (!W.suc.length) e.push("Agregá al menos una sucursal.");
+    W.suc.forEach((s) => { if (!s.zonas.length) e.push(`Elegí al menos una zona para ${s.sucursal}.`); });
+  }
+  if (p === 2) d.sectores.forEach((s) => { if (!W.dest.some((x) => x.sector === s)) e.push(`Cargá al menos un destinatario para ${s}.`); });
+  if (p === 4 && d.modalidad === "Licencia" && !W.usuarios.some((u) => u.rol === "administrador")) e.push("Cargá el administrador de la empresa.");
+  return e;
+}
+
+/* ---------- Acciones ---------- */
+const A = {
+  vista(k) { S.vista = k; errores = []; IMP = null; render(); },
+  nueva() { W = nuevoW(); S.vista = "alta"; errores = []; IMP = null; render(); },
+  cancelarAlta() { W = null; S.vista = "empresas"; errores = []; render(); },
+  atras() { W.paso--; errores = []; IMP = null; render(); },
+  sig() { errores = validarPaso(W.paso); if (!errores.length) { W.paso++; IMP = null; } render(); },
+  modalidad(k) { W.d.modalidad = k; render(); },
+  sector(k) { const l = W.d.sectores; W.d.sectores = l.includes(k) ? l.filter((x) => x !== k) : [...l, k]; W.dest = W.dest.filter((x) => W.d.sectores.includes(x.sector)); render(); },
+  cambiaDistri() { W.distri = $("#selDistri").value; render(); },
+  addSuc() { const s = $("#selSuc").value; if (!s) return; W.suc.push({ distri: W.distri || "EDEN", sucursal: s, zonas: [] }); render(); },
+  quitarSuc(k) { W.suc.splice(+k, 1); render(); },
+  zona(k, v) { const z = W.suc[+k].zonas; W.suc[+k].zonas = z.includes(v) ? z.filter((x) => x !== v) : [...z, v]; render(); },
+  addDest(s) { const n = $("#dn-" + s).value.trim(), m = $("#dm-" + s).value.trim(); errores = [];
+    if (!n) errores.push("Cargá el nombre de la persona."); if (!mailOk(m)) errores.push("El correo no es válido.");
+    if (!errores.length) W.dest.push({ sector: s, nombre: n, mail: m }); render(); },
+  quitarDest(k) { W.dest.splice(+k, 1); render(); },
+  addUsr(r) { const n = $("#un-" + r).value.trim(), m = $("#um-" + r).value.trim(); errores = [];
+    if (!n) errores.push("Cargá el nombre."); if (!mailOk(m)) errores.push("El correo no es válido.");
+    if (!errores.length) W.usuarios.push({ rol: r, nombre: n, mail: m }); render(); },
+  quitarUsr(k) { W.usuarios.splice(+k, 1); render(); },
+  confirmar() {
+    const d = W.d, e = { id: ++nid, codigo: d.codigo.trim().toUpperCase(), nombre: d.nombre.trim(), cuit: d.cuit.trim(), modalidad: d.modalidad, sectores: d.sectores, estado: "activa", logo: d.logo,
+      sucursales: W.suc, dest: W.dest, personas: W.personas.map((p) => ({ ...p, estado: "validado" })), vehiculos: W.vehiculos.map((v) => ({ ...v, estado: "validado" })) };
+    DB.empresas.push(e);
+    if (d.modalidad === "Licencia") W.usuarios.forEach((u) => DB.usuarios.push({ id: ++nid, nombre: u.nombre, mail: u.mail, rol: u.rol, empresaId: e.id, estado: u.rol === "inspector" ? "por validar" : "activo" }));
+    registrar(`Alta de la empresa ${e.nombre} (código ${e.codigo}, modalidad ${e.modalidad})`);
+    const adm = W.usuarios.find((u) => u.rol === "administrador");
+    const para = adm ? `${adm.nombre} <${adm.mail}> (administrador de la empresa)` : W.dest.map((x) => `${x.nombre} <${x.mail}>`).join(", ");
+    W = null; S.vista = "detalle"; S.empId = e.id; S.tab = "datos"; render();
+    mailModal({ para, asunto: `Alta de ${e.nombre} en MTS Control`, cuerpo:
+`Estimados:
+
+Se confirma el alta de ${e.nombre} en MTS Control, con los siguientes datos:
+- CUIT: ${e.cuit} · Código: ${e.codigo} · Modalidad: ${e.modalidad}
+- Sectores: ${e.sectores.join(", ")}
+- Sucursales y zonas: ${e.sucursales.map((s) => `${s.sucursal} (${s.zonas.join(", ")})`).join("; ")}
+- Destinatarios de los informes: ${e.sectores.map((s) => s + ": " + e.dest.filter((x) => x.sector === s).map((x) => x.nombre).join(", ")).join(" | ")}
+
+Fecha de confirmación: ${ahora()}. Si algún dato no es correcto, le solicitamos responder este mail.` });
+  },
+  abrir(k) { S.vista = "detalle"; S.empId = +k; S.tab = "datos"; IMP = null; render(); },
+  tab(k) { S.tab = k; IMP = null; render(); },
+  bajaEmp(k) { const e = emp(+k);
+    if (e.estado === "baja") { e.estado = "activa"; registrar(`Reactivación de la empresa ${e.nombre} y de todo lo suyo`); }
+    else if (confirm(`¿Dar de baja a ${e.nombre}? Se da de baja todo lo suyo: personal, vehículos e inspectores. La historia queda guardada.`)) { e.estado = "baja"; registrar(`Baja de la empresa ${e.nombre} (personal, vehículos y usuarios incluidos)`); }
+    render(); },
+  cambiaMod(k) { const e = emp(+k); e.modalidad = e.modalidad === "Licencia" ? "Consultora" : "Licencia"; registrar(`Cambio de modalidad de ${e.nombre} a ${e.modalidad}`); S.tab = "datos"; render(); },
+  /* Nómina */
+  plantilla(k) { const p = PLANTILLA[k]; const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["﻿" + p.cab + "\n" + p.ej + "\n"], { type: "text/csv" })); a.download = p.archivo; a.click(); },
+  impAbrir(k, _v, t) { IMP = { kind: k, target: t || "wiz", rows: [] }; render(); },
+  impCerrar() { IMP = null; render(); },
+  impEjemplo() { A._leer(EJEMPLO_IMP[IMP.kind]); },
+  _leer(texto) { const dest = A._dest(IMP.target); IMP.rows = parsear(IMP.kind, texto, dest[IMP.kind]); render(); },
+  _dest(t) { return t === "wiz" ? W : emp(+t); },
+  impOk() { const dest = A._dest(IMP.target), ok = IMP.rows.filter((r) => !r.err);
+    ok.forEach((r) => dest[IMP.kind].push({ id: ++nid, ...r.dato, estado: "validado" }));
+    if (IMP.target !== "wiz") registrar(`Importación de ${ok.length} ${IMP.kind === "personas" ? "persona(s)" : "vehículo(s)"} de ${dest.nombre} (quedan validados)`);
+    IMP = null; render(); },
+  addPersona(_k, _v, t) { const n = $("#pn").value.trim(), d = $("#pd").value.trim(), c = $("#pc").value; const dest = A._dest(t); errores = [];
+    if (!n) errores.push("Cargá el apellido y nombre."); if (!/^\d{7,8}$/.test(d)) errores.push("El DNI no es válido."); else if (dest.personas.some((x) => x.dni === d)) errores.push("Ese DNI ya está en la nómina.");
+    if (!errores.length) { dest.personas.push({ id: ++nid, nombre: n, dni: d, cargo: c, estado: "validado" }); if (t !== "wiz") registrar(`Alta de la persona ${n} en ${dest.nombre}`); } render(); },
+  addVeh(_k, _v, t) { const d = $("#vd").value.trim().toUpperCase(), m = $("#vm").value.trim(), tp = $("#vt").value; const dest = A._dest(t); errores = [];
+    if (!d) errores.push("Cargá el dominio."); else if (dest.vehiculos.some((x) => x.dominio === d)) errores.push("Ese dominio ya está en la nómina.");
+    if (!errores.length) { dest.vehiculos.push({ id: ++nid, dominio: d, marca: m, modelo: "", tipo: tp, estado: "validado" }); if (t !== "wiz") registrar(`Alta del vehículo ${d} en ${dest.nombre}`); } render(); },
+  quitarN(k, v, _t, i) { A._dest("wiz")[k].splice(+i, 1); render(); },
+  validarN(k, _v, _t, i) { const e = emp(S.empId), x = e[k].find((y) => y.id === +i); x.estado = "validado"; registrar(`Validación de ${k === "personas" ? x.nombre : x.dominio} en ${e.nombre}`); render(); },
+  bajaN(k, _v, _t, i) { const e = emp(S.empId), x = e[k].find((y) => y.id === +i); const nom = k === "personas" ? x.nombre : x.dominio;
+    if (x.estado === "baja") { x.estado = "validado"; registrar(`Reactivación de ${nom} en ${e.nombre}`); } else { x.estado = "baja"; registrar(`Baja de ${nom} en ${e.nombre}`); } render(); },
+  /* Usuarios */
+  nuevoUsr(k) { const eid = +k; const roles = eid ? Object.entries(ROL_EMP) : [...Object.entries(ROL_CONS), ...Object.entries(ROL_EMP)];
+    $("#modal").innerHTML = `<div class="mod"><div><h2>Nuevo usuario</h2><div class="grid g2">
+    <label class="f"><span>Empresa</span><select id="nuEmp" data-act="nuCambia"><option value="0" ${!eid ? "selected" : ""}>— Consultora —</option>${DB.empresas.filter((e) => e.modalidad === "Licencia").map((e) => `<option value="${e.id}" ${e.id === eid ? "selected" : ""}>${esc(e.nombre)}</option>`).join("")}</select></label>
+    <label class="f"><span>Rol</span><select id="nuRol">${roles.map(([v, t]) => `<option value="${v}">${t}</option>`).join("")}</select></label>
+    <label class="f"><span>Nombre</span><input type="text" id="nuNom"></label><label class="f"><span>Correo</span><input type="email" id="nuMail"></label></div>
+    <p class="nota">Los inspectores quedan por validar. Límites por empresa: 1 administrador, 2 inspectores y 2 visores; para exceder hace falta autorización.</p><div id="nuErr"></div>
+    <div class="bar" style="justify-content:flex-end;margin:0"><button class="btn" data-act="cerrar">Cancelar</button><button class="btn p" data-act="nuOk">Crear usuario</button></div></div></div>`; },
+  nuCambia() { const eid = +$("#nuEmp").value; const roles = eid ? Object.entries(ROL_EMP) : [...Object.entries(ROL_CONS), ...Object.entries(ROL_EMP)]; $("#nuRol").innerHTML = roles.map(([v, t]) => `<option value="${v}">${t}</option>`).join(""); },
+  nuOk() { const eid = +$("#nuEmp").value, rol = $("#nuRol").value, nom = $("#nuNom").value.trim(), mail = $("#nuMail").value.trim(), er = [];
+    if (!nom) er.push("Cargá el nombre."); if (!mailOk(mail)) er.push("El correo no es válido.");
+    if (!eid && ROL_EMP[rol]) er.push("Un rol de empresa necesita una empresa.");
+    if (eid && LIM[rol] && DB.usuarios.filter((u) => u.empresaId === eid && u.rol === rol && u.estado !== "baja").length >= LIM[rol] && !confirm(`La empresa ya tiene ${LIM[rol]} ${ROL_EMP[rol].toLowerCase()}(s). ¿Está autorizado a exceder el límite?`)) er.push("Límite alcanzado: no se creó el usuario.");
+    if (er.length) { $("#nuErr").innerHTML = `<div class="err"><ul>${er.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>`; return; }
+    DB.usuarios.push({ id: ++nid, nombre: nom, mail, rol, empresaId: eid || null, estado: rol === "inspector" ? "por validar" : "activo" });
+    registrar(`Alta del usuario ${nom} (${ROL_EMP[rol] || ROL_CONS[rol]})${eid ? " en " + emp(eid).nombre : ""}`); $("#modal").innerHTML = ""; render(); },
+  validarU(k) { const u = DB.usuarios.find((x) => x.id === +k), e = emp(u.empresaId); u.estado = "activo"; registrar(`Validación del inspector ${u.nombre} de ${e.nombre}`); render();
+    const adm = DB.usuarios.find((x) => x.empresaId === e.id && x.rol === "administrador");
+    mailModal({ para: `${u.nombre} <${u.mail}>`, cc: adm ? `${adm.nombre} <${adm.mail}> (administrador de la empresa)` : "", asunto: "Ya puede comenzar a trabajar en MTS Control",
+      cuerpo: `Estimado/a ${u.nombre}:\n\nSe informa que el administrador general validó su usuario de ${e.nombre}. Ya puede ingresar al sistema y cargar visitas. Fecha de validación: ${ahora()}.` }); },
+  bajaU(k) { const u = DB.usuarios.find((x) => x.id === +k);
+    if (u.estado === "baja") { u.estado = u.rol === "inspector" ? "por validar" : "activo"; registrar(`Reactivación de ${u.nombre}${u.rol === "inspector" ? " (el inspector debe validarse de nuevo)" : ""}`); }
+    else { u.estado = "baja"; registrar(`Baja del usuario ${u.nombre}`); } render(); },
+  actClave(k) { const p = DB.pedidos[+k], u = DB.usuarios.find((x) => x.id === p.usuarioId); DB.pedidos.splice(+k, 1);
+    registrar(`Actualización de clave de ${u.nombre} (clave provisoria)`); render();
+    mailModal({ para: `${u.nombre} <${u.mail}>`, asunto: "Ya puede ingresar a MTS Control", cuerpo: `Estimado/a ${u.nombre}:\n\nSe actualizó su clave. Al ingresar, el sistema le solicitará que la cambie por una nueva.` }); },
+  cerrar() { $("#modal").innerHTML = ""; },
+};
+document.addEventListener("click", (ev) => { const t = ev.target.closest("[data-act]"); if (!t || t.tagName === "SELECT") return; const f = A[t.dataset.act]; if (f) f(t.dataset.k, t.dataset.v, t.dataset.t, t.dataset.i); });
+document.addEventListener("change", (ev) => { const t = ev.target; if (t.matches("select[data-act]")) A[t.dataset.act](); if (t.id === "archivo" && t.files[0]) { const r = new FileReader(); r.onload = () => A._leer(String(r.result)); r.readAsText(t.files[0]); } });
+document.addEventListener("input", (ev) => { const b = ev.target.dataset.b; if (b) { const [o, k] = b.split("."); W[o][k] = ev.target.value; } });
+render();
+</script>
+</body>
+</html>
