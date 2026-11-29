@@ -51,6 +51,7 @@ El sistema se rediseña por completo. Las fases de arriba corresponden al MVP an
 ### 2026-11-28 — Maqueta del alta de empresas y usuarios (`prototipo/admin.html`)
 - **Qué es:** página para el administrador general, con datos inventados que no se guardan. Pantallas: lista de empresas, alta en 6 pasos (datos con modalidad Consultora o Licencia, sucursales y zonas, destinatarios por sector, nómina, usuarios iniciales y confirmación), ficha de empresa (datos, nómina, usuarios, historial), usuarios (con pedidos de recuperación de clave) y registro de cambios.
 - **Reglas que muestra:** CUIT y código sin repetir; zonas por sucursal; hasta 4 destinatarios por sector; límites de 1 administrador, 2 inspectores y 2 visores; inspectores por validar; importación de nómina con vista previa y errores por fila (lo importado queda validado); baja de empresa en cascada y reactivación; mails de ejemplo (alta, validación de inspector y clave actualizada).
+- **Link para probarla:** https://vanessanovoa.github.io/mts-control/prototipo/admin.html (GitHub Pages sirve `main` desde la raíz; es público y los datos son inventados, no guarda nada).
 - **Prueba:** se verificó en Chrome sin ventana todo el recorrido, sin errores de consola. La prueba encontró un error (los nombres con coma rompían la planilla de personal), ya corregido. En la maqueta la planilla es .csv; en el sistema real será Excel.
 
 ### 2026-11-28 — Estructura y alta de empresas
