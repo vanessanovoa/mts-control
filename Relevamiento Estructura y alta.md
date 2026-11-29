@@ -119,7 +119,7 @@ Esta tabla rige para empresas con modalidad **Licencia**. En las de modalidad «
 | Crear inspectores | ✔ (cualquier empresa) | ✔ (su empresa; quedan por validar) | — | — | — |
 | Crear visores | ✔ (cualquier empresa) | ✔ (su empresa) | — | — | — |
 | Validar un inspector | ✔ | — | — | — | — |
-| Dar de baja o reactivar inspectores | ✔ | ✔ (su empresa; reactivar exige nueva validación) | — | — | — |
+| Dar de baja o reactivar inspectores y visores | ✔ | ✔ (su empresa; reactivar un inspector exige nueva validación) | — | — | — |
 | Atender una recuperación de clave | ✔ | — | — | — | — |
 | **Personal y vehículos** | | | | | |
 | Ver la nómina | ✔ | V (su empresa) | V (su empresa) | V (su empresa) | V |
@@ -146,10 +146,10 @@ Esta tabla rige para empresas con modalidad **Licencia**. En las de modalidad «
 
 - **Al dar de alta una empresa:** se envía **al administrador de la empresa** un mail que detalla **todos los datos tal como se cargaron** (empresa, CUIT, código, sectores, sucursales y zonas, destinatarios, usuarios iniciales) y la **fecha de confirmación**.
 - **Cada vez que el administrador general valida un inspector:** se envía un mail confirmando que **ya puede empezar a trabajar**.
-- **Los textos de abajo son borradores sencillos; se corrigen después.** **El mail de validación de un inspector va al inspector, con copia al administrador de la empresa.**
+- **Los textos de abajo se toman así por ahora** y se pueden ajustar más adelante. **El mail de validación de un inspector va al inspector, con copia al administrador de la empresa.**
 - **Recuperación de clave:** el sistema también envía un mail (al administrador general al pedirla y al usuario cuando se actualiza); ver el punto 7.
 
-### 9.1 Borradores de texto (tono formal; se corrigen después)
+### 9.1 Textos de los mails (tono formal; se toman así por ahora)
 
 Los campos entre `<<` y `>>` los completa el sistema. Los mails son de ejemplo, sin datos reales.
 
@@ -195,7 +195,5 @@ En el futuro, el personal y los vehículos se van a **controlar como en el proye
 
 ## 12. Puntos abiertos
 
-- [ ] **Visores:** si el administrador de empresa también puede darlos de baja.
 - [ ] **Qué más puede hacer Grupo DESA** más adelante (por ahora ve todo y no modifica nada).
-- [ ] **Texto de los mails:** hay borradores formales en el punto 9.1; se corrigen después.
 - [ ] **Unificación con Sicop-cumplimiento:** qué datos de personas y vehículos se van a controlar y cómo se vinculan (ver después).
