@@ -91,6 +91,8 @@ Cada empresa con modalidad **Licencia** tiene sus **usuarios**, y cada usuario t
 4. **Inspectores:** quedan **por validar** y no pueden trabajar hasta que el administrador general los valida. Cada validación dispara el mail del punto 9.
 5. **Visores:** los puede crear el administrador general o el administrador de la empresa (en su empresa). Solo ven datos.
 
+**Cantidad de usuarios por empresa (por ahora):** **1 administrador, 2 visores y 2 inspectores**. Si una empresa necesita más, **debe pedir autorización** (se asume que al administrador general; a confirmar).
+
 **Primer ingreso:** el usuario debe **cambiar su clave** la primera vez que entra.
 
 **Recuperar la clave:**
@@ -144,38 +146,44 @@ Esta tabla rige para empresas con modalidad **Licencia**. En las de modalidad «
 
 - **Al dar de alta una empresa:** se envía **al administrador de la empresa** un mail que detalla **todos los datos tal como se cargaron** (empresa, CUIT, código, sectores, sucursales y zonas, destinatarios, usuarios iniciales) y la **fecha de confirmación**.
 - **Cada vez que el administrador general valida un inspector:** se envía un mail confirmando que **ya puede empezar a trabajar**.
-- **Los textos de abajo son borradores sencillos; se corrigen después.** Por definir también: si el mail de validación de un inspector lleva copia al administrador de la empresa.
+- **Los textos de abajo son borradores sencillos; se corrigen después.** **El mail de validación de un inspector va al inspector, con copia al administrador de la empresa.**
 - **Recuperación de clave:** el sistema también envía un mail (al administrador general al pedirla y al usuario cuando se actualiza); ver el punto 7.
 
-### 9.1 Borradores de texto (se corrigen después)
+### 9.1 Borradores de texto (tono formal; se corrigen después)
 
 Los campos entre `<<` y `>>` los completa el sistema. Los mails son de ejemplo, sin datos reales.
 
 **Alta de la empresa** (a los destinatarios cargados, o al administrador de la empresa si la tiene)
 > **Asunto:** Alta de <<empresa>> en MTS Control
 >
-> Hola. Confirmamos el alta de <<empresa>> en MTS Control, con estos datos:
+> Estimados:
+>
+> Se confirma el alta de <<empresa>> en MTS Control, con los siguientes datos:
 > - CUIT: <<cuit>> · Código: <<codigo>> · Modalidad: <<modalidad>>
 > - Sectores: <<sectores>>
 > - Sucursales y zonas: <<sucursales_zonas>>
 > - Destinatarios de los informes: <<destinatarios_por_sector>>
 >
-> Fecha de confirmación: <<fecha>>. Si algún dato no es correcto, respondé este mail.
+> Fecha de confirmación: <<fecha>>. Si algún dato no es correcto, le solicitamos responder este mail.
 
-**Inspector validado** (al inspector)
-> **Asunto:** Ya podés empezar a trabajar en MTS Control
+**Inspector validado** (al inspector, con copia al administrador de la empresa)
+> **Asunto:** Ya puede comenzar a trabajar en MTS Control
 >
-> Hola <<nombre>>. El administrador general validó tu usuario de <<empresa>>. Ya podés ingresar y cargar visitas. Fecha de validación: <<fecha>>.
+> Estimado/a <<nombre>>:
+>
+> Se informa que el administrador general validó su usuario de <<empresa>>. Ya puede ingresar al sistema y cargar visitas. Fecha de validación: <<fecha>>.
 
 **Pedido de recuperación de clave** (al administrador general)
 > **Asunto:** Pedido de recuperación de clave
 >
-> <<nombre>> (<<empresa>>) pidió recuperar su clave el <<fecha>>. Actualizala desde el sistema para que pueda volver a entrar.
+> Se informa que <<nombre>> (<<empresa>>) solicitó recuperar su clave el <<fecha>>. Le solicitamos actualizarla desde el sistema para que pueda volver a ingresar.
 
 **Clave actualizada** (al usuario)
-> **Asunto:** Ya podés ingresar a MTS Control
+> **Asunto:** Ya puede ingresar a MTS Control
 >
-> Hola <<nombre>>. Se actualizó tu clave. Al ingresar, el sistema te va a pedir que la cambies por una nueva.
+> Estimado/a <<nombre>>:
+>
+> Se actualizó su clave. Al ingresar, el sistema le solicitará que la cambie por una nueva.
 
 ## 10. Registro de cambios (quién y cuándo)
 
@@ -189,6 +197,5 @@ En el futuro, el personal y los vehículos se van a **controlar como en el proye
 
 - [ ] **Visores:** si el administrador de empresa también puede darlos de baja.
 - [ ] **Qué más puede hacer Grupo DESA** más adelante (por ahora ve todo y no modifica nada).
-- [ ] **Cuántos usuarios** puede tener cada empresa.
-- [ ] **Texto de los mails:** hay borradores sencillos en el punto 9.1; se corrigen después. Por definir si el mail de validación de un inspector lleva copia al administrador de la empresa.
+- [ ] **Texto de los mails:** hay borradores formales en el punto 9.1; se corrigen después.
 - [ ] **Unificación con Sicop-cumplimiento:** qué datos de personas y vehículos se van a controlar y cómo se vinculan (ver después).
