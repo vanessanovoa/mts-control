@@ -74,22 +74,30 @@ Por ahora **no se identifica al responsable de HyS** de la empresa.
 
 ## 7. Usuarios y niveles de acceso
 
-Cada empresa con modalidad **Licencia** tiene sus **usuarios**, y cada usuario tiene un **rol**. Las empresas de modalidad «Consultora» (2.1) no tienen usuarios: todo lo carga la consultora. El **inspector de la consultora** no pertenece a ninguna empresa y puede cargar visitas para cualquiera; el **inspector de empresa** pertenece a una sola. A partir de ahora, el administrador general se llama **administrador general**.
+Cada empresa con modalidad **Licencia** tiene sus **usuarios**, y cada usuario tiene un **rol**. Las empresas de modalidad «Consultora» (2.1) no tienen usuarios: todo lo carga la consultora. El **inspector de la consultora** no pertenece a ninguna empresa y puede cargar visitas para cualquiera; el **inspector de empresa** pertenece a una sola y **solo inspecciona a su propia empresa**. El administrador de la consultora se llama **administrador general**.
 
 | Rol | Quién es | Qué ve o hace |
 |---|---|---|
-| Administrador general | Gestiona el sistema (consultora) | Todo: altas y bajas de empresas, usuarios de cualquier empresa, nóminas (incluida la importación), catálogos, validaciones de inspectores y correcciones |
-| Administrador de empresa | Responsable de una contratista | Lo suyo, de todas sus distribuidoras; da de alta usuarios inspector y visor de su empresa; da de baja y reactiva personas, vehículos e inspectores |
-| Inspector | Inspector de la consultora o de una empresa | Carga visitas; corrige las suyas hasta 1 semana. **No puede trabajar hasta que el administrador general lo valide**. El **inspector de la consultora ve todas las empresas** que maneja la consultora y **solo modifica sus propios trabajos**; el de una empresa ve lo que hizo y lo de su empresa |
-| Visor | Usuario de solo lectura | Ve datos e informes, sin cargar ni modificar nada |
-| Grupo DESA | Usuario del cliente final | **Es un visor de todas las empresas** (distribuidoras y zonas incluidas): **por ahora ve todo y no puede modificar nada** |
+| Administrador general | Gestiona el sistema (consultora). Por ahora **2 personas** | **Todo:** da de alta usuarios de cualquier tipo y hace el **ABM de empresas, personas, vehículos e inspectores**; además importa nóminas, valida inspectores, administra catálogos y corrige visitas |
+| Administrador de empresa | Responsable de una contratista (solo en Licencia) | Lo suyo, de todas sus distribuidoras; da de alta inspectores y visores de su empresa; da de baja y reactiva personas, vehículos, inspectores y visores. **No hace visitas**, pero puede **modificar una visita dentro de los 7 días de creada** (queda registrado) |
+| Inspector de la consultora | Inspector de la consultora | Ve **todas las empresas** y **solo modifica sus propios trabajos**. **No puede trabajar hasta que el administrador general lo valide** |
+| Inspector de empresa | Inspector de una contratista (solo en Licencia) | **Solo inspecciona a su propia empresa**; ve lo que hizo y lo de su empresa; corrige las suyas hasta 7 días. **No puede trabajar hasta que el administrador general lo valide** |
+| Visor de la consultora | Usuario de solo lectura de la consultora | **Ve todo y no puede hacer nada** |
+| Visor de empresa | Usuario de solo lectura de una contratista (solo en Licencia) | Ve datos e informes **solo de su empresa**, sin cargar ni modificar nada |
+| Grupo DESA | Usuario del cliente final | **Es un visor que ve todo** (como el visor de la consultora): todas las empresas, y su dashboard se filtra por las **4 distribuidoras** del grupo (EDEN, EDEA, EDELAP y EDES). Por ahora no modifica nada |
+
+**Un usuario en dos empresas:** un inspector puede trabajar en dos empresas, pero **se trata como uno distinto en cada empresa**: para que entre en las dos hacen falta **dos usuarios, uno por cada empresa**. Se toma igual para los demás roles de empresa.
+
+**Roles del sistema anterior** (administrador, auditor o inspector y revisor): se **descartan**; los roles vigentes son los de esta tabla.
 
 **Cómo se crean los usuarios:**
 1. Al dar de alta la empresa, el **administrador general crea todos los usuarios iniciales**.
 2. Después, **cada empresa puede dar de alta a sus inspectores y visores** (el administrador de empresa).
 3. El administrador general **puede seguir dando de alta usuarios** para cualquier empresa.
 4. **Inspectores:** quedan **por validar** y no pueden trabajar hasta que el administrador general los valida. Cada validación dispara el mail del punto 9.
-5. **Visores:** los puede crear el administrador general o el administrador de la empresa (en su empresa). Solo ven datos.
+5. **Visores:** los puede crear el administrador general (de la consultora o de cualquier empresa) o el administrador de la empresa (en su empresa). Solo ven datos.
+
+**Cantidad de administradores generales:** por ahora 2 personas.
 
 **Cantidad de usuarios por empresa (por ahora):** **1 administrador, 2 visores y 2 inspectores**. Si una empresa necesita más, **debe pedir autorización** (se asume que al administrador general; a confirmar).
 
@@ -103,9 +111,9 @@ Cada empresa con modalidad **Licencia** tiene sus **usuarios**, y cada usuario t
 
 ### 7.1 Tabla de permisos (versión con las respuestas del usuario)
 
-Esta tabla rige para empresas con modalidad **Licencia**. En las de modalidad «Consultora» solo cuentan las columnas de administrador general, Grupo DESA y el inspector de la consultora. Referencias: **✔** puede hacerlo · **V** solo lo ve · **—** no lo ve ni lo hace. «Su empresa» significa que solo ve lo de la empresa a la que pertenece.
+Esta tabla rige para empresas con modalidad **Licencia**. En las de modalidad «Consultora» solo cuentan las columnas de administrador general, visor de la consultora y Grupo DESA, y el inspector de la consultora. La columna de la derecha vale para el visor de la consultora y para Grupo DESA (ven todo, sin hacer nada). Referencias: **✔** puede hacerlo · **V** solo lo ve · **—** no lo ve ni lo hace. «Su empresa» significa que solo ve lo de la empresa a la que pertenece.
 
-| Qué | Admin. general | Admin. de empresa | Inspector | Visor de empresa | Grupo DESA |
+| Qué | Admin. general | Admin. de empresa | Inspector | Visor de empresa | Visor de la consultora y Grupo DESA |
 |---|:---:|:---:|:---:|:---:|:---:|
 | **Empresas** | | | | | |
 | Dar de alta una empresa | ✔ | — | — | — | — |
@@ -129,7 +137,7 @@ Esta tabla rige para empresas con modalidad **Licencia**. En las de modalidad «
 | Dar de baja o reactivar personas y vehículos | ✔ | ✔ (su empresa) | — | — | — |
 | **Visitas e informes** | | | | | |
 | Cargar una visita (solo si está validado) | ✔ | — | ✔ | — | — |
-| Corregir una visita propia (hasta 1 semana) | ✔ | — | ✔ | — | — |
+| Corregir una visita (hasta 7 días de creada; queda registrado) | ✔ | ✔ (su empresa) | ✔ (las propias) | — | — |
 | Ver visitas e informes en PDF | ✔ (todas) | V (su empresa) | V (las que hizo y las de su empresa) | V (su empresa) | V (todas, también de empresas dadas de baja) |
 | Ver dashboard y ranking | ✔ | V (su empresa) | — | V (su empresa) | V (todas) |
 | **Registro** | | | | | |

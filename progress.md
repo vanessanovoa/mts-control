@@ -59,6 +59,7 @@ El sistema se rediseña por completo. Las fases de arriba corresponden al MVP an
 - **Decidido después:** a la empresa que DESA solicita se le piden solo los datos necesarios para el alta (punto 2, sucursales y zonas, destinatarios por sector y, si la tiene, la nómina).
 - **Decidido después:** los mails van en tono formal («ya puede»); el mail de validación de un inspector va al inspector con copia al administrador de la empresa; cada empresa tiene por ahora 1 administrador, 2 visores y 2 inspectores (más requiere autorización).
 - **Decidido después:** los textos de los mails quedan como están por ahora; el administrador de empresa también da de baja y reactiva visores.
+- **Roles revisados:** administrador general (hace todo; 2 personas), administrador de empresa (no hace visitas; puede modificar una visita dentro de 7 días, con registro), inspector de la consultora y de empresa (este solo inspecciona a su empresa), visor de la consultora (ve todo), visor de empresa y Grupo DESA (visor que ve todo, con filtro por las 4 distribuidoras). Un usuario por empresa; se descartan los roles del sistema anterior.
 - **Pendiente:** qué más puede hacer Grupo DESA.
 
 ### 2026-11-28 — Servicio para el Grupo DESA

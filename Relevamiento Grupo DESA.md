@@ -23,7 +23,7 @@ El sistema sirve para **informar al Grupo DESA el estado de sus contratistas**. 
 | Grupo DESA y consultora | Todo: todas las empresas, distribuidoras y zonas. |
 | Una empresa | **Solo lo suyo**, de **todas** las distribuidoras a las que está asociada (si tiene dos, ve los datos de las dos, pero únicamente de su empresa). |
 
-Queda por definir si cada distribuidora ve solo sus sucursales o si el acceso de DESA es único para todo el grupo (por ahora, el grupo ve todo).
+**Decidido:** el acceso de DESA es único para todo el grupo. DESA controla a las 4 distribuidoras (EDEN, EDEA, EDELAP y EDES) y su dashboard se filtra por ellas. Es un visor que ve todo, como el visor de la consultora, y por ahora no modifica nada.
 
 ## 4. Matriz de inspección
 
@@ -85,7 +85,6 @@ Queda por definir si cada distribuidora ve solo sus sucursales o si el acceso de
 - [ ] Seguimiento de desvíos: quién informa la corrección, quién la valida y cómo se avisa el vencimiento.
 - [ ] Cálculo definitivo del ranking e índice (promedio o suma; índice parcial; comparación entre matrices).
 - [ ] Matriz de inspección de cada empresa.
-- [ ] Si cada distribuidora ve solo sus sucursales o el acceso de DESA es único.
 - [ ] Planificación: quién arma el plan y a qué nivel se programa.
 - [ ] Lista de ítems de la visita de obrador, con peso y criticidad.
 - [ ] Base legal: responsable del catálogo, vigencia de las normas pendientes y forma de los recordatorios.
