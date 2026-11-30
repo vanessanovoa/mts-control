@@ -57,7 +57,7 @@ A la derecha de las respuestas hay unas 35 columnas con fórmulas, casi idéntic
 | ID de la visita | `VCM-GV-001`, `VCPNT-GV-001` o `VCPODA-GV-001`, según el número de fila |
 | Fotos 1 a 5 | Divide el campo de fotos por coma y convierte el enlace de Drive a enlace de vista |
 | Logo de la empresa y firma del inspector | Buscan en la hoja `datos` por nombre |
-| Destinatarios del mail | Depende de cada empresa. En la planilla hoy: las que no son CyR, al mail de la empresa; CyR, al de la sucursal; sin coincidencia, a la casilla de administración de GV Soluciones |
+| Destinatarios del mail | Depende de cada empresa. En la planilla hoy: las que no son CyR, al mail de la empresa; CyR, al de la sucursal; sin coincidencia, a la casilla de administración de InspectIA |
 | Enlace al PDF generado | Lo escribe AutoCrat al terminar |
 
 Hay dos problemas en las fórmulas que el sistema nuevo no debe heredar:
@@ -112,9 +112,9 @@ Cada servicio tiene un trabajo de AutoCrat que corre al recibir una respuesta y 
 - **Plantilla:** un Google Doc con etiquetas `<<campo>>` y una imagen para el logo de la empresa. Relevada la de MANT (`source/templates/Mantenimiento GV.docx`; es el formato de referencia). Estructura del informe, en orden: logo y empresa; título «Visita de campo»; score total; datos del equipo (N° de visita, cuadrilla, oficiales, ayudantes, vehículo, profesional actuante); datos de la visita (fecha, hora, dirección, ciudad, sucursal, NIS/RA-9); tareas (tarea, nivel de tensión); tabla de los 10 métodos con la marca X; hasta 4 bloques «Método aplicado» (nombre, puntaje, pasos cumple/no cumple y observaciones); 5.1 EPP oficiales (14 ítems, puntaje y observaciones); 5.2 EPP ayudantes (6); 6. Herramientas (15); 7. Vehículos (11); «Se notificó a» (mails); registro fotográfico (hasta 5 fotos) y firma del inspector. Errores de la plantilla que no hay que heredar: la numeración de ayudantes continúa la del oficial (5.1.15 a 5.1.20), los ítems de vehículo repiten la numeración 6,x y hay dos secciones «7».
 - **Pendiente de las plantillas:** los Docs de PNT y PODA.
 - **Salida:** un PDF por visita, en una carpeta de Drive, con el nombre `VISITA DE CAMPO <servicio> <Empresa> <Fecha> CUAD <N°>`.
-- **Destinatarios:** de 1 a 4 personas de la empresa evaluada, con copia a la consultora (GV Soluciones). La columna `mails` de hoy aplica la regla de empresa y sucursal.
+- **Destinatarios:** de 1 a 4 personas de la empresa evaluada, con copia a la consultora (InspectIA). La columna `mails` de hoy aplica la regla de empresa y sucursal.
 - **Asunto:** `Visita de campo <servicio> <Empresa> <ID> Cuad Nro <N°> <Fecha>`.
-- **Cuerpo:** mensaje formal con N° de visita, profesional asignado, fecha y cuadrilla, que adjunta el informe con el detalle de las tareas y cierra con "Saludos cordiales, GV Soluciones".
+- **Cuerpo:** mensaje formal con N° de visita, profesional asignado, fecha y cuadrilla, que adjunta el informe con el detalle de las tareas y cierra con "Saludos cordiales, InspectIA".
 - **Disparador:** al recibir la respuesta del formulario; no hay disparo por horario.
 
 ## Alcance del nuevo sistema

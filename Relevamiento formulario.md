@@ -123,7 +123,7 @@ El borrador se guarda automáticamente en el dispositivo y se sube al servidor c
 
 ### 4.11 Informe PDF (muestra en `prototipo/informe/`)
 La muestra (`informe-muestra.pdf`, y `informe-muestra-corregido.pdf` para una corrección) se genera con `node prototipo/informe/generar.cjs` a partir de datos inventados y de los pesos de este documento. Define cómo es el informe que sale al enviar:
-- **Encabezado:** logo de GV a la izquierda y logo de la empresa a la derecha (si la empresa no tiene logo, su nombre en texto); título «Visita de campo · sector»; empresa, CUIT, sucursal y **código de visita**. El código también va en el pie de cada página, con «Página X de Y».
+- **Encabezado:** logo de InspectIA a la izquierda y logo de la empresa a la derecha (si la empresa no tiene logo, su nombre en texto); título «Visita de campo · sector»; empresa, CUIT, sucursal y **código de visita**. El código también va en el pie de cada página, con «Página X de Y».
 - **Primera página:** score total con semáforo (90 % o más Satisfactorio; 75 % a menos de 90 % Aceptable; menos de 75 % Requiere atención) y una barra por bloque (métodos, EPP de oficiales y chofer, EPP de ayudantes, herramientas, vehículos) con sus puntos; datos de la visita (fecha, hora, cuadrilla, inspector, dirección, ciudad, sucursal, RA-9, nivel de tensión); equipo con DNI y rol; vehículos; carteles rojos de **no registrado / bloqueado** y aviso para la empresa; leyenda del cálculo.
 - **Sin sección «Tareas»:** el tipo de tarea no se pide; queda solo el nivel de tensión.
 - **Métodos:** una tabla por método con los 10 pasos, peso y Sí / No / N/A; los «No» van resaltados.

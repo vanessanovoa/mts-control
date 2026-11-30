@@ -161,6 +161,6 @@ Las planillas exportadas desde Google Forms / AutoCrat poseen variaciones menore
 ## 5. Instrucciones para Agentes que Continúen el Proyecto
 
 1. **Revisar `progress.md`** al iniciar cualquier turno para verificar qué fases están concluidas y cuál es la tarea inmediata.
-2. **Consistencia Visual:** Mantener la paleta cromática, espaciados y componentes de UI heredados de GV Soluciones (`Sicop-cumplimiento`), asegurando contraste, tipografía Inter y navegación responsive.
+2. **Consistencia Visual:** Mantener la paleta cromática, espaciados y componentes de UI heredados de InspectIA (`Sicop-cumplimiento`), asegurando contraste, tipografía Inter y navegación responsive.
 3. **Modo Desarrollo (`?dev`):** El sistema debe incluir un modo de desarrollo local en memoria (`js/backend/memoria.js`) que permita probar toda la funcionalidad sin requerir conexión a internet ni credenciales de Supabase.
 4. **Documentación:** Cada script o función de cálculo debe incluir comentarios claros en español explicando la lógica de agregación.

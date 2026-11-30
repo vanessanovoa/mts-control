@@ -3,7 +3,7 @@ src, dst = sys.argv[1], sys.argv[2]
 zin = zipfile.ZipFile(src)
 files = {n: zin.read(n) for n in zin.namelist()}
 doc = files['word/document.xml'].decode()
-fields = ['[Nombre de la empresa]', '[Nombre y cargo del contacto]', '[dd/mm/aaaa]', '[GV-MTS-0000]',
+fields = ['[Nombre de la empresa]', '[Nombre y cargo del contacto]', '[dd/mm/aaaa]', '[INS-MTS-0000]',
           '[Nombre y apellido]', '[correo electrónico]', '[teléfono]']
 n = 0
 for f in fields:

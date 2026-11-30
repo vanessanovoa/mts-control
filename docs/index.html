@@ -6,6 +6,17 @@
 <title>GV Soluciones · MTS Control (Visitas de Campo)</title>
 <link rel="icon" type="image/png" href="img/logo.png">
 <meta name="robots" content="noindex">
+<script>
+/* El sistema nuevo vive en ../prototipo/ (entra por el login). Este enlace viejo lleva ahí, a la pantalla equivalente.
+   El panel anterior (MVP) sigue disponible agregando ?mvp a la dirección. */
+(function () {
+  if (/[?&]mvp/.test(location.search)) return;
+  var h = (location.hash || "").replace(/^#\/?/, "").split(/[/?]/)[0];
+  var v = { visitas: "visitas", importar: "importar", usuarios: "admin", admin: "admin", panel: "dashboard", dashboard: "dashboard" }[h] || "";
+  location.replace("../prototipo/" + (v ? "?v=" + v : ""));
+})();
+</script>
+
 <link rel="preload" href="vendor/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 </head>

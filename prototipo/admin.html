@@ -3,19 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MTS Control · Alta de empresas y usuarios (maqueta)</title>
+<title>InspectIA · MTS Control · Alta de empresas y usuarios (maqueta)</title>
 <style>
+.embed .top{display:none}.embed .app{min-height:100vh}
 :root{
   --b50:#EEF4FC;--b100:#D9E6F7;--b200:#B3CDEF;--b500:#2468BE;--b600:#1553A3;--b700:#0F4183;--b900:#082549;
   --s50:#F8FAFC;--s100:#F1F5F9;--s200:#E2E8F0;--s300:#CBD5E1;--s500:#64748B;--s700:#334155;--s900:#0F172A;
   --rojo:#DC2626;--rojo-bg:#FEE2E2;--ambar:#B45309;--ambar-bg:#FEF3C7;--verde:#15803D;--verde-bg:#DCFCE7;
   --bg:#F6F8FC;--surface:#fff;--line:var(--s200);--txt:var(--s900);--muted:var(--s500);--primary:var(--b600);
   --r:12px;--r-sm:8px;--sh:0 1px 2px rgba(15,23,42,.05),0 1px 3px rgba(15,23,42,.04);
-}
-@media (prefers-color-scheme:dark){
-  :root{--bg:#0B1220;--surface:#111A2E;--line:#243049;--txt:#E6ECF7;--muted:#93A1BC;--primary:#5B9BEA;
-    --s50:#0F1830;--s100:#16213A;--s200:#243049;--s300:#34425F;--s700:#C7D2E6;--b50:#13213C;--b100:#1B2E52;--b200:#27427A;
-    --rojo-bg:#3A1518;--ambar-bg:#3B2A0C;--verde-bg:#0F2E1B;--rojo:#F87171;--ambar:#FBBF24;--verde:#4ADE80}
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Inter,sans-serif}
@@ -81,10 +77,13 @@ tr.baja td{opacity:.55}
 </style>
 </head>
 <body>
-<div class="top"><div><b>MTS Control · Alta de empresas y usuarios</b><small>Maqueta con datos inventados · no guarda nada</small></div><div class="quien">Administrador general 1</div></div>
+<div class="top"><div><b>InspectIA · MTS Control · Alta de empresas y usuarios</b><small>Maqueta con datos inventados · no guarda nada</small></div><div class="quien">Administrador general 1</div></div>
 <div class="app"><nav class="side" id="nav"></nav><main id="main"></main></div>
 <div id="modal"></div>
 <script>
+if (new URLSearchParams(location.search).get("embed")) document.documentElement.classList.add("embed");
+/* Fuera del sistema (enlace directo a admin.html) se pasa por el ingreso y se llega a Empresas y usuarios. */
+else location.replace("index.html?v=admin");
 /* ---------- Catálogos (inventados) ---------- */
 const SECTORES = ["MANT", "PNT", "PODA"];
 const DISTRIS = {
@@ -106,12 +105,12 @@ let nid = 100;
 const ahora = () => new Date().toLocaleString("es-AR", { dateStyle: "short", timeStyle: "short" });
 const DB = {
   empresas: [
-    { id: 1, codigo: "AL", nombre: "Empresa Demo Norte S.R.L.", cuit: "30-00000001-1", modalidad: "Licencia", sectores: ["MANT", "PNT"], estado: "activa", logo: "logo-norte.png",
+    { id: 1, codigo: "DNOR", nombre: "Empresa Demo Norte S.R.L.", cuit: "30-00000001-1", modalidad: "Licencia", sectores: ["MANT", "PNT"], estado: "activa", logo: "logo-norte.png",
       sucursales: [{ distri: "EDEN", sucursal: "Sucursal Norte", zonas: ["Zona A", "Zona B"] }],
       dest: [{ sector: "MANT", nombre: "Persona Uno", mail: "uno@ejemplo.test" }, { sector: "PNT", nombre: "Persona Dos", mail: "dos@ejemplo.test" }],
       personas: [{ id: 1, nombre: "Pérez, Juan", dni: "10000001", cargo: "Oficial", estado: "validado" }, { id: 2, nombre: "Romero, Carlos", dni: "10000002", cargo: "Ayudante", estado: "pendiente" }],
       vehiculos: [{ id: 3, dominio: "AA111AA", marca: "Marca X", modelo: "Modelo 1", tipo: "Hidroelevador", estado: "validado" }] },
-    { id: 2, codigo: "BE", nombre: "Empresa Demo Sur S.A.", cuit: "30-00000002-2", modalidad: "Consultora", sectores: ["PODA"], estado: "activa", logo: "",
+    { id: 2, codigo: "DSUR", nombre: "Empresa Demo Sur S.A.", cuit: "30-00000002-2", modalidad: "Consultora", sectores: ["PODA"], estado: "activa", logo: "",
       sucursales: [{ distri: "EDES", sucursal: "Sucursal Puerto", zonas: ["Zona C"] }],
       dest: [{ sector: "PODA", nombre: "Persona Tres", mail: "tres@ejemplo.test" }], personas: [], vehiculos: [] },
   ],

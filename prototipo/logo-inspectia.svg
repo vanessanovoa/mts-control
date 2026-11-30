@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 76" role="img" aria-label="InspectIA">
+  <rect x="2" y="8" width="60" height="60" rx="14" fill="#1553A3"/>
+  <circle cx="30" cy="36" r="14" fill="none" stroke="#fff" stroke-width="5"/>
+  <path d="M24 36l5 5 9-10" fill="none" stroke="#F65F1D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M40.5 46.5L50 56" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/>
+  <text x="74" y="50" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="38" font-weight="700" fill="#082549">Inspect<tspan fill="#F65F1D">IA</tspan></text>
+</svg>

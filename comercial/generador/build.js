@@ -6,7 +6,7 @@ const {
   HorizontalPositionRelativeFrom, VerticalPositionRelativeFrom, TextWrappingType,
 } = require('docx');
 
-// Paleta (SICOP + logo GV)
+// Paleta (SICOP + logo InspectIA)
 const B900 = '082549', B800 = '0B3263', B700 = '0F4183', B600 = '1553A3', B50 = 'EEF4FC', B100 = 'D9E6F7';
 const ORANGE = 'F65F1D', S900 = '0F172A', S500 = '64748B', S200 = 'E2E8F0', S100 = 'F1F5F9';
 const FONT = 'Arial';
@@ -116,7 +116,7 @@ const coverChildren = [
           wrap: { type: TextWrappingType.NONE }, behindDocument: true, allowOverlap: true,
         },
       }),
-      new ImageRun({ type: 'png', data: logo, transformation: { width: 200, height: 76 } }),
+      new ImageRun({ type: 'png', data: logo, transformation: { width: 260, height: 76 } }),
     ],
   }),
   p([t('PROPUESTA COMERCIAL', { size: 22, bold: true, color: 'FFB48F', characterSpacing: 60 })], { spacing: { before: 1500, after: 200 } }),
@@ -134,7 +134,7 @@ const coverChildren = [
     rows: [
       new TableRow({ children: [coverField('Atención', '[Nombre y cargo del contacto]', half), coverField('Fecha', '[dd/mm/aaaa]', CONTENT_W - half)] }),
       new TableRow({ children: [cell(spacer(0), half, { borders: noBorders }), cell(spacer(0), CONTENT_W - half, { borders: noBorders })] }),
-      new TableRow({ children: [coverField('Propuesta N°', '[GV-MTS-0000]', half), coverField('Validez de la oferta', '30 días desde la fecha', CONTENT_W - half)] }),
+      new TableRow({ children: [coverField('Propuesta N°', '[INS-MTS-0000]', half), coverField('Validez de la oferta', '30 días desde la fecha', CONTENT_W - half)] }),
     ],
   }),
 ];
@@ -181,7 +181,7 @@ const inc = { text: 'Incluido', run: { color: '15803D', bold: true } };
 
 const bodyChildren = [
   h1('01', 'Presentación'),
-  body('GV Soluciones presenta esta propuesta para la implementación de MTS Control, la plataforma web para gestionar las inspecciones de campo a cuadrillas y contratistas y medir el cumplimiento de los Métodos de Trabajo Seguro (MTS).'),
+  body('InspectIA presenta esta propuesta para la implementación de MTS Control, la plataforma web para gestionar las inspecciones de campo a cuadrillas y contratistas y medir el cumplimiento de los Métodos de Trabajo Seguro (MTS).'),
   body('MTS Control reemplaza el circuito de formularios, planillas con fórmulas y envíos manuales por un único sistema: la visita se carga desde el celular, se puntúa sola, genera su informe en PDF, se envía por correo a quien corresponde y queda disponible para el análisis.'),
   body('La propuesta tiene dos partes:'),
   bullet('Licencia anual de la plataforma, ', 'en tres planes que se diferencian por la cantidad de cuentas de usuario, con pago anual o mensual.'),
@@ -237,7 +237,7 @@ const bodyChildren = [
   spacer(200),
 
   h1('05', 'Servicio de consultoría'),
-  body('Servicio opcional, que puede sumarse a cualquiera de los planes. Un consultor de GV Soluciones acompaña al equipo en la operación de la herramienta y en el análisis de los resultados.'),
+  body('Servicio opcional, que puede sumarse a cualquiera de los planes. Un consultor de InspectIA acompaña al equipo en la operación de la herramienta y en el análisis de los resultados.'),
   spacer(60),
   callout([
     p([t('USD 2.000', { size: 40, bold: true, color: B600 }), t('  por mes', { size: 20, color: S500 })], { spacing: { after: 40 } }),
@@ -275,7 +275,7 @@ const bodyChildren = [
   bullet('Vigencia y renovación. ', 'La licencia rige por 12 meses desde la habilitación y se renueva por períodos anuales.'),
   bullet('Forma de pago. ', 'Transferencia bancaria, por adelantado: el pago anual al inicio de la vigencia y las cuotas mensuales dentro de los primeros 10 días de cada mes.'),
   bullet('Propiedad de los datos. ', 'La información cargada pertenece al cliente. Al finalizar la relación se entrega una exportación completa de sus datos.'),
-  bullet('Confidencialidad. ', 'GV Soluciones trata como confidencial toda la información del cliente a la que accede para prestar el servicio.'),
+  bullet('Confidencialidad. ', 'InspectIA trata como confidencial toda la información del cliente a la que accede para prestar el servicio.'),
   new Paragraph({ children: [new PageBreak()] }),
   h1('08', 'Aceptación'),
   body('Para confirmar la contratación, indicar las opciones elegidas, firmar y devolver esta página.'),
@@ -295,7 +295,7 @@ const bodyChildren = [
         children: [cp('Por el cliente', { bold: true, color: B900 }, { spacing: { before: 80, after: 60 } }), cp('Firma, aclaración, cargo y fecha', { size: 17, color: S500 })] }),
       new TableCell({ width: { size: 600, type: WidthType.DXA }, borders: noBorders, children: [spacer(0)] }),
       new TableCell({ width: { size: 4406, type: WidthType.DXA }, borders: { top: line(B900), bottom: none, left: none, right: none },
-        children: [cp('Por GV Soluciones', { bold: true, color: B900 }, { spacing: { before: 80, after: 60 } }), cp('Firma, aclaración, cargo y fecha', { size: 17, color: S500 })] }),
+        children: [cp('Por InspectIA', { bold: true, color: B900 }, { spacing: { before: 80, after: 60 } }), cp('Firma, aclaración, cargo y fecha', { size: 17, color: S500 })] }),
     ] })],
   }),
   spacer(1200),
@@ -312,7 +312,7 @@ const header = new Header({ children: [
     tabStops: [{ type: TabStopType.RIGHT, position: CONTENT_W }],
     border: { bottom: { style: BorderStyle.SINGLE, size: 4, color: S200, space: 6 } },
     children: [
-      new ImageRun({ type: 'png', data: logo, transformation: { width: 92, height: 35 } }),
+      new ImageRun({ type: 'png', data: logo, transformation: { width: 120, height: 35 } }),
       t('\tMTS Control  ·  Propuesta comercial', { size: 16, color: S500 }),
     ],
   }),
@@ -322,7 +322,7 @@ const footer = new Footer({ children: [
     tabStops: [{ type: TabStopType.RIGHT, position: CONTENT_W }],
     border: { top: { style: BorderStyle.SINGLE, size: 4, color: S200, space: 6 } },
     children: [
-      t('GV Soluciones  ·  Documento confidencial', { size: 16, color: S500 }),
+      t('InspectIA  ·  Documento confidencial', { size: 16, color: S500 }),
       t('\tPágina ', { size: 16, color: S500 }),
       new TextRun({ children: [PageNumber.CURRENT], font: FONT, size: 16, color: B600, bold: true }),
       t(' de ', { size: 16, color: S500 }),
@@ -332,7 +332,7 @@ const footer = new Footer({ children: [
 ] });
 
 const doc = new Document({
-  creator: 'GV Soluciones',
+  creator: 'InspectIA',
   title: 'Propuesta comercial · MTS Control',
   styles: {
     default: { document: { run: { font: FONT, size: 21, color: S900 } } },
