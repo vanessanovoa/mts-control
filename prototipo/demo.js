@@ -36,7 +36,7 @@ window.DEMO = {
       nombre: "Empresa Demo Sur S.A.",
       cuit: "30-00000002-2",
       codigo: "DSUR", ultimo: { MANT: 4, PNT: 0, PODA: 2 },
-      sucursales: ["Sucursal Puerto", "Sucursal Sierra"],
+      sucursales: ["Sucursal Puerto", "Sucursal Sierras"],
       personas: [
         { id: "b1", nombre: "Pablo Suárez", dni: "20000001", cargo: "Oficial", estado: "validado" },
         { id: "b2", nombre: "Hugo Molina", dni: "20000002", cargo: "Ayudante", estado: "validado" },

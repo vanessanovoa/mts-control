@@ -51,6 +51,7 @@
 <body>
 <div id="raiz"></div>
 <div id="modal"></div>
+<script src="vendor/chart.umd.js"></script>
 <script src="pesos.js"></script>
 <script src="informe/informe-lib.js"></script>
 <script src="vendor/xlsx.full.min.js"></script>
@@ -63,22 +64,28 @@
    Todo es de EJEMPLO: usuarios, empresas, visitas y puntajes son inventados. No hay servidor:
    las visitas se guardan solo en este navegador (localStorage).
    ============================================================ */
-const CLAVE = "inspectia-maqueta-visitas-v3";
+const CLAVE = "inspectia-maqueta-visitas-v4";
 const SESION = "inspectia-maqueta-usuario";
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const $ = (q) => document.querySelector(q);
 
 /* Usuarios de ejemplo, uno por rol (ver la tabla de roles en «Relevamiento Estructura y alta.md»). */
 const USUARIOS = [
-  { id: "ag",  nombre: "Administrador general 1",        rol: "Administrador general",       empresa: null, ve: ["inicio", "dashboard", "visitas", "campo", "importar", "admin"], campo: "consultor" },
-  { id: "ic",  nombre: "Inspector Demo (consultora)",    rol: "Inspector de la consultora",  empresa: null, ve: ["inicio", "visitas", "campo"], campo: "consultor" },
-  { id: "vc",  nombre: "Visor de la consultora",         rol: "Visor de la consultora",      empresa: null, ve: ["inicio", "dashboard", "visitas"] },
-  { id: "desa",nombre: "Usuario Grupo DESA",             rol: "Grupo DESA (visor de todas)", empresa: null, ve: ["inicio", "dashboard", "visitas"] },
-  { id: "ae",  nombre: "Responsable Norte",              rol: "Administrador de empresa",    empresa: "A",  ve: ["inicio", "dashboard", "visitas"] },
-  { id: "ie",  nombre: "Inspector Demo (Empresa Norte)", rol: "Inspector de empresa",        empresa: "A",  ve: ["inicio", "visitas", "campo"], campo: "empresa" },
-  { id: "ve",  nombre: "Visor Norte",                    rol: "Visor de empresa",            empresa: "A",  ve: ["inicio", "dashboard", "visitas"] },
+  /* Por ahora no hay usuarios de las empresas contratistas: solo la consultora y el Grupo DESA. */
+  { id: "ag",  nombre: "Administrador general 1",     rol: "Administrador general", empresa: null, ve: ["inicio", "dashboard", "visitas", "campo", "importar", "admin"], campo: "consultor" },
+  { id: "ic",  nombre: "Inspector Demo (consultora)", rol: "Inspector de la consultora",                 empresa: null, ve: ["inicio", "dashboard", "visitas", "campo"], campo: "consultor" },
+  { id: "vc",  nombre: "Visor de la consultora",      rol: "Visor de la consultora",                     empresa: null, ve: ["inicio", "dashboard", "visitas"] },
+  { id: "desa",nombre: "Usuario Grupo DESA",          rol: "Grupo DESA", empresa: null, ve: ["inicio", "dashboard"] },
 ];
 const EMPRESAS = { A: "Empresa Demo Norte S.R.L.", B: "Empresa Demo Sur S.A." };
+const DISTRIBUIDORAS = ["EDEN", "EDEA", "EDELAP", "EDES"];
+const SUCURSALES = { /* sucursal → [distribuidora, zona]. Inventadas: en el sistema real salen del alta de cada empresa */
+  "Sucursal Norte": ["EDEN", "Zona A"], "Sucursal Centro": ["EDEN", "Zona A"], "Sucursal Este": ["EDEN", "Zona B"],
+  "Sucursal Costa": ["EDEA", "Zona C"], "Sucursal Sierras": ["EDEA", "Zona C"],
+  "Sucursal Capital": ["EDELAP", "Zona D"], "Sucursal Sur": ["EDELAP", "Zona D"],
+  "Sucursal Puerto": ["EDES", "Zona A"], "Sucursal Valle": ["EDES", "Zona B"],
+};
+const ubic = (v) => { const u = SUCURSALES[v.sucursal]; return { distri: u ? u[0] : null, zona: u ? u[1] : null }; };
 const VISTAS = { inicio: "Inicio", dashboard: "Dashboard", visitas: "Visitas e informes", campo: "Nueva visita (campo)", importar: "Importar histórico", admin: "Empresas y usuarios" };
 
 
@@ -88,19 +95,19 @@ const VISTAS = { inicio: "Inicio", dashboard: "Dashboard", visitas: "Visitas e i
    (métodos, EPP oficiales, EPP ayudantes, herramientas, vehículos). El puntaje y los bloques se calculan
    con el mismo módulo del informe, así el listado, el dashboard y el informe siempre coinciden. */
 const FILAS = [
-  ["VCMANT-DNOR-001", "A", "EDEN", "MANT", "C-07", "2026-11-03", [96, 92, 100, 95, 100]],
-  ["VCMANT-DNOR-002", "A", "EDEN", "MANT", "C-12", "2026-11-27", [88, 88, 100, 100, 100], "corregida"],
-  ["VCMANT-DNOR-003", "A", "EDEA", "MANT", "C-07", "2026-11-10", [85, 80, 90, 88, 93]],
-  ["VCMANT-DNOR-004", "A", "EDEA", "MANT", "C-09", "2026-11-17", [92, 95, 100, 90, 100]],
-  ["VCMANT-DNOR-005", "A", "EDEN", "MANT", "C-12", "2026-11-24", [100, 97, 100, 98, 100]],
-  ["VCPNT-DNOR-001",  "A", "EDEN", "PNT",  "C-03", "2026-11-06", [60, 55, 70, 68, 75]],
-  ["VCPNT-DNOR-002",  "A", "EDEA", "PNT",  "C-03", "2026-11-20", [70, 66, 80, 72, 80]],
-  ["VCMANT-DSUR-001", "B", "EDES", "MANT", "C-02", "2026-11-05", [40, 38, 50, 45, 55]],
-  ["VCMANT-DSUR-002", "B", "EDES", "MANT", "C-02", "2026-11-12", [52, 50, 60, 58, 65]],
-  ["VCMANT-DSUR-003", "B", "EDES", "MANT", "C-04", "2026-11-19", [65, 60, 70, 68, 72]],
-  ["VCMANT-DSUR-004", "B", "EDES", "MANT", "C-04", "2026-11-26", [72, 70, 78, 76, 80]],
-  ["VCPODA-DSUR-001", "B", "EDES", "PODA", "C-21", "2026-11-13", [80, 78, 85, 80, 90]],
-  ["VCPODA-DSUR-002", "B", "EDES", "PODA", "C-21", "2026-11-25", [84, 80, 88, 85, 92]],
+  ["VCMANT-DNOR-001", "A", "Sucursal Centro",  "MANT", "C-07", "2026-10-06", [96, 92, 100, 95, 100]],
+  ["VCMANT-DNOR-002", "A", "Sucursal Norte",   "MANT", "C-12", "2026-11-27", [88, 88, 100, 100, 100], "corregida"],
+  ["VCMANT-DNOR-003", "A", "Sucursal Costa",   "MANT", "C-07", "2026-10-27", [85, 80, 90, 88, 93]],
+  ["VCMANT-DNOR-004", "A", "Sucursal Sierras", "MANT", "C-09", "2026-11-17", [92, 95, 100, 90, 100]],
+  ["VCMANT-DNOR-005", "A", "Sucursal Este",    "MANT", "C-12", "2026-11-24", [100, 97, 100, 98, 100]],
+  ["VCPNT-DNOR-001",  "A", "Sucursal Centro",  "PNT",  "C-03", "2026-10-08", [60, 55, 70, 68, 75]],
+  ["VCPNT-DNOR-002",  "A", "Sucursal Costa",   "PNT",  "C-03", "2026-11-20", [70, 66, 80, 72, 80]],
+  ["VCMANT-DSUR-001", "B", "Sucursal Puerto",  "MANT", "C-02", "2026-10-14", [40, 38, 50, 45, 55]],
+  ["VCMANT-DSUR-002", "B", "Sucursal Puerto",  "MANT", "C-02", "2026-10-21", [52, 50, 60, 58, 65]],
+  ["VCMANT-DSUR-003", "B", "Sucursal Valle",   "MANT", "C-04", "2026-11-19", [65, 60, 70, 68, 72]],
+  ["VCMANT-DSUR-004", "B", "Sucursal Valle",   "MANT", "C-04", "2026-11-26", [72, 70, 78, 76, 80]],
+  ["VCPODA-DSUR-001", "B", "Sucursal Puerto",  "PODA", "C-21", "2026-11-13", [80, 78, 85, 80, 90]],
+  ["VCPODA-DSUR-002", "B", "Sucursal Sierras", "PODA", "C-21", "2026-11-25", [84, 80, 88, 85, 92]],
 ];
 const INSPECTORES = { A: "Inspector Demo (Empresa Norte)", B: "Inspector Demo (consultora)" };
 const DATOS_EMP = { A: { cuit: "30-00000001-1", sucursal: "Sucursal Centro", ciudad: "Villa Alta", oficial: ["Juan Pérez", "10000001"], ayudante: ["Luis Fernández", "10000003"], veh: ["AC333CC", "Hidroelevador", "Marca Z", "Modelo 3"] },
@@ -113,12 +120,12 @@ function respuestasA(items, pct, ok, mal) {
   for (let i = items.length - 1; i >= 0; i--) if (perdido + items[i].w <= perder + items[i].w / 2) { r[i] = mal; perdido += items[i].w; }
   return r;
 }
-function armarSemilla([codigo, empresaId, distri, sector, cuadrilla, fecha, pc, est]) {
+function armarSemilla([codigo, empresaId, sucursal, sector, cuadrilla, fecha, pc, est]) {
   const PE = window.PESOS, ap = (i) => /Todos/.test(i.s) || i.s.includes(sector), e = DATOS_EMP[empresaId];
   const [dd, mm, aa] = [fecha.slice(8, 10), fecha.slice(5, 7), fecha.slice(0, 4)];
   const D = {
     id: codigo, sector, servicio: { MANT: "Mantenimiento", PNT: "Pérdidas No Técnicas", PODA: "Poda" }[sector], empresa: EMPRESAS[empresaId], cuit: e.cuit, logoEmpresa: empresaId === "A" ? "DN" : "DS",
-    cuadrilla, inspector: INSPECTORES[empresaId], fecha: `${dd}/${mm}/${aa}`, hora: "09:30", direccion: "Calle Ficticia 123", ciudad: e.ciudad, sucursal: e.sucursal, ra9: "RA9-" + codigo.slice(-3), tension: ["BT"],
+    cuadrilla, inspector: INSPECTORES[empresaId], fecha: `${dd}/${mm}/${aa}`, hora: "09:30", direccion: "Calle Ficticia 123", ciudad: e.ciudad, sucursal, ra9: "RA9-" + codigo.slice(-3), tension: ["BT"],
     destinatarios: ["Mail(es) de la empresa " + EMPRESAS[empresaId], INSPECTORES[empresaId] + " (inspector)", "Consultora (copia)"], obsGeneral: "", alertas: [], fotos: [], firma: "",
     metodos: METODOS_DE[sector].map((id) => ({ id, r: respuestasA(PE.metodos[id].pasos, pc[0], "S", "N"), obs: "" })),
     personas: [{ n: e.oficial[0], dni: e.oficial[1], lista: "of", rol: "Oficial", estado: "validado", r: respuestasA(PE.epp_oficial.filter(ap), pc[1], "SB", "N"), obs: "" },
@@ -127,10 +134,9 @@ function armarSemilla([codigo, empresaId, distri, sector, cuadrilla, fecha, pc, 
   };
   if (est === "corregida") D.corr = { v: 2, fecha: "29/11/2026", hora: "09:15", quien: "Administrador general 1", motivo: "Se corrigió el estado de un elemento de protección personal." };
   const r = Informe.render(Object.assign({}, D, { logo: "logo-inspectia.svg" }), PE);
-  return { codigo, empresaId, distri, sector, cuadrilla, fecha, inspector: INSPECTORES[empresaId], bloques: r.bloques, puntaje: r.total, estado: "enviada", corregida: est === "corregida", datos: D };
+  return { codigo, empresaId, sucursal, sector, cuadrilla, fecha, inspector: INSPECTORES[empresaId], bloques: r.bloques, metodos: r.porMetodo, puntos: r.puntos, puntaje: r.total, estado: "enviada", corregida: est === "corregida", datos: D };
 }
 const SEMILLA = FILAS.map(armarSemilla);
-const DISTRI_DE = { A: "EDEN", B: "EDES" }; /* las visitas nuevas se asignan a la distribuidora principal de la empresa */
 
 
 let visitas = cargar();
@@ -189,94 +195,217 @@ function sistema() {
   f();
 }
 
-/* Tarjeta destacada con el puntaje promedio (igual que el panel del sistema). */
-function hero(vs) {
-  const con = vs.filter((v) => v.puntaje != null), pp = prom(con.map((v) => v.puntaje));
-  const atencion = con.filter((v) => v.puntaje < 75).length, C = 2 * Math.PI * 48;
-  return `<div class="hero"><small>Cumplimiento promedio</small>
-    <div class="hero-main"><svg class="ring" viewBox="0 0 120 120" role="img" aria-label="Cumplimiento promedio"><circle cx="60" cy="60" r="48" fill="none" stroke="#ffffff33" stroke-width="12"/>
-      <circle cx="60" cy="60" r="48" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-dasharray="${(C * (pp || 0) / 100).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 60 60)"/></svg>
-      <div><div class="hero-num">${pf(pp)}</div><p>${nivel(pp)[0]}</p></div></div>
-    <div class="hero-stats"><div><b>${vs.length}</b><span>Visitas</span></div><div><b>${atencion}</b><span>Requieren atención</span></div><div><b>${new Set(vs.map((v) => v.empresaId)).size}</b><span>Empresas</span></div></div></div>`;
-}
-const kpisDe = (vs) => {
-  const con = vs.filter((v) => v.puntaje != null);
-  return `<div class="kpis">${kpi("file-text", "Visitas", vs.length, "Cargadas en el período", "var(--b600)", "var(--b50)")}
-    ${kpi("circle-check", "Satisfactorias", con.filter((v) => v.puntaje >= 90).length, "90 % o más", "var(--dia)", "var(--dia-bg)")}
-    ${kpi("triangle-alert", "Requieren atención", con.filter((v) => v.puntaje < 75).length, "Menos de 75 %", "var(--venc)", "var(--venc-bg)")}
-    ${kpi("pencil", "Corregidas", vs.filter((v) => v.corregida).length, "Con versión anterior guardada", "var(--pend)", "var(--pend-bg)")}</div>`;
-};
-
-function inicio() {
-  const vs = visibles();
-  const ult = [...vs].sort((a, b) => String(b.fecha).localeCompare(String(a.fecha))).slice(0, 5);
-  $("#main").innerHTML = `<div class="page-head"><div><h1>Inicio</h1><p class="muted">${U.empresa ? esc(EMPRESAS[U.empresa]) : "Todas las empresas"} · resumen de las visitas de campo.</p></div>
-    <div class="acciones">${U.ve.includes("campo") ? `<button class="btn primary" data-act="ir" data-k="campo">${ico("plus")}Nueva visita</button>` : ""}</div></div>
-  <div class="hero-row">${hero(vs)}${kpisDe(vs)}</div>
-  <div class="card"><div class="card-head"><h2>Últimas visitas</h2><button class="btn sm" data-act="ir" data-k="visitas">Ver todas</button></div>${tabla(ult)}</div>
-  <p class="nota muted">Las visitas que cargues desde «Nueva visita» aparecen acá y en «Visitas e informes». Se guardan solo en este navegador.</p>`;
-}
-
-/* ---------- Dashboard ---------- */
-let df = { sector: "", distri: "", empresa: "", desde: "", hasta: "" };
-const MIN_RANKING = 4; /* mínimo de visitas para entrar al ranking (provisorio, ver «Relevamiento Grupo DESA.md» punto 7) */
-const prom = (a) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : null);
-const BLOQUES = { met: "Métodos de trabajo", of: "EPP oficiales y chofer", ay: "EPP ayudantes", her: "Herramientas", veh: "Vehículos" };
+/* ---------- Inicio: vista del Grupo DESA ----------
+   Estructura: Grupo DESA → distribuidoras → zonas → sucursales (ver «Relevamiento Grupo DESA.md»).
+   Se filtra en cascada por distribuidora, zona y sucursal. Ranking e índice son PROVISORIOS: hoy solo cuenta el campo. */
+const MIN_RANKING = 4; /* mínimo de visitas para entrar al ranking (provisorio) */
+const OBJETIVO_SEMANA = 10; /* visitas por inspector por semana (referencia del archivo de DESA) */
+let inf = { distri: "", zona: "", sucursal: "" };
+const promedio = (a) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : null);
 const claseN = (p) => nivel(p)[1];
-function dashboard() {
-  const vs = visibles().filter((v) => (!df.sector || v.sector === df.sector) && (!df.distri || v.distri === df.distri) && (!df.empresa || v.empresaId === df.empresa)
-    && (!df.desde || v.fecha >= df.desde) && (!df.hasta || v.fecha <= df.hasta));
-  const con = vs.filter((v) => v.puntaje != null), pp = prom(con.map((v) => v.puntaje));
-  const atencion = con.filter((v) => v.puntaje < 75).length;
-  /* Promedio por bloque: puntos obtenidos sobre asignados de las visitas que tienen ese bloque. */
-  const bl = Object.keys(BLOQUES).map((k) => { const x = vs.filter((v) => v.bloques && v.bloques[k] && v.bloques[k][1]); const o = x.reduce((a, v) => a + v.bloques[k][0], 0), t = x.reduce((a, v) => a + v.bloques[k][1], 0); return { t: BLOQUES[k], p: t ? (o / t) * 100 : null }; });
-  const porSector = ["MANT", "PNT", "PODA"].map((k) => ({ t: k + " (" + vs.filter((v) => v.sector === k).length + ")", p: prom(con.filter((v) => v.sector === k).map((v) => v.puntaje)) }));
-  /* Evolución: promedio por semana (se agrupa por el lunes de cada semana). */
-  const lunes = (f) => { const d = new Date(f + "T12:00:00"); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d.toISOString().slice(0, 10); };
-  const sem = {}; con.forEach((v) => { const k = lunes(v.fecha); (sem[k] = sem[k] || []).push(v.puntaje); });
-  const puntos = Object.keys(sem).sort().map((k) => ({ x: k, y: prom(sem[k]), n: sem[k].length }));
-  /* Ranking por contratista: promedio de los puntajes de sus visitas (solo campo; obrador y siniestralidad todavía no existen). */
-  const porEmp = {}; vs.forEach((v) => { (porEmp[v.empresaId] = porEmp[v.empresaId] || []).push(v); });
-  const filas = Object.keys(porEmp).map((id) => { const x = porEmp[id], pr = prom(x.filter((v) => v.puntaje != null).map((v) => v.puntaje)); return { id, n: x.length, p: pr, entra: x.length >= MIN_RANKING && pr != null }; })
-    .sort((a, b) => (b.entra - a.entra) || ((b.p ?? -1) - (a.p ?? -1)));
-  let pos = 0;
-  const crit = con.filter((v) => v.puntaje < 75).sort((a, b) => a.puntaje - b.puntaje).slice(0, 5);
-  const selDistri = !U.empresa;
-  const nombreEmp = (id) => EMPRESAS[id] || id;
-  $("#main").innerHTML = `<div class="page-head"><div><h1>Dashboard</h1><p class="muted">${U.empresa ? esc(EMPRESAS[U.empresa]) + " · solo lo tuyo" : "Todas las empresas"} · ${vs.length} visita(s) con los filtros elegidos.</p></div>
-    <div class="acciones"><button class="btn" data-act="limpiarDash">Quitar filtros</button></div></div>
-  <div class="filtros"><select id="ds"><option value="">Todos los sectores</option>${["MANT", "PNT", "PODA"].map((x) => `<option${df.sector === x ? " selected" : ""}>${x}</option>`).join("")}</select>
-    ${selDistri ? `<select id="dd"><option value="">Las 4 distribuidoras</option>${["EDEN", "EDEA", "EDELAP", "EDES"].map((x) => `<option${df.distri === x ? " selected" : ""}>${x}</option>`).join("")}</select>` : ""}
-    ${U.empresa ? "" : `<select id="de"><option value="">Todas las empresas</option>${Object.entries(EMPRESAS).map(([k, n]) => `<option value="${k}"${df.empresa === k ? " selected" : ""}>${esc(n)}</option>`).join("")}</select>`}
-    <label>Desde <input type="date" id="dfd" value="${df.desde}"></label><label>Hasta <input type="date" id="dfh" value="${df.hasta}"></label></div>
-  <div class="hero-row">${hero(vs)}${kpisDe(vs)}</div>
-  ${vs.length ? `<div class="g2"><div class="card"><h2>Evolución semanal</h2>${linea(puntos)}</div>
-    <div class="card"><h2>Cumplimiento por bloque</h2>${barras(bl)}</div></div>
-  <div class="g2"><div class="card"><h2>Por sector</h2>${barras(porSector)}</div>
-    <div class="card"><h2>Visitas que requieren atención</h2>${crit.length ? `<div class="tw"><table><tbody>${crit.map((v) => `<tr><td><b>${esc(v.codigo)}</b><br><span class="nota">${esc(nombreEmp(v.empresaId))} · ${fmtF(v.fecha)}</span></td><td>${pf(v.puntaje)}</td><td><button class="btn sm" data-act="informe" data-k="${esc(v.codigo)}">Informe</button></td></tr>`).join("")}</tbody></table></div>` : `<div class="vacio">Ninguna visita por debajo de 75 %.</div>`}</div></div>
-  <div class="card"><h2>Ranking de contratistas</h2>
-    <div class="tw"><table><thead><tr><th>#</th><th>Empresa</th><th>Visitas</th><th>Índice de campo</th><th>Estado</th></tr></thead><tbody>
-    ${filas.map((f) => { const [t, c] = nivel(f.p); return `<tr><td>${f.entra ? ++pos : "—"}</td><td><b>${esc(nombreEmp(f.id))}</b></td><td>${f.n}</td><td>${pf(f.p)} <span class="badge ${c}">${t}</span></td><td>${f.entra ? "En el ranking" : `<span class="nota">Menos de ${MIN_RANKING} visitas: todavía no entra</span>`}</td></tr>`; }).join("")}</tbody></table></div>
-    <p class="nota">Provisorio: hoy el índice usa solo las visitas de campo (promedio del puntaje de cada visita). La ponderación acordada (campo 50 %, obrador 20 %, siniestralidad 30 %) se aplica cuando existan obrador y siniestralidad.</p></div>`
-  : `<div class="card"><div class="vacio">No hay visitas con estos filtros.</div></div>`}`;
-  const on = (id, f) => $(id)?.addEventListener("change", (e) => { f(e.target.value); dashboard(); });
-  on("#ds", (v) => (df.sector = v)); on("#dd", (v) => (df.distri = v)); on("#de", (v) => (df.empresa = v)); on("#dfd", (v) => (df.desde = v)); on("#dfh", (v) => (df.hasta = v));
-}
-/* Gráfico de líneas simple (SVG): % por semana, con las líneas del semáforo en 75 % y 90 %. */
-function linea(pts) {
-  if (!pts.length) return `<div class="vacio">Sin datos.</div>`;
-  const W = 520, H = 200, L = 34, R = 12, T = 10, B = 28, X = (i) => (pts.length === 1 ? (L + W - R) / 2 : L + (i * (W - L - R)) / (pts.length - 1)), Y = (v) => T + (1 - v / 100) * (H - T - B);
-  const d = pts.map((p, i) => (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(p.y).toFixed(1)).join(" ");
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Evolución semanal del puntaje" style="width:100%;height:auto">
-    ${[0, 50, 100].map((v) => `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="11" fill="var(--muted)">${v}</text>`).join("")}
-    ${[[75, "var(--ambar)"], [90, "var(--verde)"]].map(([v, c]) => `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="${c}" stroke-dasharray="4 4" opacity=".7"/><text x="${W - R}" y="${Y(v) - 3}" text-anchor="end" font-size="10" fill="${c}">${v} %</text>`).join("")}
-    <path d="${d}" fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-linejoin="round"/>
-    ${pts.map((p, i) => `<circle cx="${X(i).toFixed(1)}" cy="${Y(p.y).toFixed(1)}" r="4.5" fill="var(--primary)"><title>Semana del ${fmtF(p.x)}: ${pf(p.y)} (${p.n} visita(s))</title></circle><text x="${X(i).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--muted)">${fmtF(p.x).slice(0, 5)}</text>`).join("")}</svg>
-    <p class="nota" style="margin:4px 0 0">Promedio por semana (lunes). Líneas punteadas: 75 % y 90 %.</p>`;
-}
-/* Barras horizontales con el color del semáforo y el valor escrito (no dependen solo del color). */
+/* Ítems que no se cumplen (respuesta «No» o estado «Mal»): sin criticidad todavía, que está por definirse. */
+const hallazgosDe = (v) => { const d = v.datos; if (!d) return 0; const c = (r) => (r || []).filter((x) => x === "N" || x === "SM").length;
+  return d.metodos.reduce((a, m) => a + c(m.r), 0) + d.personas.reduce((a, p) => a + c(p.r), 0) + d.vehiculos.reduce((a, x) => a + c(x.hr) + c(x.vr), 0); };
+
 function barras(items) {
   return items.map((b) => `<div class="hb"><div class="hl"><span>${esc(b.t)}</span><b>${pf(b.p)}</b></div><div class="hr"><i class="${claseN(b.p)}" style="width:${b.p == null ? 0 : b.p}%"></i></div></div>`).join("");
+}
+
+function inicio() {
+  if (inf.zona && !Object.values(SUCURSALES).some(([d, z]) => (!inf.distri || d === inf.distri) && z === inf.zona)) inf.zona = "";
+  if (inf.sucursal && !(SUCURSALES[inf.sucursal] && (!inf.distri || SUCURSALES[inf.sucursal][0] === inf.distri) && (!inf.zona || SUCURSALES[inf.sucursal][1] === inf.zona))) inf.sucursal = "";
+  const enAlcance = (d, z) => (!inf.distri || d === inf.distri) && (!inf.zona || z === inf.zona);
+  const zonas = [...new Set(Object.values(SUCURSALES).filter(([d]) => !inf.distri || d === inf.distri).map(([, z]) => z))].sort();
+  const sucs = Object.entries(SUCURSALES).filter(([, [d, z]]) => enAlcance(d, z)).map(([n]) => n);
+  const vs = visibles().filter((v) => { const u = ubic(v); return enAlcance(u.distri, u.zona) && (!inf.sucursal || v.sucursal === inf.sucursal); });
+  const con = vs.filter((v) => v.puntaje != null), pp = promedio(con.map((v) => v.puntaje));
+  const sucAlcance = inf.sucursal ? [inf.sucursal] : sucs, conVisita = sucAlcance.filter((s) => vs.some((v) => v.sucursal === s)).length;
+  const empresas = [...new Set(vs.map((v) => v.empresaId))];
+  const atencion = con.filter((v) => v.puntaje < 75).length, hall = vs.reduce((a, v) => a + hallazgosDe(v), 0);
+
+  /* Cumplimiento por nivel: distribuidoras → zonas → sucursales, según lo que se haya elegido arriba. */
+  const nivelTxt = !inf.distri ? "distribuidora" : !inf.zona ? "zona" : "sucursal";
+  const clave = (v) => { const u = ubic(v); return !inf.distri ? u.distri : !inf.zona ? u.zona : v.sucursal; };
+  const grupos = !inf.distri ? DISTRIBUIDORAS : !inf.zona ? zonas : sucs;
+  const barrasData = grupos.map((g) => { const x = vs.filter((v) => clave(v) === g && v.puntaje != null); return { t: `${g} (${x.length})`, p: promedio(x.map((v) => v.puntaje)) }; });
+
+  /* Ranking de contratistas (índice provisorio = promedio del puntaje de sus visitas de campo). */
+  const filas = empresas.map((id) => { const x = vs.filter((v) => v.empresaId === id && v.puntaje != null); return { id, n: x.length, p: promedio(x.map((v) => v.puntaje)), entra: x.length >= MIN_RANKING }; })
+    .sort((a, b) => (b.entra - a.entra) || ((b.p ?? -1) - (a.p ?? -1)));
+  let pos = 0;
+
+  /* Cobertura por sucursal. */
+  const cob = sucAlcance.map((s) => { const x = vs.filter((v) => v.sucursal === s).sort((a, b) => String(b.fecha).localeCompare(String(a.fecha))); return { s, d: SUCURSALES[s][0], z: SUCURSALES[s][1], n: x.length, ult: x[0] }; });
+
+  /* Avance semanal por inspector, contra el objetivo (semana de la visita más reciente). */
+  const lunes = (f) => { const d = new Date(f + "T12:00:00"); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d.toISOString().slice(0, 10); };
+  const ultimaF = vs.map((v) => v.fecha).filter(Boolean).sort().at(-1), sem = ultimaF ? lunes(ultimaF) : null;
+  const porInsp = {}; vs.filter((v) => sem && lunes(v.fecha) === sem).forEach((v) => (porInsp[v.inspector] = (porInsp[v.inspector] || 0) + 1));
+  const avance = Object.entries(porInsp).map(([n, c]) => ({ t: `${n} · ${c} de ${OBJETIVO_SEMANA}`, p: Math.min(100, (c / OBJETIVO_SEMANA) * 100) }));
+
+  const C = 2 * Math.PI * 48;
+  $("#main").innerHTML = `<div class="page-head"><div><h1>Inicio</h1><p class="muted">Grupo DESA · estado de los contratistas${inf.distri ? " · " + esc(inf.distri) : ""}${inf.zona ? " · " + esc(inf.zona) : ""}${inf.sucursal ? " · " + esc(inf.sucursal) : ""}</p></div>
+    <div class="acciones">${U.ve.includes("campo") ? `<button class="btn primary" data-act="ir" data-k="campo">${ico("plus")}Nueva visita</button>` : ""}<button class="btn" data-act="limpiarInicio">Quitar filtros</button></div></div>
+  <div class="filtros"><select id="i-distri"><option value="">Las 4 distribuidoras</option>${DISTRIBUIDORAS.map((x) => `<option${inf.distri === x ? " selected" : ""}>${x}</option>`).join("")}</select>
+    <select id="i-zona"><option value="">Todas las zonas</option>${zonas.map((x) => `<option${inf.zona === x ? " selected" : ""}>${x}</option>`).join("")}</select>
+    <select id="i-suc"><option value="">Todas las sucursales</option>${sucs.map((x) => `<option${inf.sucursal === x ? " selected" : ""}>${x}</option>`).join("")}</select></div>
+  <div class="hero-row">
+    <div class="hero"><small>Índice de campo (provisorio)</small>
+      <div class="hero-main"><svg class="ring" viewBox="0 0 120 120" role="img" aria-label="Índice de campo"><circle cx="60" cy="60" r="48" fill="none" stroke="#ffffff33" stroke-width="12"/>
+        <circle cx="60" cy="60" r="48" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-dasharray="${(C * (pp || 0) / 100).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 60 60)"/></svg>
+        <div><div class="hero-num">${pf(pp)}</div><p>${nivel(pp)[0]}</p></div></div>
+      <div class="hero-stats"><div><b>${vs.length}</b><span>Visitas</span></div><div><b>${empresas.length}</b><span>Contratistas</span></div><div><b>${conVisita}/${sucAlcance.length}</b><span>Sucursales con visita</span></div></div></div>
+    <div class="kpis">${kpi("file-text", "Visitas", vs.length, "En el alcance elegido", "var(--b600)", "var(--b50)")}
+      ${kpi("building-2", "Contratistas", empresas.length, "Con visitas en el alcance", "var(--pend)", "var(--pend-bg)")}
+      ${kpi("triangle-alert", "Requieren atención", atencion, "Menos de 75 %", "var(--venc)", "var(--venc-bg)")}
+      ${kpi("circle-alert", "Hallazgos", hall, "Ítems en «No» o «Mal» (criticidad por definir)", "var(--porv)", "var(--porv-bg)")}</div></div>
+  <div class="g2"><div class="card"><div class="card-head"><div><h2>Cumplimiento por ${nivelTxt}</h2><p class="muted">Promedio del puntaje de las visitas (entre paréntesis, la cantidad)</p></div></div>${barras(barrasData)}</div>
+    <div class="card"><div class="card-head"><div><h2>Ranking de contratistas</h2><p class="muted">Entran con ${MIN_RANKING} visitas o más</p></div></div>
+      ${filas.length ? `<div class="tw"><table><thead><tr><th>#</th><th>Contratista</th><th>Visitas</th><th>Índice</th></tr></thead><tbody>${filas.map((f) => { const [t, c] = nivel(f.p); return `<tr><td>${f.entra ? ++pos : "—"}</td><td><b>${esc(nombreEmp(f.id))}</b>${f.entra ? "" : `<br><span class="nota muted">Todavía no entra al ranking</span>`}</td><td>${f.n}</td><td>${pf(f.p)}<br><span class="badge ${c}">${t}</span></td></tr>`; }).join("")}</tbody></table></div>` : `<div class="vacio">Sin visitas en este alcance.</div>`}
+      <p class="nota muted">Provisorio: el índice completo (campo 50 %, obrador 20 %, siniestralidad 30 %) se aplica cuando existan obrador y siniestralidad.</p></div></div>
+  <div class="g2"><div class="card"><div class="card-head"><div><h2>Cobertura por sucursal</h2><p class="muted">Última visita y su puntaje</p></div></div>
+      <div class="tw"><table><thead><tr><th>Sucursal</th><th>Distribuidora · zona</th><th>Visitas</th><th>Última</th></tr></thead><tbody>${cob.map((c) => `<tr><td><b>${esc(c.s)}</b></td><td>${c.d} · ${c.z}</td><td>${c.n}</td><td>${c.ult ? `${fmtF(c.ult.fecha)} · ${pf(c.ult.puntaje)}<br><span class="badge ${nivel(c.ult.puntaje)[1]}">${nivel(c.ult.puntaje)[0]}</span>` : `<span class="badge g">Sin visitas</span>`}</td></tr>`).join("")}</tbody></table></div></div>
+    <div class="card"><div class="card-head"><div><h2>Avance semanal por inspector</h2><p class="muted">${sem ? "Semana del " + fmtF(sem) + " · objetivo " + OBJETIVO_SEMANA + " visitas" : "Sin visitas"}</p></div></div>
+      ${avance.length ? barras(avance) : `<div class="vacio">Sin visitas en la semana.</div>`}<p class="nota muted">Provisorio: la planificación (visitas programadas) todavía no está definida.</p></div></div>`;
+  const on = (id, f) => $(id).addEventListener("change", (e) => { f(e.target.value); inicio(); });
+  on("#i-distri", (v) => { inf.distri = v; inf.zona = ""; inf.sucursal = ""; }); on("#i-zona", (v) => { inf.zona = v; inf.sucursal = ""; }); on("#i-suc", (v) => (inf.sucursal = v));
+}
+
+
+/* ---------- Dashboard (el mismo del sistema anterior: filtros, hero, KPIs, 4 gráficos y tabla) ---------- */
+const DF0 = { empresa: "", cuadrilla: "", inspector: "", sucursal: "", metodo: "", servicio: "", desde: "", hasta: "", estado: "" };
+let df = { ...DF0 }, dpag = 1, dorden = { col: "fecha", desc: true };
+const POR_PAG = 10, graficos = {};
+const pctN = (o, a) => (a > 0 ? Math.round((o / a) * 1000) / 10 : null);
+const colorDe = (p) => (p == null ? "#94A3B8" : p >= 90 ? "#15803D" : p >= 75 ? "#B45309" : "#DC2626");
+const estadoDe = (p) => (p >= 90 ? "alto" : p >= 75 ? "medio" : "crit");
+const fmtP = (p) => (p == null ? "—" : p.toFixed(1) + "%");
+const puntosDe = (v) => v.puntos || Object.values(v.bloques || {}).reduce((a, b) => [a[0] + b[0], a[1] + b[1]], [0, 0]);
+const nombreEmp = (id) => EMPRESAS[id] || id;
+
+/* Visitas que pasan los filtros activos (conEstado = false para contar las del selector de estado). */
+function filtradas(conEstado = true) {
+  return visibles().filter((v) => (!df.empresa || v.empresaId === df.empresa) && (!df.cuadrilla || v.cuadrilla === df.cuadrilla) && (!df.inspector || v.inspector === df.inspector)
+    && (!df.sucursal || v.sucursal === df.sucursal) && (!df.metodo || (v.metodos || []).some((m) => m.id === df.metodo)) && (!df.servicio || v.sector === df.servicio)
+    && (!df.desde || v.fecha >= df.desde) && (!df.hasta || v.fecha <= df.hasta) && (!conEstado || !df.estado || (v.puntaje != null && estadoDe(v.puntaje) === df.estado)));
+}
+
+/* Métricas del tablero: todo sale de las visitas filtradas. Cumplimiento = Σ obtenido / Σ asignado, sin promediar porcentajes. */
+function metricas(vs) {
+  let to = 0, ta = 0, crit = 0;
+  const catalogo = Object.values(window.PESOS.metodos), mm = {};
+  catalogo.forEach((m) => (mm[m.id] = { id: m.id, titulo: m.nombre, n: 0, o: 0, a: 0 }));
+  const fj = { of: ["Oficial", 0, 0], ay: ["Ayudante", 0, 0], veh: ["Vehículo", 0, 0], her: ["Herramientas", 0, 0] };
+  const emp = {}, srv = {}, mes = {};
+  vs.forEach((v) => {
+    const [o, a] = puntosDe(v); to += o; ta += a;
+    if (v.puntaje != null && v.puntaje < 75) crit++;
+    (v.metodos || []).forEach((m) => { const x = mm[m.id]; if (x && m.a > 0) { x.n++; x.o += m.o; x.a += m.a; } });
+    Object.keys(fj).forEach((k) => { const b = (v.bloques || {})[k]; if (b && b[1] > 0) { fj[k][1] += b[0]; fj[k][2] += b[1]; } });
+    const e = (emp[v.empresaId] = emp[v.empresaId] || { nombre: nombreEmp(v.empresaId), n: 0, o: 0, a: 0 }); e.n++; e.o += o; e.a += a;
+    const s = (srv[v.sector] = srv[v.sector] || { s: v.sector, n: 0 }); s.n++;
+    if (v.fecha) { const m = v.fecha.slice(0, 7), x = (mes[m] = mes[m] || { periodo: m, n: 0, o: 0, a: 0 }); x.n++; x.o += o; x.a += a; }
+  });
+  return {
+    n: vs.length, global: pctN(to, ta), to: Math.round(to * 10) / 10, ta: Math.round(ta * 10) / 10, crit, critP: vs.length ? Math.round((crit / vs.length) * 100) : 0,
+    metodos: Object.values(mm).map((x) => ({ ...x, p: pctN(x.o, x.a) })),
+    fijos: Object.values(fj).map(([label, o, a]) => ({ label, o, a, p: pctN(o, a) })),
+    empresas: Object.values(emp).map((x) => ({ ...x, p: pctN(x.o, x.a) })).sort((a, b) => b.n - a.n),
+    servicios: Object.values(srv), evolucion: Object.values(mes).map((x) => ({ ...x, p: pctN(x.o, x.a) })).sort((a, b) => a.periodo.localeCompare(b.periodo)),
+  };
+}
+
+const opts = (arr, sel, todos) => `<option value="">${todos}</option>` + arr.map((x) => { const v = x.v ?? x, t = x.t ?? x; return `<option value="${esc(v)}"${String(v) === String(sel) ? " selected" : ""}>${esc(t)}</option>`; }).join("");
+const unicos = (arr) => [...new Set(arr.filter(Boolean))].sort();
+
+function dashboard() {
+  const todas = visibles(), vs = filtradas(), m = metricas(vs);
+  const usados = new Set(todas.flatMap((v) => (v.metodos || []).map((x) => x.id)));
+  const catalogo = Object.values(window.PESOS.metodos).filter((x) => usados.has(x.id));
+  if (df.empresa && !todas.some((v) => v.empresaId === df.empresa)) df.empresa = "";
+  const cuenta = (e) => filtradas(false).filter((v) => !e || (v.puntaje != null && estadoDe(v.puntaje) === e)).length;
+  const ESTADOS = [["", "Todos"], ["alto", "Excelente"], ["medio", "Regular"], ["crit", "Crítico"]], COLOR = { alto: "#15803D", medio: "#B45309", crit: "#DC2626" };
+  const tec = m.metodos.reduce((a, x) => [a[0] + x.o, a[1] + x.a], [0, 0]), ope = m.fijos.reduce((a, x) => [a[0] + x.o, a[1] + x.a], [0, 0]);
+  const pTec = pctN(tec[0], tec[1]), pOpe = pctN(ope[0], ope[1]), R = 48, C = 2 * Math.PI * R;
+  const porServicio = m.servicios.map((s) => `${esc(s.s)} ${s.n}`).join(" · ") || "Sin datos";
+  const kp = (ic, color, fondo, titulo, valor, barra, pie) => `<div class="kpi" style="--c:${color};--bg-c:${fondo}"><div class="kpi-ico">${ico(ic)}</div><span>${titulo}</span><b>${valor}</b>${barra == null ? "" : `<div class="bar"><i style="width:${barra}%"></i></div>`}<small>${pie}</small></div>`;
+  $("#main").innerHTML = `
+  <div class="page-head"><div><h1>Dashboard</h1><p class="muted">${vs.length} de ${todas.length} visitas con los filtros actuales</p></div></div>
+  <div class="filtros-mts">
+    <label>Empresa<select id="f-empresa">${opts(unicos(todas.map((v) => v.empresaId)).map((id) => ({ v: id, t: nombreEmp(id) })), df.empresa, "Todas las empresas")}</select></label>
+    <label>Cuadrilla<select id="f-cuadrilla">${opts(unicos(todas.filter((v) => !df.empresa || v.empresaId === df.empresa).map((v) => v.cuadrilla)), df.cuadrilla, "Todas las cuadrillas")}</select></label>
+    <label>Inspector<select id="f-inspector">${opts(unicos(todas.map((v) => v.inspector)), df.inspector, "Todos los inspectores")}</select></label>
+    <label>Sucursal<select id="f-sucursal">${opts(unicos(todas.map((v) => v.sucursal)), df.sucursal, "Todas las sucursales")}</select></label>
+    <label>Método MTS<select id="f-metodo">${opts(catalogo.map((x) => ({ v: x.id, t: x.id + " " + x.nombre })), df.metodo, "Todos los métodos MTS")}</select></label>
+    <label>Servicio<select id="f-servicio">${opts([{ v: "MANT", t: "MANT (Mantenimiento)" }, { v: "PNT", t: "PNT (Pérdidas No Técnicas)" }, { v: "PODA", t: "PODA (Poda)" }], df.servicio, "Todos (MANT, PNT, PODA)")}</select></label>
+    <label>Desde<input id="f-desde" type="date" value="${df.desde}"></label>
+    <label>Hasta<input id="f-hasta" type="date" value="${df.hasta}"></label>
+    <div style="align-self:flex-end;padding-bottom:2px"><button id="f-limpiar" class="btn sm" title="Restablecer filtros">Limpiar</button></div>
+  </div>
+  <div class="hero-row">
+    <div class="hero"><div><small>Cumplimiento global ponderado</small><div class="hero-main">
+      <svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="${R}" fill="none" stroke="#ffffff33" stroke-width="12"/>
+        <circle cx="60" cy="60" r="${R}" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-dasharray="${(((m.global ?? 0) / 100) * C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 60 60)"/></svg>
+      <div><div class="hero-num">${fmtP(m.global)}</div><p>Σ obtenido / Σ asignado</p></div></div></div>
+      <div class="hero-stats"><div><b>${m.n}</b><span>Inspecciones</span></div><div><b>${m.to}</b><span>Puntos obtenidos</span></div><div><b>${m.ta}</b><span>Puntos posibles</span></div></div></div>
+    <div class="kpis">
+      ${kp("file-text", "#1553A3", "#EEF4FC", "Total de inspecciones", m.n, null, porServicio)}
+      ${kp("triangle-alert", "#DC2626", "#FEE2E2", "Visitas críticas", `${m.crit} <em style="font-size:14px;font-style:normal;font-weight:500">(${m.critP}%)</em>`, m.critP, "Cumplimiento inferior al 75%")}
+      ${kp("shield-check", colorDe(pTec), "#EEF4FC", "Métodos MTS (técnico)", fmtP(pTec), pTec ?? 0, `${Math.round(tec[0] * 10) / 10} / ${Math.round(tec[1] * 10) / 10} puntos de los métodos aplicados`)}
+      ${kp("truck", colorDe(pOpe), "#EEF4FC", "Rubros operativos", fmtP(pOpe), pOpe ?? 0, `${Math.round(ope[0] * 10) / 10} / ${Math.round(ope[1] * 10) / 10} puntos (EPP, herramientas, vehículo)`)}
+    </div></div>
+  <div class="grid-2">
+    <div class="card"><div class="card-head"><div><h2>Cumplimiento por Método MTS (10 Métodos)</h2><p class="muted">% Ponderado de puntos obtenidos vs asignados por método técnico</p></div></div><div class="chart-box"><canvas id="ch-metodos" aria-label="Cumplimiento por método MTS"></canvas></div></div>
+    <div class="card"><div class="card-head"><div><h2>Cumplimiento por Empresa Contratista</h2><p class="muted">Desempeño consolidado y volumen de visitas</p></div></div><div class="chart-box"><canvas id="ch-empresas" aria-label="Cumplimiento por empresa"></canvas></div></div>
+  </div>
+  <div class="grid-2">
+    <div class="card"><div class="card-head"><div><h2>Rubros Operativos Fijos</h2><p class="muted">Oficial, Ayudante, Vehículo y Herramientas</p></div></div><div class="chart-box"><canvas id="ch-fijos" aria-label="Cumplimiento por rubro operativo"></canvas></div></div>
+    <div class="card"><div class="card-head"><div><h2>Evolución Temporal del Cumplimiento</h2><p class="muted">Tendencia de % de cumplimiento a lo largo del tiempo</p></div></div><div class="chart-box"><canvas id="ch-evolucion" aria-label="Evolución temporal"></canvas></div></div>
+  </div>
+  <div class="card"><div class="card-head wrap"><div><h2>Inspecciones Registradas</h2><p class="muted">${vs.length} inspecciones coinciden con los filtros</p></div>
+    <div class="chips">${ESTADOS.map(([k, t]) => `<button class="chip" data-estado="${k}" aria-pressed="${df.estado === k}">${k ? `<i style="background:${COLOR[k]}"></i>` : ""}${t} (${cuenta(k)})</button>`).join("")}</div></div>
+    <div id="tabla-dash"></div></div>`;
+  // filtros
+  const mapa = { "f-empresa": "empresa", "f-cuadrilla": "cuadrilla", "f-inspector": "inspector", "f-sucursal": "sucursal", "f-metodo": "metodo", "f-servicio": "servicio", "f-desde": "desde", "f-hasta": "hasta" };
+  Object.entries(mapa).forEach(([id, k]) => $("#" + id).addEventListener("change", (e) => { df[k] = e.target.value; if (k === "empresa") df.cuadrilla = ""; dpag = 1; dashboard(); }));
+  $("#f-limpiar").onclick = () => { df = { ...DF0 }; dpag = 1; dashboard(); };
+  document.querySelectorAll(".chips .chip").forEach((b) => (b.onclick = () => { df.estado = b.dataset.estado; dpag = 1; dashboard(); }));
+  // gráficos (Chart.js)
+  Object.values(graficos).forEach((g) => g.destroy());
+  const grafico = (id, tipo, etiquetas, datos, colores, o = {}) => {
+    const lienzo = $("#" + id); if (!lienzo || !window.Chart) return;
+    const esc100 = { min: 0, max: 100, ticks: { callback: (v) => `${v}%` }, grid: { color: "#E2E8F0" } };
+    const cfg = { type: tipo, data: { labels: etiquetas, datasets: [{ data: datos, backgroundColor: colores, borderColor: tipo === "line" ? "#1553A3" : colores, borderRadius: tipo === "bar" ? 6 : 0, fill: tipo === "line", tension: 0.3, pointRadius: tipo === "line" ? 4 : 0, maxBarThickness: 34 }] },
+      options: { responsive: true, maintainAspectRatio: false, animation: { duration: 250 }, indexAxis: o.h ? "y" : "x",
+        plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => (o.tip ? o.tip(c) : ` ${c.parsed[o.h ? "x" : "y"]}%`) } } },
+        scales: o.h ? { x: esc100, y: { grid: { display: false } } } : { y: esc100, x: { grid: { display: false } } } } };
+    if (tipo === "line") cfg.data.datasets[0].backgroundColor = "rgba(21,83,163,.12)";
+    graficos[id] = new window.Chart(lienzo, cfg);
+  };
+  grafico("ch-metodos", "bar", m.metodos.map((x) => `${x.id} ${x.titulo}`), m.metodos.map((x) => x.p ?? 0), m.metodos.map((x) => colorDe(x.p)), { h: true, tip: (c) => { const x = m.metodos[c.dataIndex]; return x.p == null ? " Sin visitas con este método" : ` ${x.p}% · ${x.n} visitas · ${x.o}/${x.a} pts`; } });
+  grafico("ch-empresas", "bar", m.empresas.map((x) => (x.nombre.length > 26 ? x.nombre.slice(0, 25) + "…" : x.nombre)), m.empresas.map((x) => x.p), m.empresas.map((x) => colorDe(x.p)), { h: true, tip: (c) => ` ${m.empresas[c.dataIndex].p}% · ${m.empresas[c.dataIndex].n} visitas` });
+  grafico("ch-fijos", "bar", m.fijos.map((x) => x.label), m.fijos.map((x) => x.p ?? 0), m.fijos.map((x) => colorDe(x.p)), { tip: (c) => { const x = m.fijos[c.dataIndex]; return x.p == null ? " Sin datos" : ` ${x.p}% · ${x.o}/${x.a} pts`; } });
+  grafico("ch-evolucion", "line", m.evolucion.map((x) => x.periodo), m.evolucion.map((x) => x.p), "#1553A3", { tip: (c) => ` ${m.evolucion[c.dataIndex].p}% · ${m.evolucion[c.dataIndex].n} visitas` });
+  tablaDash(vs);
+}
+
+/* Tabla de inspecciones con orden por columna y paginación; abrir una fila muestra su informe. */
+function tablaDash(vs) {
+  const COLS = [["fecha", "Fecha"], ["sector", "Servicio"], ["empresaId", "Empresa"], ["cuadrilla", "Cuadrilla"], ["inspector", "Inspector"], ["sucursal", "Sucursal"], [null, "Métodos MTS"], ["puntaje", "Cumplimiento"]];
+  const filas = [...vs].sort((a, b) => { const x = a[dorden.col] ?? "", y = b[dorden.col] ?? ""; const r = typeof x === "number" || typeof y === "number" ? (x || 0) - (y || 0) : String(x).localeCompare(String(y)); return dorden.desc ? -r : r; });
+  const paginas = Math.max(1, Math.ceil(filas.length / POR_PAG)); dpag = Math.min(Math.max(1, dpag), paginas);
+  const desde = (dpag - 1) * POR_PAG, vis = filas.slice(desde, desde + POR_PAG), host = $("#tabla-dash");
+  host.innerHTML = `<div class="tabla-wrap"><table><thead><tr>${COLS.map(([c, t]) => `<th data-col="${c || ""}"${c && dorden.col === c ? ` aria-sort="${dorden.desc ? "descending" : "ascending"}"` : ""}${c ? "" : ' style="cursor:default"'}>${t}</th>`).join("")}</tr></thead>
+    <tbody>${vis.length ? vis.map((v) => { const e = v.puntaje == null ? ["na", "No Aplica", "#94A3B8"] : v.puntaje >= 90 ? ["alto", "Excelente", "#15803D"] : v.puntaje >= 75 ? ["medio", "Regular", "#B45309"] : ["crit", "Crítico", "#DC2626"];
+      const tags = (v.metodos || []).map((x, i) => `<span class="mts-tag${i ? " secundario" : ""}" title="${esc(x.id)}">${esc(x.id)}</span>`).join(" ");
+      return `<tr class="${v.historico ? "" : "fila-click"}" data-id="${esc(v.codigo)}"><td>${fmtF(v.fecha)}</td><td>${esc(v.sector)}</td><td>${esc(nombreEmp(v.empresaId))}</td><td>${esc(v.cuadrilla)}</td><td>${esc(v.inspector)}</td><td>${esc(v.sucursal || "—")}</td><td>${tags || "—"}</td>
+        <td><div class="score-cell"><span class="val">${v.puntaje == null ? "—" : v.puntaje.toFixed(1) + "%"} <span class="badge ${e[0]}">${e[1]}</span></span><div class="prog" style="width:90px"><i style="width:${v.puntaje ?? 0}%;background:${e[2]}"></i></div></div></td></tr>`; }).join("")
+      : `<tr><td colspan="8" class="muted" style="text-align:center;padding:28px">No hay visitas que coincidan con los filtros.</td></tr>`}</tbody></table></div>
+    <div class="paginacion"><span class="muted">${filas.length ? `${desde + 1}–${desde + vis.length} de ${filas.length} visitas · página ${dpag}/${paginas}` : "0 visitas"}</span>
+      <div><button class="btn sm" id="p-ant" ${dpag <= 1 ? "disabled" : ""}>Anterior</button><button class="btn sm" id="p-sig" ${dpag >= paginas ? "disabled" : ""}>Siguiente</button></div></div>`;
+  host.querySelector("thead").onclick = (e) => { const th = e.target.closest("th"); if (!th || !th.dataset.col) return; dorden = { col: th.dataset.col, desc: dorden.col === th.dataset.col ? !dorden.desc : true }; dpag = 1; tablaDash(vs); };
+  host.querySelector("tbody").onclick = (e) => { const tr = e.target.closest("tr.fila-click"); if (tr) informe(tr.dataset.id); };
+  $("#p-ant").onclick = () => { dpag--; tablaDash(vs); }; $("#p-sig").onclick = () => { dpag++; tablaDash(vs); };
 }
 
 /* ---------- Importar histórico (Excel) ----------
@@ -324,7 +453,8 @@ function confirmarImp(i) {
   p.res.visitas.filter((v) => !yaEsta(v)).forEach((v) => {
     const id = idEmp(v.empresa); if (!EMPRESAS[id]) EMPRESAS[id] = v.empresa;
     const P = v.puntajes;
-    visitas.push({ codigo: v.id, empresaId: id, empresa: v.empresa, distri: null, sector: v.servicio, cuadrilla: v.cuadrilla, fecha: v.fecha, inspector: v.inspector,
+    visitas.push({ codigo: v.id, empresaId: id, empresa: v.empresa, sucursal: v.sucursal, puntos: [P.total.obtenido, P.total.asignado],
+      metodos: [P.puntaje1, P.puntaje2, P.puntaje3, P.puntaje4].map((p, i) => (v.metodos[i] && !p.vacio ? { id: v.metodos[i].codigo, o: p.obtenido, a: p.asignado } : null)).filter(Boolean), sector: v.servicio, cuadrilla: v.cuadrilla, fecha: v.fecha, inspector: v.inspector,
       puntaje: P.total.vacio ? null : P.total.porc, estado: "enviada", historico: true, urlDoc: v.url_documento || "",
       bloques: { met: sumaP([P.puntaje1, P.puntaje2, P.puntaje3, P.puntaje4]), of: sumaP([P.puntajeoficial]), ay: sumaP([P.puntajeayudante]), her: sumaP([P.puntajeherramientas]), veh: sumaP([P.puntajevehiculo]) } });
     n++;
@@ -399,7 +529,7 @@ const A = {
   quitarImp(i) { pend.splice(+i, 1); importar(); },
   confirmarImp(i) { confirmarImp(+i); },
   borrarHist() { if (confirm("¿Borrar todas las visitas importadas del histórico?")) { visitas = visitas.filter((v) => !v.historico); guardar(); importar(); } },
-  limpiarDash() { df = { sector: "", distri: "", empresa: "", desde: "", hasta: "" }; dashboard(); },
+  limpiarInicio() { inf = { distri: "", zona: "", sucursal: "" }; inicio(); },
 };
 document.addEventListener("click", (e) => {
   const b = e.target.closest("[data-act]");
@@ -413,7 +543,7 @@ window.addEventListener("message", (e) => {
   const d = e.data; if (!d || d.tipo !== "visita-enviada" || !U) return;
   const x = d.visita; if (visitas.some((v) => v.codigo === x.codigo)) return;
   const r = x.datos ? Informe.render(conLogo(x.datos), window.PESOS) : null;
-  visitas.push({ distri: DISTRI_DE[x.empresaId], bloques: r ? r.bloques : null, codigo: x.codigo, empresaId: x.empresaId, empresa: x.empresa, sector: x.sector, cuadrilla: x.cuadrilla, fecha: x.fecha, inspector: x.inspector, puntaje: r ? r.total : null, estado: "enviada", datos: x.datos });
+  visitas.push({ sucursal: x.datos ? x.datos.sucursal : "", bloques: r ? r.bloques : null, metodos: r ? r.porMetodo : [], puntos: r ? r.puntos : null, codigo: x.codigo, empresaId: x.empresaId, empresa: x.empresa, sector: x.sector, cuadrilla: x.cuadrilla, fecha: x.fecha, inspector: x.inspector, puntaje: r ? r.total : null, estado: "enviada", datos: x.datos });
   guardar();
   if (vista === "visitas" || vista === "inicio" || vista === "dashboard") sistema();
 });

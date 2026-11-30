@@ -176,7 +176,7 @@ ${(V.fotos || []).length ? `<div class="fotos">${V.fotos.map((f, i) => `<figure>
 
 <div class="noti"><b>Se notificó a:</b> ${V.destinatarios.join(" · ")}<br>${e(V.nota || "")}</div>
 </body></html>`;
-  return { html, total, nivel: niv, puntos: [totO, totA], bloques: acum };
+  return { html, total, nivel: niv, puntos: [totO, totA], bloques: acum, porMetodo: evalMetodos.map((m) => ({ id: m.id, o: m.s.o, a: m.s.a })) };
 }
 return { render };
 });
