@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InspectIA · Manual de marca</title>
+<style>
+  :root{
+    --azul:#082549; --naranja:#F65F1D; --blanco:#fff;
+    --gris:#F3F5F8; --linea:#DDE3EC; --texto:#082549; --suave:#4A5B73;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Inter,Arial,Helvetica,sans-serif;color:var(--texto);background:#fff;line-height:1.55}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 28px}
+  header.portada{background:var(--azul);color:#fff;padding:90px 0 80px}
+  header.portada .wrap{display:flex;flex-direction:column;gap:28px}
+  header.portada svg{width:min(420px,80%);height:auto}
+  header.portada p{margin:0;font-size:1.1rem;color:#C9D6E8;max-width:560px}
+  header.portada .tag{display:inline-block;border-top:4px solid var(--naranja);padding-top:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem;color:#fff;width:max-content}
+  nav{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--linea);z-index:5}
+  nav .wrap{display:flex;gap:20px;overflow-x:auto;padding-top:12px;padding-bottom:12px}
+  nav a{color:var(--azul);text-decoration:none;font-size:.9rem;font-weight:600;white-space:nowrap}
+  nav a:hover{color:var(--naranja)}
+  section{padding:56px 0;border-bottom:1px solid var(--linea)}
+  .num{color:var(--naranja);font-weight:700;font-size:.85rem;letter-spacing:.1em}
+  h2{font-size:1.9rem;margin:4px 0 12px}
+  h3{font-size:1.1rem;margin:28px 0 8px}
+  p{margin:0 0 12px;color:var(--suave);max-width:720px}
+  .grid{display:grid;gap:18px}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+  .card{border:1px solid var(--linea);border-radius:14px;overflow:hidden;background:#fff}
+  .card .vista{display:flex;align-items:center;justify-content:center;padding:34px 20px;min-height:150px}
+  .card .vista svg{max-width:100%;height:auto}
+  .card .pie{padding:12px 16px;border-top:1px solid var(--linea);font-size:.88rem;color:var(--suave)}
+  .card .pie b{color:var(--azul);display:block}
+  .bg-azul{background:var(--azul)} .bg-naranja{background:var(--naranja)} .bg-gris{background:var(--gris)} .bg-blanco{background:#fff}
+  .bg-negro{background:#111}
+  /* colores */
+  .color{border-radius:14px;overflow:hidden;border:1px solid var(--linea)}
+  .color .muestra{height:150px;padding:16px;display:flex;align-items:flex-end;font-weight:700;font-size:1.15rem}
+  .color dl{margin:0;padding:14px 16px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:.88rem}
+  .color dt{color:var(--suave)} .color dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+  .tintas{display:grid;grid-template-columns:repeat(6,1fr);border-radius:12px;overflow:hidden;border:1px solid var(--linea);margin-top:10px}
+  .tintas div{height:70px;padding:8px;font-size:.72rem;font-weight:600;display:flex;align-items:flex-end}
+  table{border-collapse:collapse;width:100%;font-size:.9rem;margin-top:8px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--linea)}
+  th{color:var(--suave);font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em}
+  .ok{color:#0B7A3B;font-weight:700} .no{color:#B42318;font-weight:700}
+  .tip{font-size:2.6rem;line-height:1.1;font-weight:700}
+  .tip small{display:block;font-size:.85rem;font-weight:400;color:var(--suave);margin-top:6px}
+  .nopermitido .vista{position:relative}
+  .nopermitido .vista::after{content:"✕";position:absolute;top:10px;right:14px;color:#B42318;font-size:1.3rem;font-weight:700}
+  .espacio{position:relative;display:inline-block;padding:38px;background:repeating-linear-gradient(45deg,#FDE9DF,#FDE9DF 6px,#fff 6px,#fff 12px);border:1px dashed var(--naranja)}
+  .espacio svg{display:block;background:#fff}
+  footer{padding:40px 0;color:var(--suave);font-size:.85rem}
+  @media print{nav{display:none} section{break-inside:avoid} header.portada{-webkit-print-color-adjust:exact;print-color-adjust:exact} *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+
+<!-- Símbolos reutilizables del logo -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Símbolo: recuadro + lupa con tilde. Variables: --c-caja, --c-lupa, --c-tilde -->
+    <symbol id="simbolo" viewBox="0 0 64 76">
+      <rect x="2" y="8" width="60" height="60" rx="14" style="fill:var(--c-caja,#082549)"/>
+      <circle cx="30" cy="36" r="14" fill="none" style="stroke:var(--c-lupa,#fff)" stroke-width="5"/>
+      <path d="M24 36l5 5 9-10" fill="none" style="stroke:var(--c-tilde,#F65F1D)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M40.5 46.5L50 56" style="stroke:var(--c-lupa,#fff)" stroke-width="5.5" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="portada">
+  <div class="wrap">
+    <span class="tag">Manual de marca · Versión 1.0</span>
+    <svg viewBox="0 0 260 76" role="img" aria-label="InspectIA">
+      <rect x="2" y="8" width="60" height="60" rx="14" fill="#fff"/>
+      <circle cx="30" cy="36" r="14" fill="none" stroke="#082549" stroke-width="5"/>
+      <path d="M24 36l5 5 9-10" fill="none" stroke="#F65F1D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M40.5 46.5L50 56" stroke="#082549" stroke-width="5.5" stroke-linecap="round"/>
+      <text x="74" y="50" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="38" font-weight="700" fill="#fff">Inspect<tspan fill="#F65F1D">IA</tspan></text>
+    </svg>
+    <p>Guía para usar el logo, los colores y la tipografía de InspectIA de forma consistente en el sistema, los informes y los materiales comerciales.</p>
+  </div>
+</header>
+
+<nav><div class="wrap">
+  <a href="#logo">1 · Logo</a><a href="#construccion">2 · Construcción</a><a href="#versiones">3 · Versiones</a>
+  <a href="#color">4 · Color</a><a href="#tipografia">5 · Tipografía</a><a href="#usos">6 · Usos incorrectos</a><a href="#aplicaciones">7 · Aplicaciones</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="logo">
+  <span class="num">01</span>
+  <h2>El logo</h2>
+  <p>El logo une un <b>símbolo</b> (una lupa dentro de un recuadro, con un tilde de verificación) y el <b>nombre</b> escrito en una sola palabra: «Inspect» en azul y «IA» en naranja. Cuenta lo que hace el sistema: inspeccionar y dejar constancia de que se cumplió.</p>
+  <div class="card" style="margin-top:20px">
+    <div class="vista bg-blanco" style="padding:60px 20px">
+      <svg viewBox="0 0 260 76" width="420" role="img" aria-label="InspectIA">
+        <rect x="2" y="8" width="60" height="60" rx="14" fill="#082549"/>
+        <circle cx="30" cy="36" r="14" fill="none" stroke="#fff" stroke-width="5"/>
+        <path d="M24 36l5 5 9-10" fill="none" stroke="#F65F1D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M40.5 46.5L50 56" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/>
+        <text x="74" y="50" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="38" font-weight="700" fill="#082549">Inspect<tspan fill="#F65F1D">IA</tspan></text>
+      </svg>
+    </div>
+    <div class="pie"><b>Logo principal (horizontal, a color)</b>Archivo: <code>prototipo/logo-inspectia.svg</code>. Es la versión por defecto sobre fondo blanco o claro.</div>
+  </div>
+  <h3>Un solo azul</h3>
+  <p>El recuadro del símbolo y las letras usan <b>exactamente el mismo azul</b> (<code>#082549</code>). No se usan dos azules distintos en el logo.</p>
+</section>
+
+<section id="construccion">
+  <span class="num">02</span>
+  <h2>Construcción, espacio y tamaño mínimo</h2>
+  <div class="grid g2">
+    <div>
+      <h3 style="margin-top:0">Espacio de respeto</h3>
+      <p>Dejar alrededor del logo un margen libre igual a la <b>altura del círculo de la lupa</b> (aprox. la mitad de la altura del recuadro). Dentro de esa zona no va texto, bordes ni imágenes.</p>
+      <div class="espacio">
+        <svg viewBox="0 0 260 76" width="300" role="img" aria-label="InspectIA con espacio de respeto">
+          <rect x="2" y="8" width="60" height="60" rx="14" fill="#082549"/>
+          <circle cx="30" cy="36" r="14" fill="none" stroke="#fff" stroke-width="5"/>
+          <path d="M24 36l5 5 9-10" fill="none" stroke="#F65F1D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M40.5 46.5L50 56" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/>
+          <text x="74" y="50" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="38" font-weight="700" fill="#082549">Inspect<tspan fill="#F65F1D">IA</tspan></text>
+        </svg>
+      </div>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Tamaño mínimo</h3>
+      <p>Por debajo de estos tamaños el tilde y el trazo de la lupa dejan de leerse.</p>
+      <table>
+        <tr><th>Versión</th><th>Pantalla</th><th>Impreso</th></tr>
+        <tr><td>Logo completo</td><td>110 px de ancho</td><td>30 mm</td></tr>
+        <tr><td>Solo símbolo</td><td>24 px</td><td>8 mm</td></tr>
+      </table>
+      <div style="display:flex;gap:28px;align-items:flex-end;margin-top:22px">
+        <svg viewBox="0 0 260 76" width="110" role="img" aria-label="Tamaño mínimo del logo">
+          <rect x="2" y="8" width="60" height="60" rx="14" fill="#082549"/>
+          <circle cx="30" cy="36" r="14" fill="none" stroke="#fff" stroke-width="5"/>
+          <path d="M24 36l5 5 9-10" fill="none" stroke="#F65F1D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M40.5 46.5L50 56" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/>
+          <text x="74" y="50" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="38" font-weight="700" fill="#082549">Inspect<tspan fill="#F65F1D">IA</tspan></text>
+        </svg>
+        <svg width="24" height="28" role="img" aria-label="Símbolo mínimo"><use href="#simbolo"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="versiones">
+  <span class="num">03</span>
+  <h2>Versiones</h2>
+  <p>Elegir siempre la versión que mejor contraste tenga con el fondo.</p>
+  <div class="grid g3" style="margin-top:20px">
+
+    <div class="card"><div class="vista bg-blanco">
+      <svg viewBox="0 0 260 76" width="200"><rect x="2" y="8" width="60" height="60" rx="14" fill="#082549"/><circle cx="30" cy="36" r="14" fill="none" stroke="#fff" stroke-width="5"/><path d="M24 36l5 5 9-10" fill="none" stroke="#F65F1D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M40.5 46.5L50 56" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/><text x="74" y="50" font-family="Segoe UI, Arial, sans-serif" font-size="38" font-weight="700" fill="#082549">Inspect<tspan fill="#F65F1D">IA</tspan></text></svg>
+    </div><div class="pie"><b>A color · fondo claro</b>Versión principal.</div></div>
+
+    <div class="card"><div class="vista bg-azul">
+      <svg viewBox="0 0 260 76" width="200"><rect x="2" y="8" width="60" height="60" rx="14" fill="#fff"/><circle cx="30" cy="36" r="14" fill="none" stroke="#082549" stroke-width="5"/><path d="M24 36l5 5 9-10" fill="none" stroke="#F65F1D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M40.5 46.5L50 56" stroke="#082549" stroke-width="5.5" stroke-linecap="round"/><text x="74" y="50" font-family="Segoe UI, Arial, sans-serif" font-size="38" font-weight="700" fill="#fff">Inspect<tspan fill="#F65F1D">IA</tspan></text></svg>
+    </div><div class="pie"><b>Negativo · fondo azul</b>Recuadro y letras en blanco.</div></div>
+
+    <div class="card"><div class="vista bg-naranja">
+      <svg viewBox="0 0 260 76" width="200"><rect x="2" y="8" width="60" height="60" rx="14" fill="#082549"/><circle cx="30" cy="36" r="14" fill="none" stroke="#fff" stroke-width="5"/><path d="M24 36l5 5 9-10" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M40.5 46.5L50 56" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/><text x="74" y="50" font-family="Segoe UI, Arial, sans-serif" font-size="38" font-weight="700" fill="#082549">Inspect<tspan fill="#fff">IA</tspan></text></svg>
+    </div><div class="pie"><b>Sobre naranja</b>El naranja se reemplaza por blanco para que se lea.</div></div>
+
+    <div class="card"><div class="vista bg-gris">
+      <svg width="84" height="100" role="img" aria-label="Símbolo"><use href="#simbolo"/></svg>
+    </div><div class="pie"><b>Solo símbolo</b>Para íconos, favicon, avatar y espacios cuadrados.</div></div>
+
+    <div class="card"><div class="vista bg-blanco">
+      <svg viewBox="0 0 260 76" width="200"><rect x="2" y="8" width="60" height="60" rx="14" fill="#000"/><circle cx="30" cy="36" r="14" fill="none" stroke="#fff" stroke-width="5"/><path d="M24 36l5 5 9-10" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M40.5 46.5L50 56" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/><text x="74" y="50" font-family="Segoe UI, Arial, sans-serif" font-size="38" font-weight="700" fill="#000">InspectIA</text></svg>
+    </div><div class="pie"><b>Una tinta · negro</b>Fax, sellos, fotocopias y documentos en blanco y negro.</div></div>
+
+    <div class="card"><div class="vista bg-negro">
+      <svg viewBox="0 0 260 76" width="200"><rect x="2" y="8" width="60" height="60" rx="14" fill="#fff"/><circle cx="30" cy="36" r="14" fill="none" stroke="#111" stroke-width="5"/><path d="M24 36l5 5 9-10" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M40.5 46.5L50 56" stroke="#111" stroke-width="5.5" stroke-linecap="round"/><text x="74" y="50" font-family="Segoe UI, Arial, sans-serif" font-size="38" font-weight="700" fill="#fff">InspectIA</text></svg>
+    </div><div class="pie"><b>Una tinta · blanco</b>Sobre fondos oscuros o fotografías.</div></div>
+
+  </div>
+</section>
+
+<section id="color">
+  <span class="num">04</span>
+  <h2>Color</h2>
+  <p>La marca se apoya en dos colores: un <b>azul profundo</b> que da seriedad y se usa en textos, recuadros y fondos, y un <b>naranja</b> que llama la atención y se reserva para lo que importa (el tilde, «IA», botones y alertas). Regla práctica: <b>80 % azul y blanco, 20 % naranja</b>.</p>
+  <div class="grid g2" style="margin-top:20px">
+    <div class="color">
+      <div class="muestra" style="background:#082549;color:#fff">Azul InspectIA</div>
+      <dl>
+        <dt>HEX</dt><dd>#082549</dd>
+        <dt>RGB</dt><dd>8 · 37 · 73</dd>
+        <dt>CMYK (aprox.)</dt><dd>89 · 49 · 0 · 71</dd>
+        <dt>Uso</dt><dd>Recuadro del símbolo, letras, textos, fondos de encabezado</dd>
+      </dl>
+    </div>
+    <div class="color">
+      <div class="muestra" style="background:#F65F1D;color:#fff">Naranja InspectIA</div>
+      <dl>
+        <dt>HEX</dt><dd>#F65F1D</dd>
+        <dt>RGB</dt><dd>246 · 95 · 29</dd>
+        <dt>CMYK (aprox.)</dt><dd>0 · 61 · 88 · 4</dd>
+        <dt>Uso</dt><dd>Tilde, «IA», botones principales, resaltados, alertas</dd>
+      </dl>
+    </div>
+  </div>
+
+  <h3>Tintas del azul</h3>
+  <p>Para fondos suaves, bordes y gráficos. Son el mismo azul mezclado con blanco; no se inventan otros azules.</p>
+  <div class="tintas" id="tintas-azul"></div>
+
+  <h3>Tintas del naranja</h3>
+  <div class="tintas" id="tintas-naranja"></div>
+
+  <h3>Neutros de apoyo</h3>
+  <div class="tintas" style="grid-template-columns:repeat(4,1fr)">
+    <div style="background:#fff;color:#082549">Blanco #FFFFFF</div>
+    <div style="background:#F3F5F8;color:#082549">Gris claro #F3F5F8</div>
+    <div style="background:#DDE3EC;color:#082549">Línea #DDE3EC</div>
+    <div style="background:#4A5B73;color:#fff">Texto suave #4A5B73</div>
+  </div>
+
+  <h3>Contraste y legibilidad</h3>
+  <table>
+    <tr><th>Combinación</th><th>Contraste</th><th>Texto normal</th><th>Texto grande / íconos</th></tr>
+    <tr><td>Azul sobre blanco</td><td>15,3 : 1</td><td class="ok">Sí</td><td class="ok">Sí</td></tr>
+    <tr><td>Naranja sobre azul</td><td>4,8 : 1</td><td class="ok">Sí</td><td class="ok">Sí</td></tr>
+    <tr><td>Naranja sobre blanco</td><td>3,2 : 1</td><td class="no">No</td><td class="ok">Sí (desde 24 px o 18 px en negrita)</td></tr>
+    <tr><td>Blanco sobre naranja</td><td>3,2 : 1</td><td class="no">No</td><td class="ok">Sí (botones con texto grande en negrita)</td></tr>
+  </table>
+  <p style="margin-top:12px">Consecuencia: <b>no escribir párrafos ni texto chico en naranja sobre blanco</b>. Para texto naranja pequeño sobre claro se puede usar un naranja más oscuro, <code>#C2410C</code> (5,2 : 1), solo en el sistema y no en el logo.</p>
+</section>
+
+<section id="tipografia">
+  <span class="num">05</span>
+  <h2>Tipografía</h2>
+  <p>El nombre del logo está dibujado con <b>Segoe UI Bold</b>. Para el resto de los textos se usa la misma familia (con Inter y Arial como alternativas) para que todo se vea de una pieza.</p>
+  <div class="grid g2" style="margin-top:20px">
+    <div class="card"><div class="vista bg-blanco" style="flex-direction:column;align-items:flex-start">
+      <div class="tip">Aa <span style="color:#F65F1D">Bb</span> 123<small>Segoe UI · Títulos en Bold (700)</small></div>
+    </div></div>
+    <div class="card"><div class="vista bg-blanco" style="flex-direction:column;align-items:flex-start">
+      <div class="tip" style="font-weight:400">Aa Bb 123<small>Segoe UI · Textos en Regular (400); énfasis en Semibold (600)</small></div>
+    </div></div>
+  </div>
+  <table>
+    <tr><th>Elemento</th><th>Tamaño</th><th>Peso</th><th>Color</th></tr>
+    <tr><td>Título de página</td><td>28–32 px</td><td>Bold</td><td>Azul</td></tr>
+    <tr><td>Subtítulo</td><td>18–20 px</td><td>Semibold</td><td>Azul</td></tr>
+    <tr><td>Texto</td><td>14–16 px</td><td>Regular</td><td>Azul o texto suave</td></tr>
+    <tr><td>Etiqueta / nota</td><td>12–13 px</td><td>Semibold</td><td>Texto suave</td></tr>
+  </table>
+</section>
+
+<section id="usos">
+  <span class="num">06</span>
+  <h2>Usos incorrectos</h2>
+  <p>El logo no se rehace ni se «adapta». Estos son los errores más comunes.</p>
+  <div class="grid g3" style="margin-top:20px">
+
+    <div class="card nopermitido"><div class="vista bg-blanco">
+      <svg viewBox="0 0 260 76" width="200" style="transform:scaleX(1.4)"><rect x="2" y="8" width="60" height="60" rx="14" fill="#082549"/><circle cx="30" cy="36" r="14" fill="none" stroke="#fff" stroke-width="5"/><path d="M24 36l5 5 9-10" fill="none" stroke="#F65F1D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M40.5 46.5L50 56" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/><text x="74" y="50" font-family="Segoe UI, Arial, sans-serif" font-size="38" font-weight="700" fill="#082549">Inspect<tspan fill="#F65F1D">IA</tspan></text></svg>
+    </div><div class="pie"><b>No deformar</b>Estirar o aplastar el logo.</div></div>
+
+    <div class="card nopermitido"><div class="vista bg-blanco">
+      <svg viewBox="0 0 260 76" width="200"><rect x="2" y="8" width="60" height="60" rx="14" fill="#1553A3"/><circle cx="30" cy="36" r="14" fill="none" stroke="#fff" stroke-width="5"/><path d="M24 36l5 5 9-10" fill="none" stroke="#F65F1D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M40.5 46.5L50 56" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/><text x="74" y="50" font-family="Segoe UI, Arial, sans-serif" font-size="38" font-weight="700" fill="#082549">Inspect<tspan fill="#F65F1D">IA</tspan></text></svg>
+    </div><div class="pie"><b>No usar dos azules</b>El recuadro y las letras llevan el mismo azul.</div></div>
+
+    <div class="card nopermitido"><div class="vista bg-blanco">
+      <svg viewBox="0 0 260 76" width="200"><rect x="2" y="8" width="60" height="60" rx="14" fill="#F65F1D"/><circle cx="30" cy="36" r="14" fill="none" stroke="#fff" stroke-width="5"/><path d="M24 36l5 5 9-10" fill="none" stroke="#082549" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M40.5 46.5L50 56" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/><text x="74" y="50" font-family="Segoe UI, Arial, sans-serif" font-size="38" font-weight="700" fill="#F65F1D">Inspect<tspan fill="#082549">IA</tspan></text></svg>
+    </div><div class="pie"><b>No invertir los colores</b>El azul es la base y el naranja el acento.</div></div>
+
+    <div class="card nopermitido"><div class="vista bg-azul">
+      <svg viewBox="0 0 260 76" width="200"><rect x="2" y="8" width="60" height="60" rx="14" fill="#082549"/><circle cx="30" cy="36" r="14" fill="none" stroke="#fff" stroke-width="5"/><path d="M24 36l5 5 9-10" fill="none" stroke="#F65F1D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M40.5 46.5L50 56" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/><text x="74" y="50" font-family="Segoe UI, Arial, sans-serif" font-size="38" font-weight="700" fill="#082549">Inspect<tspan fill="#F65F1D">IA</tspan></text></svg>
+    </div><div class="pie"><b>No sobre fondo azul</b>Se pierde. Usar la versión negativa.</div></div>
+
+    <div class="card nopermitido"><div class="vista bg-blanco">
+      <svg viewBox="0 0 260 76" width="200" style="transform:rotate(-8deg);filter:drop-shadow(3px 4px 3px rgba(0,0,0,.4))"><rect x="2" y="8" width="60" height="60" rx="14" fill="#082549"/><circle cx="30" cy="36" r="14" fill="none" stroke="#fff" stroke-width="5"/><path d="M24 36l5 5 9-10" fill="none" stroke="#F65F1D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M40.5 46.5L50 56" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/><text x="74" y="50" font-family="Segoe UI, Arial, sans-serif" font-size="38" font-weight="700" fill="#082549">Inspect<tspan fill="#F65F1D">IA</tspan></text></svg>
+    </div><div class="pie"><b>No girar ni agregar sombras</b>Tampoco efectos, brillos o degradados.</div></div>
+
+    <div class="card nopermitido"><div class="vista bg-blanco">
+      <svg viewBox="0 0 260 76" width="200"><rect x="2" y="8" width="60" height="60" rx="14" fill="#082549"/><circle cx="30" cy="36" r="14" fill="none" stroke="#fff" stroke-width="5"/><path d="M24 36l5 5 9-10" fill="none" stroke="#F65F1D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M40.5 46.5L50 56" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/><text x="74" y="50" font-family="Georgia, serif" font-size="38" font-style="italic" fill="#082549">Inspect<tspan fill="#F65F1D">IA</tspan></text></svg>
+    </div><div class="pie"><b>No cambiar la letra</b>El nombre es siempre Segoe UI Bold.</div></div>
+
+  </div>
+</section>
+
+<section id="aplicaciones">
+  <span class="num">07</span>
+  <h2>Aplicaciones</h2>
+  <p>Ejemplos de cómo se ve la marca en el sistema.</p>
+  <div class="grid g2" style="margin-top:20px">
+
+    <div class="card">
+      <div style="background:#082549;padding:14px 18px;display:flex;align-items:center;justify-content:space-between">
+        <svg viewBox="0 0 260 76" width="130"><rect x="2" y="8" width="60" height="60" rx="14" fill="#fff"/><circle cx="30" cy="36" r="14" fill="none" stroke="#082549" stroke-width="5"/><path d="M24 36l5 5 9-10" fill="none" stroke="#F65F1D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M40.5 46.5L50 56" stroke="#082549" stroke-width="5.5" stroke-linecap="round"/><text x="74" y="50" font-family="Segoe UI, Arial, sans-serif" font-size="38" font-weight="700" fill="#fff">Inspect<tspan fill="#F65F1D">IA</tspan></text></svg>
+        <span style="color:#C9D6E8;font-size:.85rem">Panel · Visitas · Informes</span>
+      </div>
+      <div style="padding:22px 18px;background:#F3F5F8">
+        <div style="font-weight:700;font-size:1.2rem;color:#082549">Visitas de la semana</div>
+        <div style="color:#4A5B73;font-size:.9rem;margin-bottom:14px">8 de 10 realizadas</div>
+        <span style="display:inline-block;background:#F65F1D;color:#fff;font-weight:700;padding:10px 18px;border-radius:10px;font-size:1rem">Nueva visita</span>
+        <span style="display:inline-block;border:2px solid #082549;color:#082549;font-weight:600;padding:8px 16px;border-radius:10px;margin-left:8px;font-size:.95rem">Ver informes</span>
+      </div>
+      <div class="pie"><b>Encabezado del sistema</b>Barra azul, logo en negativo, botón principal en naranja.</div>
+    </div>
+
+    <div class="card">
+      <div style="padding:22px 22px 8px;background:#fff">
+        <svg viewBox="0 0 260 76" width="150"><rect x="2" y="8" width="60" height="60" rx="14" fill="#082549"/><circle cx="30" cy="36" r="14" fill="none" stroke="#fff" stroke-width="5"/><path d="M24 36l5 5 9-10" fill="none" stroke="#F65F1D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M40.5 46.5L50 56" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/><text x="74" y="50" font-family="Segoe UI, Arial, sans-serif" font-size="38" font-weight="700" fill="#082549">Inspect<tspan fill="#F65F1D">IA</tspan></text></svg>
+        <div style="height:4px;background:#F65F1D;width:56px;margin:10px 0 14px"></div>
+        <div style="font-weight:700;font-size:1.15rem;color:#082549">Informe de visita de campo</div>
+        <div style="color:#4A5B73;font-size:.88rem">Código VC… · Fecha · Empresa</div>
+        <div style="margin:14px 0 18px;display:flex;gap:10px">
+          <div style="flex:1;border-radius:10px;background:#082549;color:#fff;padding:10px 12px"><div style="font-size:.72rem;color:#C9D6E8">Cumplimiento</div><div style="font-size:1.5rem;font-weight:700">92 %</div></div>
+          <div style="flex:1;border-radius:10px;background:#FDE9DF;color:#082549;padding:10px 12px;border-left:4px solid #F65F1D"><div style="font-size:.72rem;color:#4A5B73">Desvíos</div><div style="font-size:1.5rem;font-weight:700">2</div></div>
+        </div>
+      </div>
+      <div class="pie"><b>Informe PDF</b>Logo a color sobre blanco, filete naranja y cifras en tarjetas azules.</div>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<footer><div class="wrap">InspectIA · Manual de marca v1.0 · Los archivos del logo están en <code>prototipo/logo-inspectia.svg</code> y <code>prototipo/informe/logo-inspectia.svg</code>.</div></footer>
+
+<script>
+  // Genera las tintas mezclando el color base con blanco.
+  function mezcla(hex, p){
+    const n = [1,3,5].map(i => parseInt(hex.slice(i,i+2),16));
+    return '#' + n.map(v => Math.round(v*p + 255*(1-p)).toString(16).padStart(2,'0')).join('').toUpperCase();
+  }
+  function tintas(id, base){
+    const el = document.getElementById(id);
+    [1,.8,.6,.4,.2,.1].forEach(p => {
+      const c = p === 1 ? base : mezcla(base, p);
+      const d = document.createElement('div');
+      d.style.background = c;
+      d.style.color = p >= .6 ? '#fff' : '#082549';
+      d.textContent = Math.round(p*100) + '% · ' + c;
+      el.appendChild(d);
+    });
+  }
+  tintas('tintas-azul', '#082549');
+  tintas('tintas-naranja', '#F65F1D');
+</script>
+</body>
+</html>
