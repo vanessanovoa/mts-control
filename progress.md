@@ -42,6 +42,15 @@ El sistema se rediseña por completo. Las fases de arriba corresponden al MVP an
 
 ## Log Cronológico de Avances
 
+### 2026-11-30 — Sucursales de la empresa y de DESA en la maqueta
+- **Alta de empresa:** el paso «Sucursales» carga las sucursales de la empresa y, para cada una, la distribuidora, la sucursal/localidad y la zona de DESA.
+- **Formulario de campo:** el inspector elige solo la sucursal de la empresa; la distribuidora, la sucursal/localidad de DESA y la zona aparecen solas. El informe muestra los cuatro datos. El dashboard filtra por la sucursal de la empresa; el Inicio de DESA, por distribuidora, zona y sucursal/localidad de DESA.
+
+### 2026-11-30 — Borrador de la base de datos
+- Se armó el borrador de **cómo sería la base de todo el sistema**: `Base de datos.md` (explicación, diagrama, reglas, permisos, orden de construcción y puntos a decidir) y `base-de-datos.sql` (PostgreSQL, 9 etapas). Es una propuesta: **no está aprobada, no se ejecutó ni se le pasó un verificador de sintaxis**.
+- Decidido: **Vercel (aplicación) con Supabase (base, ingreso y archivos)**; dos tipos de sucursal (la de DESA, con distribuidora y zona, y las propias de cada empresa; la visita guarda ambas) el inspector elige solo la sucursal de la empresa que inspecciona y la sucursal/localidad de DESA, la zona y la distribuidora salen del alta de la empresa; los usuarios de más los autoriza el administrador; histórico solo con puntajes (se retoma luego); fotos y firma en almacenamiento privado; dos correos para una persona en dos empresas; sucursales comunes de DESA **y** propias de cada empresa; PostgreSQL, evaluando Vercel (aplicación) con Supabase (base, ingreso y archivos).
+- Pendiente de decisión: región y plan de Supabase y de Vercel, criterio de criticidad (**en espera**), visitas anuladas (**sin definir**).
+
 ### 2026-11-30 — Inicio (Grupo DESA) distinto del Dashboard, y roles de la maqueta
 - **Inicio = vista del Grupo DESA:** filtros en cascada distribuidora → zona → sucursal; índice de campo (provisorio), contratistas, requieren atención, hallazgos (sin criticidad todavía), cumplimiento por distribuidora/zona/sucursal, ranking (mínimo 4 visitas), cobertura por sucursal y avance semanal por inspector contra el objetivo de 10 (provisorio).
 - **Dashboard = el del sistema anterior:** los 8 filtros (empresa, cuadrilla, inspector, sucursal, método MTS, servicio, desde, hasta), cumplimiento global ponderado, 4 indicadores, 4 gráficos (Chart.js), chips de estado y tabla con orden y paginación; la fila abre el informe. Semáforo de la maqueta: 90 % / 75 % (el sistema anterior usaba 90 % / 80 %).

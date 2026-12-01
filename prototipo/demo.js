@@ -15,7 +15,10 @@ window.DEMO = {
       nombre: "Empresa Demo Norte S.R.L.",
       cuit: "30-00000001-1",
       codigo: "DNOR", ultimo: { MANT: 5, PNT: 2, PODA: 0 },
-      sucursales: ["Sucursal Centro", "Sucursal Costa", "Sucursal Valle"],
+      sucursalesEmpresa: [ /* las sucursales de la empresa; cada una indica a qué sucursal/localidad y zona de DESA corresponde (se carga en el alta) */
+        { nombre: "Base Norte", distri: "EDEN", sucursalDesa: "Sucursal Norte", zona: "Zona A" }, { nombre: "Base Centro", distri: "EDEN", sucursalDesa: "Sucursal Centro", zona: "Zona A" },
+        { nombre: "Base Este", distri: "EDEN", sucursalDesa: "Sucursal Este", zona: "Zona B" }, { nombre: "Base Costa", distri: "EDEA", sucursalDesa: "Sucursal Costa", zona: "Zona C" },
+        { nombre: "Base Sierras", distri: "EDEA", sucursalDesa: "Sucursal Sierras", zona: "Zona C" } ],
       personas: [
         { id: "a1", nombre: "Juan Pérez", dni: "10000001", cargo: "Oficial", estado: "validado" },
         { id: "a2", nombre: "Carlos Romero", dni: "10000002", cargo: "Oficial", estado: "validado" },
@@ -36,7 +39,9 @@ window.DEMO = {
       nombre: "Empresa Demo Sur S.A.",
       cuit: "30-00000002-2",
       codigo: "DSUR", ultimo: { MANT: 4, PNT: 0, PODA: 2 },
-      sucursales: ["Sucursal Puerto", "Sucursal Sierras"],
+      sucursalesEmpresa: [
+        { nombre: "Base Puerto", distri: "EDES", sucursalDesa: "Sucursal Puerto", zona: "Zona A" }, { nombre: "Base Valle", distri: "EDES", sucursalDesa: "Sucursal Valle", zona: "Zona B" },
+        { nombre: "Base Sierras", distri: "EDEA", sucursalDesa: "Sucursal Sierras", zona: "Zona C" } ],
       personas: [
         { id: "b1", nombre: "Pablo Suárez", dni: "20000001", cargo: "Oficial", estado: "validado" },
         { id: "b2", nombre: "Hugo Molina", dni: "20000002", cargo: "Ayudante", estado: "validado" },
@@ -49,3 +54,6 @@ window.DEMO = {
     },
   ],
 };
+window.DEMO.empresas.forEach((e) => { e.sucursales = e.sucursalesEmpresa.map((u) => u.nombre); }); /* lista simple de nombres */
+window.DEMO.distribuidoras = ["EDEN", "EDEA", "EDELAP", "EDES"];
+window.DEMO.zonas = ["Zona A", "Zona B", "Zona C", "Zona D"];

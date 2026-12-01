@@ -106,12 +106,12 @@ const ahora = () => new Date().toLocaleString("es-AR", { dateStyle: "short", tim
 const DB = {
   empresas: [
     { id: 1, codigo: "DNOR", nombre: "Empresa Demo Norte S.R.L.", cuit: "30-00000001-1", modalidad: "Licencia", sectores: ["MANT", "PNT"], estado: "activa", logo: "logo-norte.png",
-      sucursales: [{ distri: "EDEN", sucursal: "Sucursal Norte", zonas: ["Zona A", "Zona B"] }],
+      sucursales: [{ propia: "Base Norte", distri: "EDEN", sucursal: "Sucursal Norte", zona: "Zona A" }, { propia: "Base Centro", distri: "EDEN", sucursal: "Sucursal Centro", zona: "Zona A" }],
       dest: [{ sector: "MANT", nombre: "Persona Uno", mail: "uno@ejemplo.test" }, { sector: "PNT", nombre: "Persona Dos", mail: "dos@ejemplo.test" }],
       personas: [{ id: 1, nombre: "Pérez, Juan", dni: "10000001", cargo: "Oficial", estado: "validado" }, { id: 2, nombre: "Romero, Carlos", dni: "10000002", cargo: "Ayudante", estado: "pendiente" }],
       vehiculos: [{ id: 3, dominio: "AA111AA", marca: "Marca X", modelo: "Modelo 1", tipo: "Hidroelevador", estado: "validado" }] },
     { id: 2, codigo: "DSUR", nombre: "Empresa Demo Sur S.A.", cuit: "30-00000002-2", modalidad: "Consultora", sectores: ["PODA"], estado: "activa", logo: "",
-      sucursales: [{ distri: "EDES", sucursal: "Sucursal Puerto", zonas: ["Zona C"] }],
+      sucursales: [{ propia: "Base Puerto", distri: "EDES", sucursal: "Sucursal Puerto", zona: "Zona A" }],
       dest: [{ sector: "PODA", nombre: "Persona Tres", mail: "tres@ejemplo.test" }], personas: [], vehiculos: [] },
   ],
   usuarios: [
@@ -140,7 +140,7 @@ let S = { vista: "empresas", empId: null, tab: "datos" };
 let W = null;      // asistente de alta
 let IMP = null;    // importación de nómina en curso
 let errores = [];
-const PASOS = ["Datos", "Sucursales y zonas", "Destinatarios", "Nómina", "Usuarios", "Confirmar"];
+const PASOS = ["Datos", "Sucursales", "Destinatarios", "Nómina", "Usuarios", "Confirmar"];
 const nuevoW = () => ({ paso: 0, d: { nombre: "", cuit: "", codigo: "", modalidad: "Consultora", sectores: [], logo: "" }, suc: [], dest: [], personas: [], vehiculos: [], usuarios: [] });
 
 /* ---------- Plantillas de Excel (en la maqueta se usa CSV) ---------- */
@@ -229,12 +229,14 @@ function aDatos() {
   <div class="f" style="margin-top:12px"><b style="font-size:14px" class="req">Sectores que presta</b><div class="chips" style="margin-top:6px">${SECTORES.map((s) => `<span class="chip ${d.sectores.includes(s) ? "on" : ""}" data-act="sector" data-k="${s}">${s}</span>`).join("")}</div></div></div>`;
 }
 function aSuc() {
-  return `<div class="info">Primero se define la <b>sucursal</b> (con su distribuidora) y después <b>las zonas de esa sucursal</b>. Una sucursal puede tener más de una zona.</div>
-  ${W.suc.map((s, i) => `<div class="card"><div class="bar" style="margin:0"><div><b>${esc(s.sucursal)}</b> <span class="pill b">${s.distri}</span></div><button class="btn s x" data-act="quitarSuc" data-k="${i}">Quitar</button></div>
-    <h3>Zonas de esta sucursal</h3><div class="chips">${ZONAS.map((z) => `<span class="chip ${s.zonas.includes(z) ? "on" : ""}" data-act="zona" data-k="${i}" data-v="${z}">${z}</span>`).join("")}</div></div>`).join("")}
-  <div class="card"><h3 style="margin-top:0">Agregar sucursal</h3><div class="grid g2">
-    <label class="f"><span>Distribuidora</span><select id="selDistri" data-act="cambiaDistri">${Object.keys(DISTRIS).map((d) => `<option ${d === (W.distri || "EDEN") ? "selected" : ""}>${d}</option>`).join("")}</select></label>
-    <label class="f"><span>Sucursal</span><select id="selSuc">${DISTRIS[W.distri || "EDEN"].filter((n) => !W.suc.some((s) => s.sucursal === n)).map((n) => `<option>${n}</option>`).join("")}</select></label></div>
+  const d0 = W.distri || "EDEN";
+  return `<div class="info">Cargá las <b>sucursales de la empresa</b>. Para cada una se indica a qué <b>distribuidora, sucursal/localidad y zona de DESA</b> corresponde: con eso el sistema sabe dónde se hizo cada visita, y el inspector solo elige la sucursal de la empresa.</div>
+  ${W.suc.map((s, i) => `<div class="card"><div class="bar" style="margin:0"><div><b>${esc(s.propia)}</b><br><span class="pill b">${s.distri}</span> ${esc(s.sucursal)} · ${esc(s.zona)}</div><button class="btn s x" data-act="quitarSuc" data-k="${i}">Quitar</button></div></div>`).join("")}
+  <div class="card"><h3 style="margin-top:0">Agregar sucursal de la empresa</h3>
+    <label class="f"><span class="req">Nombre de la sucursal de la empresa</span><input type="text" id="sp" autocomplete="off"></label>
+    <div class="grid g2"><label class="f"><span>Distribuidora (DESA)</span><select id="selDistri" data-act="cambiaDistri">${Object.keys(DISTRIS).map((d) => `<option ${d === d0 ? "selected" : ""}>${d}</option>`).join("")}</select></label>
+    <label class="f"><span>Sucursal / localidad de DESA</span><select id="selSuc">${DISTRIS[d0].map((n) => `<option>${n}</option>`).join("")}</select></label></div>
+    <label class="f"><span>Zona</span><select id="selZona">${ZONAS.map((z) => `<option>${z}</option>`).join("")}</select></label>
   <button class="btn" data-act="addSuc">+ Agregar sucursal</button></div>`;
 }
 function aDest() {
@@ -261,7 +263,7 @@ function aConfirmar() {
   return `<div class="card"><h2>Resumen del alta</h2>
   <table><tr><th>Razón social</th><td>${esc(d.nombre)}</td></tr><tr><th>CUIT</th><td>${esc(d.cuit)}</td></tr><tr><th>Código</th><td>${esc(d.codigo.toUpperCase())}</td></tr>
   <tr><th>Modalidad</th><td>${d.modalidad}</td></tr><tr><th>Sectores</th><td>${d.sectores.join(", ")}</td></tr>
-  <tr><th>Sucursales y zonas</th><td>${W.suc.map((s) => `${s.distri} · ${esc(s.sucursal)} (${s.zonas.join(", ")})`).join("<br>")}</td></tr>
+  <tr><th>Sucursales</th><td>${W.suc.map((s) => `${esc(s.propia)} → ${s.distri} · ${esc(s.sucursal)} · ${esc(s.zona)}`).join("<br>")}</td></tr>
   <tr><th>Destinatarios</th><td>${d.sectores.map((s) => `<b>${s}:</b> ${W.dest.filter((x) => x.sector === s).map((x) => esc(x.nombre)).join(", ")}`).join("<br>")}</td></tr>
   <tr><th>Nómina</th><td>${W.personas.length} persona(s) y ${W.vehiculos.length} vehículo(s), validados</td></tr>
   <tr><th>Usuarios</th><td>${d.modalidad === "Consultora" ? "Ninguno (modalidad Consultora)" : W.usuarios.length + " usuario(s)"}</td></tr></table></div>
@@ -304,7 +306,7 @@ function vDetalle() {
   let c = "";
   if (S.tab === "datos") c = `<div class="card"><table><tr><th>CUIT</th><td>${esc(e.cuit)}</td></tr><tr><th>Código</th><td>${esc(e.codigo)}</td></tr><tr><th>Modalidad</th><td>${e.modalidad} <button class="btn s" data-act="cambiaMod" data-k="${e.id}">Cambiar a ${e.modalidad === "Licencia" ? "Consultora" : "Licencia"}</button></td></tr>
     <tr><th>Sectores</th><td>${e.sectores.join(", ")}</td></tr><tr><th>Logo</th><td>${esc(e.logo) || "Sin logo (se usa el nombre)"}</td></tr>
-    <tr><th>Sucursales y zonas</th><td>${e.sucursales.map((s) => `${s.distri} · ${esc(s.sucursal)} (${s.zonas.join(", ")})`).join("<br>")}</td></tr>
+    <tr><th>Sucursales</th><td>${e.sucursales.map((s) => `${esc(s.propia)} → ${s.distri} · ${esc(s.sucursal)} · ${esc(s.zona)}`).join("<br>")}</td></tr>
     <tr><th>Destinatarios</th><td>${e.sectores.map((s) => `<b>${s}:</b> ${e.dest.filter((x) => x.sector === s).map((x) => `${esc(x.nombre)} (${esc(x.mail)})`).join(", ")}`).join("<br>")}</td></tr></table></div>`;
   if (S.tab === "nomina") c = nominaHTML(e.personas.map((x) => ({ ...x, estado: estEf(e, x.estado) })), e.vehiculos.map((x) => ({ ...x, estado: estEf(e, x.estado) })), e.id);
   if (S.tab === "usuarios") c = usuariosEmp(e);
@@ -348,8 +350,7 @@ function validarPaso(p) {
     if (!d.sectores.length) e.push("Elegí al menos un sector.");
   }
   if (p === 1) {
-    if (!W.suc.length) e.push("Agregá al menos una sucursal.");
-    W.suc.forEach((s) => { if (!s.zonas.length) e.push(`Elegí al menos una zona para ${s.sucursal}.`); });
+    if (!W.suc.length) e.push("Agregá al menos una sucursal de la empresa.");
   }
   if (p === 2) d.sectores.forEach((s) => { if (!W.dest.some((x) => x.sector === s)) e.push(`Cargá al menos un destinatario para ${s}.`); });
   if (p === 4 && d.modalidad === "Licencia" && !W.usuarios.some((u) => u.rol === "administrador")) e.push("Cargá el administrador de la empresa.");
@@ -366,9 +367,11 @@ const A = {
   modalidad(k) { W.d.modalidad = k; render(); },
   sector(k) { const l = W.d.sectores; W.d.sectores = l.includes(k) ? l.filter((x) => x !== k) : [...l, k]; W.dest = W.dest.filter((x) => W.d.sectores.includes(x.sector)); render(); },
   cambiaDistri() { W.distri = $("#selDistri").value; render(); },
-  addSuc() { const s = $("#selSuc").value; if (!s) return; W.suc.push({ distri: W.distri || "EDEN", sucursal: s, zonas: [] }); render(); },
+  addSuc() { const p = $("#sp").value.trim(); errores = [];
+    if (!p) errores.push("Escribí el nombre de la sucursal de la empresa."); else if (W.suc.some((x) => x.propia.toLowerCase() === p.toLowerCase())) errores.push("Esa sucursal ya está cargada.");
+    if (errores.length) { render(); return; }
+    W.suc.push({ propia: p, distri: $("#selDistri").value, sucursal: $("#selSuc").value, zona: $("#selZona").value }); render(); },
   quitarSuc(k) { W.suc.splice(+k, 1); render(); },
-  zona(k, v) { const z = W.suc[+k].zonas; W.suc[+k].zonas = z.includes(v) ? z.filter((x) => x !== v) : [...z, v]; render(); },
   addDest(s) { const n = $("#dn-" + s).value.trim(), m = $("#dm-" + s).value.trim(); errores = [];
     if (!n) errores.push("Cargá el nombre de la persona."); if (!mailOk(m)) errores.push("El correo no es válido.");
     if (!errores.length) W.dest.push({ sector: s, nombre: n, mail: m }); render(); },
@@ -392,7 +395,7 @@ const A = {
 Se confirma el alta de ${e.nombre} en MTS Control, con los siguientes datos:
 - CUIT: ${e.cuit} · Código: ${e.codigo} · Modalidad: ${e.modalidad}
 - Sectores: ${e.sectores.join(", ")}
-- Sucursales y zonas: ${e.sucursales.map((s) => `${s.sucursal} (${s.zonas.join(", ")})`).join("; ")}
+- Sucursales: ${e.sucursales.map((s) => `${s.propia} (${s.distri} · ${s.sucursal} · ${s.zona})`).join("; ")}
 - Destinatarios de los informes: ${e.sectores.map((s) => s + ": " + e.dest.filter((x) => x.sector === s).map((x) => x.nombre).join(", ")).join(" | ")}
 
 Fecha de confirmación: ${ahora()}. Si algún dato no es correcto, le solicitamos responder este mail.` });

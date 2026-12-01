@@ -137,7 +137,7 @@ ${V.corr ? `<div class="corr"><b>CORREGIDO · VERSIÓN ${V.corr.v}</b> · ${V.co
 
 <h2>Datos de la visita</h2>
 <div class="datos">${dato("Fecha", V.fecha)}${dato("Hora", V.hora)}${dato("Cuadrilla", V.cuadrilla)}${dato("Inspector", V.inspector)}
-${dato("Dirección", V.direccion)}${dato("Ciudad", V.ciudad)}${dato("Sucursal", V.sucursal)}${dato("N° formulario RA-9", V.ra9)}${dato("Nivel de tensión", V.tension.join(" - "))}</div>
+${dato("Dirección", V.direccion)}${dato("Ciudad", V.ciudad)}${dato("Sucursal de la empresa", V.sucursal)}${dato("Distribuidora", V.distribuidora)}${dato("Sucursal / localidad DESA", V.sucursalDesa)}${dato("Zona", V.zona)}${dato("N° formulario RA-9", V.ra9)}${dato("Nivel de tensión", V.tension.join(" - "))}</div>
 
 <h2>Equipo de trabajo</h2>
 <table class="t eq"><thead><tr><th>Nombre y apellido</th><th>DNI (legajo)</th><th>Rol en la visita</th><th class="c">Puntaje EPP</th></tr></thead><tbody>

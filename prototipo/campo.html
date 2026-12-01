@@ -212,12 +212,32 @@ async function armarVisita(codigo, alertas, destinatarios) {
   const datos = {
     id: codigo, sector: S.sector, servicio: sectorNombre(), empresa: e.nombre, cuit: e.cuit, logoEmpresa: e.nombre.split(" ").filter((w) => /^[A-ZÁÉÍÓÚ]/.test(w)).slice(0, 2).map((w) => w[0]).join(""),
     cuadrilla: S.cuadrilla, inspector: usuario().nombre, fecha: fechaAR(S.fecha), hora: S.hora, direccion: S.direccion,
-    ciudad: S.ciudad === "__otra" ? S.ciudadOtra : S.ciudad, sucursal: nombreSec, ra9: S.ra9, tension: S.tension, destinatarios,
+    ciudad: S.ciudad === "__otra" ? S.ciudadOtra : S.ciudad, sucursal: nombreSec, sucursalDesa: ubicacionVisita().sucursalDesa, distribuidora: ubicacionVisita().distri, zona: ubicacionVisita().zona, ra9: S.ra9, tension: S.tension, destinatarios,
     obsGeneral: S.obsGeneral, alertas, fotos: [], firma: S.firma,
     metodos: S.metodos.filter((m) => m.hecho).map((m) => ({ id: m.id, r: m.r.map(respSimple), obs: m.obs || "" })), personas, vehiculos,
   };
   datos.fotos = (await Promise.all(pendientes)).filter(Boolean);
   return datos;
+}
+
+
+/* ---------- Sucursal de la visita ----------
+   El inspector elige solo la sucursal de la EMPRESA que está inspeccionando. La sucursal/localidad de DESA, la zona y la distribuidora
+   salen de los datos cargados en el alta de la empresa (cada sucursal de la empresa indica a cuál de DESA corresponde). */
+function ubicacionVisita() {
+  const u = (empresa().sucursalesEmpresa || []).find((x) => x.nombre === S.sucursal);
+  return u ? { distri: u.distri, sucursalDesa: u.sucursalDesa, zona: u.zona } : { distri: "", sucursalDesa: "", zona: "" };
+}
+function bloqueUbicacion() {
+  if (!S.sucursal) return "";
+  if (S.sucursal === "__nueva") {
+    return `<div class="info">La sucursal nueva queda <b>pendiente de validar</b>: el administrador le asigna la sucursal y la zona de DESA.</div>${campo("Nombre de la sucursal nueva", "sucursalNueva", S.sucursalNueva)}`;
+  }
+  const u = ubicacionVisita();
+  return `<div class="row c2"><label class="f"><span>Distribuidora</span><input type="text" value="${esc(u.distri)}" disabled></label>
+    <label class="f"><span>Sucursal / localidad de DESA</span><input type="text" value="${esc(u.sucursalDesa)}" disabled></label></div>
+    <label class="f"><span>Zona</span><input type="text" value="${esc(u.zona)}" disabled></label>
+    <p class="nota">Estos datos salen del alta de la empresa; no hace falta cargarlos.</p>`;
 }
 
 /* ---------- Validaciones por paso ---------- */
@@ -299,6 +319,7 @@ function vInicio() {
     <label class="f"><span class="req">Sector a controlar</span><span class="h">Define las listas de EPP y herramientas y los campos propios.</span>
       <select data-b="sector" data-r="inicio" ${S.empresaId ? "" : "disabled"}>${opciones(DEMO.sectores.map((x) => ({ v: x.id, t: x.nombre + " (" + x.id + ")" })), S.sector, S.empresaId ? "Seleccioná…" : "Elegí primero la empresa")}</select>
     </label>
+    ${e ? `<div class="info"><b>${esc(e.nombre)}</b> · sucursales:<br>${e.sucursalesEmpresa.map((u) => `${esc(u.nombre)} <small>→ ${esc(u.distri)} · ${esc(u.sucursalDesa)} · ${esc(u.zona)}</small>`).join("<br>")}</div>` : ""}
     <p class="nota">Inspector: <b>${esc(usuario().nombre)}</b> (ya identificado al ingresar). Más sectores se suman desde la configuración.</p>
   </div>`;
 }
@@ -350,8 +371,8 @@ function vVisita() {
   const e = empresa();
   return `<h1>Datos de la visita</h1><p class="sub">Cargá la fecha y hora reales de la visita, aunque el informe se haga después.</p>
   <div class="card"><div class="row c2">${campo("Fecha de la visita", "fecha", S.fecha, { tipo: "date" })}${campo("Hora de la visita", "hora", S.hora, { tipo: "time" })}</div>
-    <label class="f"><span class="req">Sucursal</span><select data-b="sucursal" data-r="visita">${opciones([...e.sucursales, { v: "__nueva", t: "Otra… (agregar sucursal nueva)" }], S.sucursal)}</select></label>
-    ${S.sucursal === "__nueva" ? `<div class="info">La sucursal nueva queda <b>pendiente de validar</b> por el administrador.</div>${campo("Nombre de la sucursal nueva", "sucursalNueva", S.sucursalNueva)}` : ""}
+    <label class="f"><span class="req">Sucursal de la empresa</span><span class="h">La de la empresa que estás inspeccionando.</span><select data-b="sucursal" data-r="visita">${opciones([...e.sucursales, { v: "__nueva", t: "Otra… (agregar sucursal nueva)" }], S.sucursal)}</select></label>
+    ${bloqueUbicacion()}
     <label class="f"><span class="req">Ciudad / Localidad</span><select data-b="ciudad" data-r="visita">${opciones([...DEMO.ciudades, { v: "__otra", t: "Otra… (se amplió el rango de desplazamiento)" }], S.ciudad)}</select></label>
     ${S.ciudad === "__otra" ? campo("Ciudad / Localidad", "ciudadOtra", S.ciudadOtra) : ""}
     ${campo("Dirección donde se desarrolla la tarea", "direccion", S.direccion)}

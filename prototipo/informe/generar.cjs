@@ -62,6 +62,7 @@ const obsVeh = { AC333CC: "", AD999DD: "Faltan conos de señalización. Extintor
 const obsHerr = { AC333CC: "Pértiga acoplable con rayaduras superficiales.", AD999DD: "Escalera simple no disponible en la camioneta." };
 const V2 = Object.assign({}, V, {
   sector, logo: "data:image/svg+xml;base64," + fs.readFileSync(path.join(dir, "logo-inspectia.svg")).toString("base64"),
+  distribuidora: "EDEN", sucursalDesa: "Sucursal Centro", zona: "Zona A",
   pdfLink: CORR ? "informe-muestra-corregido.pdf" : "informe-muestra.pdf", nota: "Los datos de este informe son de ejemplo.",
   metodos: evalMetodos.map(m => ({ id: m.id, r: m.r, obs: m.obs })),
   personas: personas.map(p => ({ n: p.n, dni: p.dni, rol: p.rol, lista: p.lista, estado: p.estado, r: eppR[p.n], obs: obsEpp[p.n] })),
