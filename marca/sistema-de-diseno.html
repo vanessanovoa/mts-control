@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InspectIA · Sistema de diseño</title>
+<link rel="stylesheet" href="inspectia-ui.css">
+<style>
+  /* Estilos solo de esta página de muestra */
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+  .portada{background:var(--azul);color:#fff;padding:56px 0 44px;border-bottom:6px solid var(--naranja)}
+  .portada h1{color:#fff;font-size:34px;margin-bottom:8px}.portada p{color:#C4CCD7;max-width:620px}
+  .sec{padding:44px 0;border-bottom:1px solid var(--linea)}
+  .sec>h2{font-size:24px;margin:2px 0 6px}
+  .sec>p.suave{max-width:720px;margin-bottom:22px}
+  .n{color:var(--naranja-oscuro);font-weight:700;font-size:12px;letter-spacing:.1em}
+  .fila{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+  .grid{display:grid;gap:18px}.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.g4{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+  .rotulo{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--texto-suave);margin:22px 0 8px}
+  .reglas{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+  .reglas li{padding:10px 14px;background:#fff;border:1px solid var(--linea);border-left:4px solid var(--naranja);border-radius:var(--r-sm)}
+  .reglas li.no{border-left-color:var(--error)}
+  .escenario{background:#fff;border:1px solid var(--linea);border-radius:var(--r);padding:22px}
+  .escenario.oscuro{background:var(--azul-05)}
+  .shell-demo{display:grid;grid-template-columns:230px 1fr;border:1px solid var(--linea);border-radius:var(--r);overflow:hidden;min-height:300px;background:var(--fondo)}
+  .shell-demo .lateral{width:auto}
+  code{background:var(--azul-10);padding:1px 6px;border-radius:5px;font-size:.9em}
+  .sw{display:flex;gap:0;border-radius:var(--r-sm);overflow:hidden;border:1px solid var(--linea)}
+  .sw div{flex:1;height:54px;padding:6px;font-size:11px;font-weight:600;display:flex;align-items:flex-end}
+  .fondo-tostada{display:grid;gap:10px;max-width:420px}
+  @media(max-width:700px){.shell-demo{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- Íconos usados en la muestra -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-bajar" viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></symbol>
+  <symbol id="i-ver" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-editar" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></symbol>
+  <symbol id="i-borrar" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+  <symbol id="i-buscar" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="i-tilde" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></symbol>
+  <symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 3l10 18H2L12 3zM12 10v5M12 18h.01"/></symbol>
+  <symbol id="i-panel" viewBox="0 0 24 24"><path d="M3 3h8v10H3zM13 3h8v6h-8zM13 11h8v10h-8zM3 15h8v6H3z"/></symbol>
+  <symbol id="i-visitas" viewBox="0 0 24 24"><path d="M9 4h6l1 2h3v14H5V6h3l1-2zM9 13l2 2 4-4"/></symbol>
+  <symbol id="i-informe" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/></symbol>
+  <symbol id="i-cerrar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-foto" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M21 17l-5-5-9 7"/></symbol>
+</defs></svg>
+
+<header class="portada"><div class="wrap">
+  <h1>Sistema de diseño</h1>
+  <p>Cómo se ven y se usan los botones, formularios, tablas, tarjetas, avisos, imágenes y gráficos del sistema InspectIA. Todo sale de dos colores: azul <code style="background:#ffffff22;color:#fff">#082549</code> y naranja <code style="background:#ffffff22;color:#fff">#F65F1D</code>. La hoja de estilos lista para usar es <code style="background:#ffffff22;color:#fff">marca/inspectia-ui.css</code>.</p>
+</div></header>
+
+<main class="wrap">
+
+<!-- 1. PRINCIPIOS -->
+<section class="sec">
+  <span class="n">01</span><h2>Reglas generales</h2>
+  <p class="suave">Pocas reglas, siempre las mismas. Si dudas, se usa el azul.</p>
+  <ul class="reglas">
+    <li><b>El azul manda.</b> Textos, botones, encabezados de tabla y menús van en azul. Es el 80 % de la pantalla junto con el blanco.</li>
+    <li><b>El naranja marca lo importante.</b> Un solo botón naranja por pantalla (la acción principal), la pestaña o el ítem activo, el foco del teclado y un detalle en cada tarjeta destacada.</li>
+    <li><b>El naranja no es una advertencia.</b> Para avisos usamos ámbar, para errores rojo y para lo logrado verde. Así «naranja» siempre significa «marca».</li>
+    <li><b>Texto sobre naranja, siempre azul.</b> El blanco sobre naranja no alcanza el contraste mínimo (3,2 : 1); el azul sí (4,8 : 1).</li>
+    <li><b>Texto naranja sobre blanco, solo grande.</b> Si es chico se usa el naranja oscuro <code>#C2410C</code>.</li>
+    <li><b>Un solo azul.</b> No se agregan otros azules; los matices salen de mezclar el azul con blanco (tintas).</li>
+    <li><b>Esquinas</b> de 8 px en controles y 12 px en tarjetas y tablas. <b>Letra</b> Segoe UI.</li>
+  </ul>
+  <p class="rotulo">Tintas disponibles (variables CSS)</p>
+  <div class="sw">
+    <div style="background:#082549;color:#fff">azul</div><div style="background:#2D4664;color:#fff">azul-85</div><div style="background:#526680;color:#fff">azul-70</div><div style="background:#8492A4">azul-50</div><div style="background:#B5BEC8">azul-30</div><div style="background:#CED3DB">azul-20</div><div style="background:#E6E9ED">azul-10</div><div style="background:#F3F4F6">azul-05</div>
+  </div>
+  <div class="sw" style="margin-top:8px">
+    <div style="background:#F65F1D">naranja</div><div style="background:#C2410C;color:#fff">naranja-oscuro</div><div style="background:#FCCFBB">naranja-30</div><div style="background:#FEEFE8">naranja-10</div><div style="background:#FFF7F4">naranja-05</div>
+  </div>
+</section>
+
+<!-- 2. BOTONES -->
+<section class="sec">
+  <span class="n">02</span><h2>Botones</h2>
+  <p class="suave">Tres niveles de importancia. Se ordenan de izquierda a derecha de menor a mayor y la acción principal va al final.</p>
+  <div class="escenario">
+    <p class="rotulo" style="margin-top:0">Variantes</p>
+    <div class="fila">
+      <button class="btn">Secundario</button>
+      <button class="btn primario">Primario</button>
+      <button class="btn acento"><svg class="ico"><use href="#i-mas"/></svg>Acción principal</button>
+      <button class="btn fantasma">Fantasma</button>
+      <button class="btn peligro"><svg class="ico"><use href="#i-borrar"/></svg>Dar de baja</button>
+      <button class="btn peligro solido">Eliminar</button>
+    </div>
+    <p class="rotulo">Tamaños y estados</p>
+    <div class="fila">
+      <button class="btn primario sm">Pequeño</button>
+      <button class="btn primario">Normal</button>
+      <button class="btn primario lg">Grande</button>
+      <button class="btn primario" disabled>Deshabilitado</button>
+      <button class="btn-icono" aria-label="Ver"><svg class="ico"><use href="#i-ver"/></svg></button>
+      <button class="btn-icono" aria-label="Editar"><svg class="ico"><use href="#i-editar"/></svg></button>
+      <button class="btn-icono" aria-label="Descargar"><svg class="ico"><use href="#i-bajar"/></svg></button>
+    </div>
+    <p class="rotulo">Ejemplo de barra de acciones</p>
+    <div class="grupo-botones" style="justify-content:flex-end">
+      <button class="btn fantasma">Cancelar</button>
+      <button class="btn">Guardar borrador</button>
+      <button class="btn acento"><svg class="ico"><use href="#i-tilde"/></svg>Enviar visita</button>
+    </div>
+  </div>
+</section>
+
+<!-- 3. FORMULARIOS -->
+<section class="sec">
+  <span class="n">03</span><h2>Formularios</h2>
+  <p class="suave">Etiqueta arriba, ayuda debajo, error en rojo. El foco se ve con un halo naranja claro en todos los controles.</p>
+  <div class="escenario"><div class="grid g2">
+    <div class="campo"><label for="f1">Empresa <span class="req">*</span></label>
+      <select id="f1"><option>Seleccionar…</option><option>Empresa de ejemplo</option></select>
+      <span class="ayuda">Primero se elige la empresa y después el sector.</span></div>
+    <div class="campo"><label for="f2">Fecha de visita</label><input id="f2" type="date" value="2026-12-01"></div>
+    <div class="campo"><label for="f3">Nº de cuadrilla</label><input id="f3" type="text" placeholder="Ej.: 14"></div>
+    <div class="campo invalido"><label for="f4">DNI del oficial <span class="req">*</span></label><input id="f4" type="text" value="123"><span class="msj-error">El DNI debe tener 7 u 8 dígitos.</span></div>
+    <div class="campo"><label for="f5">Campo deshabilitado</label><input id="f5" type="text" value="Código asignado al enviar" disabled></div>
+    <div class="campo"><label for="f6">Buscar</label><input id="f6" type="search" placeholder="Empresa, inspector, código…"></div>
+    <div class="campo" style="grid-column:1/-1"><label for="f7">Observaciones</label><textarea id="f7" placeholder="Detalle lo observado en la visita"></textarea></div>
+  </div>
+  <div class="grid g3" style="margin-top:20px">
+    <div class="campo"><span class="etiqueta">Nivel de tensión</span>
+      <label class="opcion"><input type="checkbox" checked> BT</label>
+      <label class="opcion"><input type="checkbox" checked> MT</label></div>
+    <div class="campo"><span class="etiqueta">Cumple el método</span>
+      <label class="opcion"><input type="radio" name="r" checked> Sí</label>
+      <label class="opcion"><input type="radio" name="r"> No</label>
+      <label class="opcion"><input type="radio" name="r"> No aplica</label></div>
+    <div class="campo"><span class="etiqueta">Opciones</span>
+      <label class="opcion"><span class="interruptor"><input type="checkbox" checked aria-label="Avisar por mail"></span> Avisar por mail</label>
+      <label class="opcion"><span class="interruptor"><input type="checkbox" aria-label="Empresa activa"></span> Empresa activa</label></div>
+  </div></div>
+</section>
+
+<!-- 4. TABLAS -->
+<section class="sec">
+  <span class="n">04</span><h2>Tablas</h2>
+  <p class="suave">Encabezado gris azulado con línea azul gruesa y letras en mayúscula. Los números van a la derecha. Fila al pasar el mouse en gris claro; fila elegida con barra naranja a la izquierda. Los estados siempre con insignia, nunca solo con color.</p>
+  <div class="tabla-wrap">
+    <table class="tabla">
+      <thead><tr>
+        <th class="ordenable" aria-sort="descending">Código</th><th class="ordenable">Empresa</th><th>Sector</th><th>Inspector</th><th class="num ordenable">Puntaje</th><th>Estado</th><th class="acciones"></th>
+      </tr></thead>
+      <tbody>
+        <tr class="seleccionada"><td><b>VCMANT-EJ-014</b></td><td>Empresa de ejemplo</td><td>Mantenimiento</td><td>Inspector A</td><td class="num"><b>94 %</b></td><td><span class="insignia ok">Cumple</span></td>
+          <td class="acciones"><button class="btn-icono" aria-label="Ver"><svg class="ico"><use href="#i-ver"/></svg></button><button class="btn-icono" aria-label="Descargar"><svg class="ico"><use href="#i-bajar"/></svg></button></td></tr>
+        <tr><td><b>VCPNT-EJ-009</b></td><td>Empresa de ejemplo</td><td>Pérdidas no técnicas</td><td>Inspector B</td><td class="num"><b>78 %</b></td><td><span class="insignia aviso">Con observaciones</span></td>
+          <td class="acciones"><button class="btn-icono" aria-label="Ver"><svg class="ico"><use href="#i-ver"/></svg></button><button class="btn-icono" aria-label="Descargar"><svg class="ico"><use href="#i-bajar"/></svg></button></td></tr>
+        <tr><td><b>VCPODA-EJ-003</b></td><td>Empresa de ejemplo</td><td>Poda</td><td>Inspector C</td><td class="num"><b>52 %</b></td><td><span class="insignia error">No cumple</span></td>
+          <td class="acciones"><button class="btn-icono" aria-label="Ver"><svg class="ico"><use href="#i-ver"/></svg></button><button class="btn-icono" aria-label="Descargar"><svg class="ico"><use href="#i-bajar"/></svg></button></td></tr>
+        <tr><td><b>VCMANT-EJ-015</b></td><td>Empresa de ejemplo</td><td>Mantenimiento</td><td>Inspector A</td><td class="num"><b>—</b></td><td><span class="insignia">Borrador</span></td>
+          <td class="acciones"><button class="btn-icono" aria-label="Editar"><svg class="ico"><use href="#i-editar"/></svg></button></td></tr>
+      </tbody>
+    </table>
+    <div class="paginacion"><span>1–4 de 38 visitas</span>
+      <div class="paginas"><button>‹</button><button aria-current="page">1</button><button>2</button><button>3</button><button>›</button></div></div>
+  </div>
+  <p class="rotulo">Reglas de la tabla</p>
+  <ul class="reglas">
+    <li>Puntajes y cantidades: alineados a la derecha, con cifras del mismo ancho.</li>
+    <li>Semáforo de puntaje: <b>≥ 85 % Cumple</b> (verde), <b>60 a 84 % Con observaciones</b> (ámbar), <b>&lt; 60 % No cumple</b> (rojo). Los cortes son provisorios hasta definirlos con el cliente.</li>
+    <li>En celulares la tabla se desplaza hacia el costado; la primera columna (código) se mantiene visible.</li>
+  </ul>
+</section>
+
+<!-- 5. TARJETAS -->
+<section class="sec">
+  <span class="n">05</span><h2>Tarjetas e indicadores</h2>
+  <p class="suave">Las tarjetas llevan borde fino y sombra suave. Los indicadores tienen un filete superior azul; el principal de la pantalla va invertido (fondo azul, filete naranja).</p>
+  <div class="grid g4">
+    <div class="kpi destacado"><h3>Cumplimiento general</h3><div class="valor">91 %</div><div class="detalle">Últimos 30 días</div></div>
+    <div class="kpi"><h3>Visitas</h3><div class="valor">38</div><div class="detalle">8 de 10 esta semana</div></div>
+    <div class="kpi"><h3>Desvíos</h3><div class="valor">6</div><div class="detalle">2 críticos</div></div>
+    <div class="kpi"><h3>Pendientes de validar</h3><div class="valor">3</div><div class="detalle">Personal y vehículos</div></div>
+  </div>
+  <div class="grid g2" style="margin-top:18px">
+    <div class="tarjeta">
+      <div class="tarjeta-cab"><h2>Cumplimiento por bloque</h2><button class="btn sm">Ver detalle</button></div>
+      <div class="tarjeta-cuerpo" style="display:grid;gap:14px">
+        <div><div style="display:flex;justify-content:space-between;font-weight:600"><span>Oficial</span><span>96 %</span></div><div class="barra bien"><i style="width:96%"></i></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-weight:600"><span>Herramientas</span><span>74 %</span></div><div class="barra medio"><i style="width:74%"></i></div></div>
+        <div><div style="display:flex;justify-content:space-between;font-weight:600"><span>Vehículo</span><span>48 %</span></div><div class="barra mal"><i style="width:48%"></i></div></div>
+      </div>
+    </div>
+    <div class="tarjeta">
+      <div class="tarjeta-cab"><h2>Estados disponibles</h2></div>
+      <div class="tarjeta-cuerpo">
+        <div class="fila"><span class="insignia ok">Cumple</span><span class="insignia aviso">Observaciones</span><span class="insignia error">No cumple</span><span class="insignia">Borrador</span><span class="insignia marca">Pendiente de validar</span><span class="insignia sin-punto">MTS-03</span></div>
+        <p class="suave">La insignia naranja se usa solo para marcar algo propio del sistema (por ejemplo «pendiente de validar»), no para advertir.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. AVISOS -->
+<section class="sec">
+  <span class="n">06</span><h2>Avisos y notificaciones</h2>
+  <p class="suave">Una barra de color a la izquierda, ícono y un título corto. Siempre dicen qué pasó y qué hacer.</p>
+  <div class="grid g2">
+    <div class="aviso-caja"><svg class="ico"><use href="#i-ver"/></svg><div><b>Información</b>La visita se podrá corregir durante 7 días.</div></div>
+    <div class="aviso-caja ok"><svg class="ico"><use href="#i-tilde"/></svg><div><b>Visita enviada</b>El informe salió por mail a los destinatarios.</div></div>
+    <div class="aviso-caja aviso"><svg class="ico"><use href="#i-alerta"/></svg><div><b>Personal sin validar</b>Hay 2 personas pendientes. Pídale al administrador que las valide.</div></div>
+    <div class="aviso-caja error"><svg class="ico"><use href="#i-alerta"/></svg><div><b>No se pudo enviar</b>Revise la conexión y vuelva a intentar. Sus datos están guardados.</div></div>
+  </div>
+  <p class="rotulo">Tostada (mensaje breve que desaparece)</p>
+  <div class="fondo-tostada"><div class="tostada"><svg class="ico"><use href="#i-tilde"/></svg>Cambios guardados</div></div>
+  <p class="rotulo">Pantalla vacía</p>
+  <div class="tarjeta"><div class="vacio"><div class="vacio-ico"><svg class="ico" style="width:30px;height:30px"><use href="#i-visitas"/></svg></div><h2>Todavía no hay visitas</h2><p>Cuando se envíe la primera, va a aparecer acá.</p><button class="btn acento" style="margin-top:8px"><svg class="ico"><use href="#i-mas"/></svg>Nueva visita</button></div></div>
+</section>
+
+<!-- 7. NAVEGACIÓN -->
+<section class="sec">
+  <span class="n">07</span><h2>Navegación y estructura</h2>
+  <p class="suave">Menú lateral azul, con el ítem activo en blanco y una marca naranja. Arriba, barra blanca con migas de pan. Las pestañas marcan la activa con una línea naranja.</p>
+  <div class="shell-demo">
+    <aside class="lateral">
+      <div style="padding:2px 10px 18px"><svg viewBox="0 0 260 76" width="150" role="img" aria-label="InspectIA"><rect x="2" y="8" width="60" height="60" rx="14" fill="#fff"/><circle cx="30" cy="36" r="14" fill="none" stroke="#082549" stroke-width="5"/><path d="M24 36l5 5 9-10" fill="none" stroke="#F65F1D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M40.5 46.5L50 56" stroke="#082549" stroke-width="5.5" stroke-linecap="round"/><text x="74" y="50" font-family="Segoe UI, Arial, sans-serif" font-size="38" font-weight="700" fill="#fff">Inspect<tspan fill="#F65F1D">IA</tspan></text></svg></div>
+      <span class="nav-etiqueta">Principal</span>
+      <a href="#" aria-current="page"><svg class="ico"><use href="#i-panel"/></svg>Panel</a>
+      <a href="#"><svg class="ico"><use href="#i-visitas"/></svg>Visitas</a>
+      <a href="#"><svg class="ico"><use href="#i-informe"/></svg>Informes</a>
+    </aside>
+    <div>
+      <div class="barra-sup"><div class="migas">Empresas › <b>Empresa de ejemplo</b></div>
+        <div style="margin-left:auto;display:flex;align-items:center;gap:10px"><span class="avatar sm">IA</span></div></div>
+      <div style="padding:20px">
+        <div class="pestanas" role="tablist"><button role="tab" aria-selected="true">Resumen</button><button role="tab" aria-selected="false">Personal</button><button role="tab" aria-selected="false">Vehículos</button><button role="tab" aria-selected="false">Destinatarios</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. VENTANAS -->
+<section class="sec">
+  <span class="n">08</span><h2>Ventanas (modales)</h2>
+  <p class="suave">Encabezado azul con filete naranja, cuerpo blanco y pie gris claro. El botón principal a la derecha.</p>
+  <div class="escenario oscuro" style="display:grid;place-items:center;padding:40px 16px">
+    <div class="modal">
+      <div class="modal-cab"><h2>Dar de baja a la empresa</h2><button class="btn-icono" style="color:#fff" aria-label="Cerrar"><svg class="ico"><use href="#i-cerrar"/></svg></button></div>
+      <div class="modal-cuerpo">
+        <p>Se oculta todo lo de la empresa. La historia queda guardada y se puede reactivar.</p>
+        <div class="campo"><label for="m1">Escriba el código de la empresa para confirmar</label><input id="m1" type="text" placeholder="Ej.: EJ"></div>
+      </div>
+      <div class="modal-pie"><button class="btn fantasma">Cancelar</button><button class="btn peligro solido">Dar de baja</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. IMÁGENES -->
+<section class="sec">
+  <span class="n">09</span><h2>Imágenes</h2>
+  <p class="suave">Cuatro tipos de imagen en el sistema, cada uno con su marco para que no se deformen ni cambien de tamaño.</p>
+  <div class="grid g3">
+    <div><p class="rotulo" style="margin-top:0">Logo de empresa</p>
+      <div class="logo-empresa"><svg viewBox="0 0 120 60" width="100" aria-label="Logo de ejemplo"><rect width="120" height="60" rx="8" fill="#E6E9ED"/><text x="60" y="36" text-anchor="middle" font-family="Segoe UI,Arial" font-weight="700" font-size="16" fill="#526680">LOGO</text></svg></div>
+      <p class="suave" style="margin-top:8px;font-size:13px">Recuadro blanco de 120 × 72 px, imagen centrada y proporcional. Formato PNG o SVG con fondo transparente.</p></div>
+    <div><p class="rotulo" style="margin-top:0">Firma del inspector</p>
+      <div class="firma"><svg viewBox="0 0 200 60" width="190" aria-label="Firma de ejemplo"><path d="M10 40 C30 5 40 55 60 25 S90 50 110 30 S150 45 190 20" fill="none" stroke="#082549" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+      <p class="suave" style="margin-top:8px;font-size:13px">Fondo blanco con línea de base naranja. Trazo azul. 240 × 96 px.</p></div>
+    <div><p class="rotulo" style="margin-top:0">Avatar de usuario</p>
+      <div class="fila"><span class="avatar">JP</span><span class="avatar sm">JP</span></div>
+      <p class="suave" style="margin-top:8px;font-size:13px">Iniciales en blanco sobre azul. El aro naranja es solo para el usuario conectado.</p></div>
+  </div>
+  <p class="rotulo">Fotos de la visita (de 1 a 5)</p>
+  <div class="galeria">
+    <figure class="foto"><div class="marco"><svg class="ico" style="width:44px;height:44px"><use href="#i-foto"/></svg></div><figcaption>Foto 1 · Frente de trabajo</figcaption></figure>
+    <figure class="foto"><div class="marco"><svg class="ico" style="width:44px;height:44px"><use href="#i-foto"/></svg></div><figcaption>Foto 2 · Vehículo</figcaption></figure>
+    <figure class="foto"><div class="marco"><svg class="ico" style="width:44px;height:44px"><use href="#i-foto"/></svg></div><figcaption>Foto 3 · Herramientas</figcaption></figure>
+  </div>
+  <ul class="reglas" style="margin-top:14px">
+    <li>Las fotos se muestran siempre en proporción <b>4:3</b>, recortadas al centro; al abrirlas se ven completas.</li>
+    <li>Cada foto lleva un pie con su número y descripción. Sin filtros, marcos ni sombras.</li>
+    <li>El logo de <b>InspectIA</b> va en el sistema y en el informe; el logo de la <b>empresa</b> solo identifica a quién pertenece la visita.</li>
+  </ul>
+</section>
+
+<!-- 10. GRAFICOS -->
+<section class="sec">
+  <span class="n">10</span><h2>Gráficos</h2>
+  <p class="suave">Una serie principal en azul; lo que se compara, en azul medio; lo que hay que mirar, en naranja. Más de tres series: se usan tintas del azul, no más colores.</p>
+  <div class="grid g2">
+    <div class="tarjeta"><div class="tarjeta-cab"><h2>Cumplimiento por mes</h2></div><div class="tarjeta-cuerpo">
+      <svg viewBox="0 0 400 190" width="100%" role="img" aria-label="Gráfico de barras de ejemplo">
+        <g stroke="#E6E9ED"><path d="M30 20H390M30 70H390M30 120H390"/></g><path d="M30 160H390" stroke="#CED3DB"/>
+        <g fill="#8492A4"><rect x="48" y="62" width="26" height="98" rx="4"/><rect x="128" y="50" width="26" height="110" rx="4"/><rect x="208" y="70" width="26" height="90" rx="4"/><rect x="288" y="40" width="26" height="120" rx="4"/></g>
+        <g fill="#082549"><rect x="78" y="40" width="26" height="120" rx="4"/><rect x="158" y="34" width="26" height="126" rx="4"/><rect x="238" y="46" width="26" height="114" rx="4"/></g>
+        <rect x="318" y="26" width="26" height="134" rx="4" fill="#F65F1D"/>
+        <g font-size="11" fill="#526680" text-anchor="middle" font-family="Segoe UI,Arial"><text x="76" y="178">Ago</text><text x="156" y="178">Sep</text><text x="236" y="178">Oct</text><text x="316" y="178">Nov</text></g>
+      </svg>
+      <div class="fila" style="font-size:12px;margin:8px 0 0"><span><i style="display:inline-block;width:10px;height:10px;background:#082549;border-radius:2px"></i> Empresa</span><span><i style="display:inline-block;width:10px;height:10px;background:#8492A4;border-radius:2px"></i> Promedio</span><span><i style="display:inline-block;width:10px;height:10px;background:#F65F1D;border-radius:2px"></i> Mes actual</span></div>
+    </div></div>
+    <div class="tarjeta"><div class="tarjeta-cab"><h2>Variables de color</h2></div><div class="tarjeta-cuerpo">
+      <div class="fila"><span class="insignia sin-punto" style="background:#082549;color:#fff">--graf-1</span><span class="insignia sin-punto" style="background:#8492A4;color:#082549">--graf-2</span><span class="insignia sin-punto" style="background:#F65F1D;color:#082549">--graf-3</span><span class="insignia sin-punto" style="background:#B5BEC8;color:#082549">--graf-4</span></div>
+      <p class="suave">Los estados (verde, ámbar y rojo) solo se usan en gráficos cuando el color <i>es</i> el dato, por ejemplo cumple / no cumple. Siempre acompañados de texto.</p></div></div>
+  </div>
+</section>
+
+</main>
+<footer class="wrap" style="padding:32px 28px;color:var(--texto-suave);font-size:13px">InspectIA · Sistema de diseño v1.0 · Complementa el <a href="manual-de-marca.html">manual de marca</a>.</footer>
+</body>
+</html>
