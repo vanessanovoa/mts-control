@@ -352,10 +352,10 @@ function dashboard() {
       <div><div class="hero-num">${fmtP(m.global)}</div><p>Σ obtenido / Σ asignado</p></div></div></div>
       <div class="hero-stats"><div><b>${m.n}</b><span>Inspecciones</span></div><div><b>${m.to}</b><span>Puntos obtenidos</span></div><div><b>${m.ta}</b><span>Puntos posibles</span></div></div></div>
     <div class="kpis">
-      ${kp("file-text", "#1553A3", "#EEF4FC", "Total de inspecciones", m.n, null, porServicio)}
+      ${kp("file-text", "#082549", "#F3F4F6", "Total de inspecciones", m.n, null, porServicio)}
       ${kp("triangle-alert", "#DC2626", "#FEE2E2", "Visitas críticas", `${m.crit} <em style="font-size:14px;font-style:normal;font-weight:500">(${m.critP}%)</em>`, m.critP, "Cumplimiento inferior al 75%")}
-      ${kp("shield-check", colorDe(pTec), "#EEF4FC", "Métodos MTS (técnico)", fmtP(pTec), pTec ?? 0, `${Math.round(tec[0] * 10) / 10} / ${Math.round(tec[1] * 10) / 10} puntos de los métodos aplicados`)}
-      ${kp("truck", colorDe(pOpe), "#EEF4FC", "Rubros operativos", fmtP(pOpe), pOpe ?? 0, `${Math.round(ope[0] * 10) / 10} / ${Math.round(ope[1] * 10) / 10} puntos (EPP, herramientas, vehículo)`)}
+      ${kp("shield-check", colorDe(pTec), "#F3F4F6", "Métodos MTS (técnico)", fmtP(pTec), pTec ?? 0, `${Math.round(tec[0] * 10) / 10} / ${Math.round(tec[1] * 10) / 10} puntos de los métodos aplicados`)}
+      ${kp("truck", colorDe(pOpe), "#F3F4F6", "Rubros operativos", fmtP(pOpe), pOpe ?? 0, `${Math.round(ope[0] * 10) / 10} / ${Math.round(ope[1] * 10) / 10} puntos (EPP, herramientas, vehículo)`)}
     </div></div>
   <div class="grid-2">
     <div class="card"><div class="card-head"><div><h2>Cumplimiento por Método MTS (10 Métodos)</h2><p class="muted">% Ponderado de puntos obtenidos vs asignados por método técnico</p></div></div><div class="chart-box"><canvas id="ch-metodos" aria-label="Cumplimiento por método MTS"></canvas></div></div>
@@ -378,7 +378,7 @@ function dashboard() {
   const grafico = (id, tipo, etiquetas, datos, colores, o = {}) => {
     const lienzo = $("#" + id); if (!lienzo || !window.Chart) return;
     const esc100 = { min: 0, max: 100, ticks: { callback: (v) => `${v}%` }, grid: { color: "#E2E8F0" } };
-    const cfg = { type: tipo, data: { labels: etiquetas, datasets: [{ data: datos, backgroundColor: colores, borderColor: tipo === "line" ? "#1553A3" : colores, borderRadius: tipo === "bar" ? 6 : 0, fill: tipo === "line", tension: 0.3, pointRadius: tipo === "line" ? 4 : 0, maxBarThickness: 34 }] },
+    const cfg = { type: tipo, data: { labels: etiquetas, datasets: [{ data: datos, backgroundColor: colores, borderColor: tipo === "line" ? "#082549" : colores, borderRadius: tipo === "bar" ? 6 : 0, fill: tipo === "line", tension: 0.3, pointRadius: tipo === "line" ? 4 : 0, maxBarThickness: 34 }] },
       options: { responsive: true, maintainAspectRatio: false, animation: { duration: 250 }, indexAxis: o.h ? "y" : "x",
         plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => (o.tip ? o.tip(c) : ` ${c.parsed[o.h ? "x" : "y"]}%`) } } },
         scales: o.h ? { x: esc100, y: { grid: { display: false } } } : { y: esc100, x: { grid: { display: false } } } } };
@@ -388,7 +388,7 @@ function dashboard() {
   grafico("ch-metodos", "bar", m.metodos.map((x) => `${x.id} ${x.titulo}`), m.metodos.map((x) => x.p ?? 0), m.metodos.map((x) => colorDe(x.p)), { h: true, tip: (c) => { const x = m.metodos[c.dataIndex]; return x.p == null ? " Sin visitas con este método" : ` ${x.p}% · ${x.n} visitas · ${x.o}/${x.a} pts`; } });
   grafico("ch-empresas", "bar", m.empresas.map((x) => (x.nombre.length > 26 ? x.nombre.slice(0, 25) + "…" : x.nombre)), m.empresas.map((x) => x.p), m.empresas.map((x) => colorDe(x.p)), { h: true, tip: (c) => ` ${m.empresas[c.dataIndex].p}% · ${m.empresas[c.dataIndex].n} visitas` });
   grafico("ch-fijos", "bar", m.fijos.map((x) => x.label), m.fijos.map((x) => x.p ?? 0), m.fijos.map((x) => colorDe(x.p)), { tip: (c) => { const x = m.fijos[c.dataIndex]; return x.p == null ? " Sin datos" : ` ${x.p}% · ${x.o}/${x.a} pts`; } });
-  grafico("ch-evolucion", "line", m.evolucion.map((x) => x.periodo), m.evolucion.map((x) => x.p), "#1553A3", { tip: (c) => ` ${m.evolucion[c.dataIndex].p}% · ${m.evolucion[c.dataIndex].n} visitas` });
+  grafico("ch-evolucion", "line", m.evolucion.map((x) => x.periodo), m.evolucion.map((x) => x.p), "#082549", { tip: (c) => ` ${m.evolucion[c.dataIndex].p}% · ${m.evolucion[c.dataIndex].n} visitas` });
   tablaDash(vs);
 }
 

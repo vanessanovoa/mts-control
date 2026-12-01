@@ -46,7 +46,7 @@ El sistema se rediseña por completo. Las fases de arriba corresponden al MVP an
 - **Logo:** el recuadro de la lupa pasa al mismo azul de las letras (`#082549`); naranja `#F65F1D`. Actualizado en `prototipo/logo-inspectia.svg` y `prototipo/informe/logo-inspectia.svg`.
 - **`marca/manual-de-marca.html`:** logo, construcción y espacio de respeto, versiones, color (con tintas y contraste), tipografía (Segoe UI), usos incorrectos y aplicaciones.
 - **`marca/sistema-de-diseno.html` y `marca/inspectia-ui.css`:** botones, formularios, tablas, tarjetas, avisos, menú, ventanas, imágenes y colores de gráficos. El naranja es solo marca (un botón principal por pantalla, texto azul encima); los estados usan verde, ámbar y rojo.
-- Provisorio: cortes del semáforo de puntaje (85 % / 60 %). Pendiente: pasar la maqueta (`prototipo/`, que sigue con `#1553A3`) y el generador comercial a la nueva marca.
+- Provisorio: cortes del semáforo de puntaje (85 % / 60 %). - **Aplicado a la maqueta y a la propuesta:** `prototipo/css/style.css` (y los colores de `admin.html`, `campo.html`, `index.html`, `importador.js`) pasan al azul `#082549` con acentos naranja; se regeneraron `logo.png`, la portada y `comercial/Propuesta comercial MTS Control.docx`. Pendiente: migrar los componentes de la maqueta a `inspectia-ui.css`.
 
 ### 2026-11-30 — Sucursales de la empresa y de DESA en la maqueta
 - **Alta de empresa:** el paso «Sucursales» carga las sucursales de la empresa y, para cada una, la distribuidora, la sucursal/localidad y la zona de DESA.

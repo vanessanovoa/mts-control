@@ -7,7 +7,7 @@ const {
 } = require('docx');
 
 // Paleta (SICOP + logo InspectIA)
-const B900 = '082549', B800 = '0B3263', B700 = '0F4183', B600 = '1553A3', B50 = 'EEF4FC', B100 = 'D9E6F7';
+const B900 = '082549', B800 = '082549', B700 = '2D4664', B600 = '082549', B50 = 'F3F4F6', B100 = 'E6E9ED';
 const ORANGE = 'F65F1D', S900 = '0F172A', S500 = '64748B', S200 = 'E2E8F0', S100 = 'F1F5F9';
 const FONT = 'Arial';
 

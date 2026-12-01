@@ -206,7 +206,7 @@ const METODOS_MTS = [
 ];
 
 const SERVICIOS = [
-  { id: "MANT", nombre: "Mantenimiento", color: "#1553A3" },
+  { id: "MANT", nombre: "Mantenimiento", color: "#082549" },
   { id: "PNT", nombre: "Pérdidas No Técnicas", color: "#6D28D9" },
   { id: "PODA", nombre: "Poda", color: "#15803D" },
 ];
